@@ -1,0 +1,51 @@
+---
+title: Giao diện & số luồng
+description: Đổi giao diện Sáng hoặc Tối, chọn số luồng chạy song song và kiểu xếp cửa sổ trình duyệt.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Thẻ **Giao diện, cửa sổ & hiệu năng** của nhóm **🎨 Giao diện & hiệu năng** có ba lựa chọn: màu giao diện, số việc chạy cùng lúc và cách xếp các cửa sổ Firefox trên màn hình. Ngay dưới thẻ này là phần [Ẩn trình duyệt](/cai-dat/an-trinh-duyet/).
+
+<TutorialVideo id="cai-dat-giao-dien" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Bấm **⚙ Cài đặt**, chọn nhóm **🎨 Giao diện & hiệu năng**.
+
+2. Ở ô **Giao diện**, chọn **Sáng** hoặc **Tối**.
+
+3. Ở ô **Số luồng chạy song song**, gõ một số nguyên từ 1 đến 16.
+
+4. Ở ô **Kiểu cửa sổ trình duyệt**, chọn **Bình thường (không sắp xếp)** hoặc **Xếp lớp 3 cột**.
+
+5. Bấm <kbd>💾 Lưu cài đặt</kbd>. Thông báo **Đã lưu cài đặt.** hiện lên là xong. Giao diện Sáng/Tối đổi ngay.
+
+</Steps>
+
+## Tuỳ chọn
+
+| Ô | Làm gì | Mặc định · lưu ý |
+| --- | --- | --- |
+| **Giao diện** | Chọn **Sáng** hoặc **Tối**. | Sáng. Muốn đổi nhanh không cần vào Cài đặt thì bấm nút mặt trời hoặc mặt trăng ở thanh trên cùng, giao diện đổi ngay và không cần lưu. |
+| **Số luồng chạy song song** | Số việc làm cùng lúc cho các tác vụ hàng loạt: đăng nhập cookie, tạo profile, bật chuyên nghiệp, đăng nhập web. Nhận số nguyên từ 1 đến 16. | 5. Số cao chạy nhanh hơn nhưng máy nặng hơn. Máy yếu nên để thấp, ví dụ 2 hoặc 3. |
+| **Kiểu cửa sổ trình duyệt** | Cách tool xếp các cửa sổ Firefox mà nó mở ra. | **Bình thường (không sắp xếp)**: tool không đụng vào vị trí cửa sổ. |
+
+### Kiểu cửa sổ: Xếp lớp 3 cột
+
+Chọn **Xếp lớp 3 cột** thì cửa sổ Firefox mới do tool mở được xếp vào **3 cột cố định** chia ngang màn hình. Từ cửa sổ thứ 4 trở đi, các cửa sổ **xếp chồng lên nhau** trong cùng cột, lệch dần để bạn vẫn thấy cái bên dưới. Cửa sổ vẫn là cửa sổ tự do, bạn kéo đi chỗ khác được. Nhật ký ghi dòng *"Đã xếp N cửa sổ trình duyệt vào 3 cột"* mỗi lần tool xếp.
+
+<Aside type="tip" title="Chạy nhiều acc cùng lúc thì dùng Xếp lớp 3 cột">
+Mở nhiều acc một lúc, các cửa sổ Firefox dễ chồng đè nhau khó tìm. Kiểu **Xếp lớp 3 cột** giúp bạn nhìn từng cửa sổ dễ hơn.
+</Aside>
+
+## Lỗi hay gặp
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Số luồng phải là số nguyên từ 1 trở lên. | Ô **Số luồng chạy song song** trống hoặc không phải số nguyên. | Gõ một số nguyên, ví dụ 3. |
+| Số luồng phải là số nguyên (1–16). | Giá trị gõ không đọc được. | Gõ số nguyên từ 1 đến 16. Số lớn hơn 16 được đưa về 16. |
+| Kiểu cửa sổ trình duyệt không hợp lệ. | Kiểu chọn không có trong danh sách. | Chọn lại một trong hai kiểu. |

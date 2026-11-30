@@ -1,0 +1,103 @@
+---
+title: Open, close and delete accounts
+description: Open each account's own Firefox, close it, close everything, scan existing folders, free disk space and delete accounts from the table.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Each account runs in its own Firefox window that keeps that account's login and proxy. This article covers opening, closing, cleaning up and deleting.
+
+{/* ANH:BEGIN */}
+![The Mở, Đóng, Quét thư mục, Tắt hết Firefox and Check buttons](../../../../assets/shots/tk-nut-profile.png)
+{/* ANH:END */}
+
+## Open accounts
+
+<Steps>
+
+1. Tick one or more accounts in the table.
+
+2. Click <kbd>▶ Mở N tk</kbd> (*Open N accounts*) on the third button row. To open just one quickly, click the **▶ Mở** button at the end of that account's row (the **Thao tác** column).
+
+3. Wait for the message **Đang mở N profile trình duyệt…** (*Opening N browser profiles*). The account's Firefox window appears, the **Đang chạy** column shows **▶**, and the button at the end of the row becomes **Đóng** (*Close*).
+
+</Steps>
+
+Things worth knowing when opening:
+
+- An account that has no Firefox folder yet gets one **created first, then opened**, so the very first open takes longer.
+- An account that is already open is **not reopened**; the tool says **N profile đã mở sẵn — không mở lại.** (*N profiles already open, not reopened*)
+- An account busy with another job (signing in, checking…) is skipped, see [The job bar](/en/tai-khoan/tac-vu/).
+- The first page is Facebook (or x.com for X accounts). To change it, go to **⚙ Cài đặt** (*Settings*), box **Trang mở khi bấm “Mở”** (*Page opened when clicking Open*).
+- The tool quickly tests the proxy before opening. A broken proxy means the account is **not opened**.
+
+<Aside type="caution" title="The “Acc chưa có proxy” (account without proxy) window">
+If an account has no proxy, the tool asks before opening: *"N acc chưa có proxy — sẽ mở bằng IP của máy… Cookie lấy từ mạng/IP khác mà mở bằng IP máy thì Facebook rất hay huỷ phiên ngay lần mở đầu (acc bị đá về đăng nhập, mất cookie). Nên gán proxy (chuột phải → Đổi proxy) rồi mới mở."* In English: these accounts will open with the computer's IP; a cookie taken from another network and opened with this computer's IP is very often cancelled by Facebook on the first open (the account is thrown back to the login page and the cookie is lost), so assign a proxy first. There are three buttons: **Vẫn mở** (*Open anyway*), **Bỏ acc không proxy** (*Skip accounts without proxy*, opens the rest), **Huỷ** (*Cancel*). You can switch this question off in **⚙ Cài đặt**, section **Cách mở profile**, box **Hỏi xác nhận khi mở acc chưa có proxy**.
+</Aside>
+
+<Aside type="caution" title="The “Proxy die hoặc đã hết hạn” (proxy dead or expired) window">
+This window lists the accounts that could not open because the proxy is unusable, with a reason for each, for example *"Proxy … die hoặc đã hết hạn (không kết nối được …) — vui lòng thay proxy mới."* (proxy dead or expired, please replace it) or *"Proxy … sai user/pass hoặc đã hết hạn (407) …"* (wrong user/pass or expired). Put in a new proxy (right-click → **🌐 Đổi proxy...**) and open again. The **Trạng thái** column of those accounts says **🌐 Lỗi proxy**.
+</Aside>
+
+## Close accounts
+
+Tick the accounts and click <kbd>■ Đóng</kbd> (or the **Đóng** button at the end of the row). The tool closes Firefox and waits up to a few seconds to be sure. The message **Đã đóng N trình duyệt.** (*N browsers closed*) appears and the **Đang chạy** column loses its **▶**.
+
+If a browser did not fully close, the tool adds *"Chưa tắt hẳn: … — bấm Đóng lại hoặc “Tắt hết Firefox”."* (Not fully closed: … click Close again or “Close all Firefox”.) If the selected accounts have no open window it says *"Các acc đã chọn không có trình duyệt nào đang mở."* (None of the selected accounts has an open browser.)
+
+## Close all Firefox
+
+<kbd>🛑 Tắt hết Firefox</kbd> closes **every** Firefox the tool opened, **no selection needed**. The tool asks *"Tắt N tiến trình Firefox do tool mở? Việc đang làm dở trên các trình duyệt đó sẽ mất."* (Close N Firefox processes opened by the tool? Unfinished work in those browsers will be lost.) Click **Đồng ý** (*Agree*) to close them. Afterwards you get **Đã tắt N tiến trình Firefox.** If no window is open the tool says *"Không có trình duyệt nào của tool đang mở."*
+
+If some account is busy with another job, the tool refuses and says which one is busy.
+
+## Scan existing folders
+
+Already have profile folders on disk (copied from another computer, say) that the table does not know?
+
+<Steps>
+
+1. Click <kbd>🔄 Quét thư mục</kbd> (*Scan folders*). The sub-tab you are on decides the platform: **X.com** scans X accounts, the other tabs scan Facebook accounts.
+
+2. The tool lists the folders it found and asks **Thêm N profile có sẵn vào bảng?** (*Add N existing profiles to the table?*). Click **Đồng ý**.
+
+3. Wait for **Đã thêm N acc từ thư mục có sẵn.** (*N accounts added from existing folders*) The new accounts carry the note **Thêm từ thư mục có sẵn**.
+
+</Steps>
+
+If there is nothing to add, the tool says *"Không thấy profile nào chưa có trong bảng."* (No profile missing from the table was found.)
+
+## Free disk space
+
+| Item (right-click) | What it does |
+| --- | --- |
+| **🧽 Xoá cache trình duyệt** (or the <kbd>Xoá cache</kbd> button) | Deletes Firefox temporary files, **keeping cookies and login**. The tool asks **🧹 Xoá cache cho N acc?** Open accounts are closed first. Afterwards it says **giải phóng … MB** (*freed … MB*). An account without a profile reports *"chưa tạo profile"*. |
+| **🧹 Xoá file cài đặt thừa** (*Delete leftover installer files*) | Deletes leftover copies of the Firefox installer in the account folders. The tool asks **Xoá N bản sao installer, giải phóng … MB?** If none remain: *"Không còn file cài đặt thừa trong các acc đã chọn."* |
+
+## Open the profile folder
+
+Right-click an account and choose **Mở thư mục profile**. Windows opens the folder that holds that account's profile. The item is greyed out when several accounts are selected (**Chỉ áp dụng cho một acc**, *Only applies to one account*). If the profile has not been created the tool says *"Thư mục chưa tồn tại."* (The folder does not exist.)
+
+## Pre-create profiles for many accounts
+
+Usually unnecessary, because the tool creates them when opening. To do it anyway: tick the accounts, right-click, choose **🧩 Tạo profile**. The tool asks *"Tạo profile cho N acc …, chạy K luồng cùng lúc?"* (Create profiles for N accounts, K threads at a time?). If the accounts already have profiles it says *"… acc đã chọn đều ĐÃ CÓ profile rồi nên không cần tạo…"* (all selected accounts already have profiles).
+
+## Delete accounts
+
+<Steps>
+
+1. Tick the accounts to delete.
+
+2. Click <kbd>Xoá N tk</kbd> on the second button row, or right-click and choose **Xoá acc**. The **Xoá N acc khỏi danh sách?** (*Delete N accounts from the list?*) window appears and names the first few IDs.
+
+3. Decide the box **Xoá luôn thư mục profile trên ổ đĩa** (*Also delete the profile folder on disk*):
+   - **Unticked**: only removes the account from the table. The profile folder stays, and you can bring it back later with **🔄 Quét thư mục**.
+   - **Ticked**: deletes the profile folder too (the login and cookies inside that account's Firefox). The button becomes **Xoá acc + thư mục**.
+
+4. Click **Xác nhận xoá** (*Confirm delete*) (or **Xoá acc + thư mục**). An open profile is closed before deleting.
+
+</Steps>
+
+<Aside type="danger">
+Deleting an account together with its profile folder **cannot be undone**. If you are not sure, leave that box unticked.
+</Aside>

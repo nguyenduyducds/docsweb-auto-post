@@ -1,0 +1,116 @@
+---
+title: "Transfer to a new computer: export and import a package"
+description: Pack your accounts, profiles, auto-post pages and video library from the old computer into one .zip file, then merge it into the new computer without starting over.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Getting a new computer does not mean recreating hundreds of accounts. The **📦 Chuyển máy** (*Transfer computer*) card packs the accounts, profiles and auto-post pages of the current computer into **one `.zip` file**, then **merges it in** on another computer. An account with the same ID is **overwritten** by the old computer's copy. An auto-post page that already exists is **skipped** (the new computer's page is kept).
+
+<TutorialVideo id="cai-dat-chuyen-may" />
+
+<Aside type="danger" title="The package file contains passwords, 2FA and cookies">
+The exported package contains account passwords, 2FA codes and cookies. Keep the file private, move it by USB drive or another private channel, and **never** send it through a public channel. Delete it when you are done.
+</Aside>
+
+## Preparation
+
+1. Install the tool on the new computer as described in [Install the tool](/en/bat-dau/cai-dat/).
+2. Sign in and activate the key on the new computer as described in [License sign-in](/en/bat-dau/dang-nhap/). The key is checked per computer.
+3. Update the new computer to a version **equal to or newer than** the old one. A package created by a newer tool makes the new computer say *"Gói được tạo bằng bản tool MỚI hơn — hãy cập nhật tool máy này."* (*The package was created by a NEWER tool, please update the tool on this computer.*)
+
+## Step by step: export the package on the old computer
+
+<Steps>
+
+1. On the **old computer**, click **⚙ Cài đặt** (*Settings*), choose the group **⬆ Cập nhật & giấy phép**, and scroll down to the **📦 Chuyển máy** card.
+
+2. Click <kbd>📤 Xuất gói (làm ở MÁY CŨ)</kbd> (*Export package, do this on the OLD computer*). The **Xuất gói chuyển máy** box opens, reads *"Đang đếm acc, trang, kho video…"* (*Counting accounts, pages, video library…*) and then lists how many of each part.
+
+3. Tick the parts you want to bring (see the table below). **Acc** and **Trang tự động** are ticked by default.
+
+4. If you tick **Profile** and some accounts have their browser open, a yellow frame appears. Choose **TẮT các trình duyệt đó rồi gói đủ** (*Close those browsers and pack everything*) or **Vẫn gói, bỏ profile các acc đang mở** (*Pack anyway, skip the profiles of open accounts*).
+
+5. Click <kbd>📤 Chọn nơi lưu & xuất</kbd> (*Choose where to save and export*). A save dialog opens with a suggested name like `LVC-chuyen-may-20260101-2130.zip`. Pick a place and save.
+
+6. The **📋 Nhật ký tác vụ** bar at the bottom shows a **Xuất gói chuyển máy** job. Wait for the line **Đã xuất gói: … (N MB)** (*Package exported*). That is how you know it is done.
+
+7. Copy the `.zip` file to the new computer.
+
+</Steps>
+
+### The parts you can pack
+
+| Part | What is packed | Default and notes |
+| --- | --- | --- |
+| **👤 Acc** | Cookies, passwords, 2FA, proxies and groups of every account. | Ticked. |
+| **📄 Trang tự động** (*Auto-post pages*) | The fanpage, group, X and YouTube pages, with their schedules, tabs, page groups and the book of posts already made. | Ticked. |
+| **🦊 Profile** | The sign-in data of each profile (a light package, without the cache). The new computer installs Firefox itself and puts the data in. | **Not ticked**. Leave it unticked if you copy the profile folders by hand. |
+| **🎬 Kho video** (*Video library*) | The video folders of the pages. | **Not ticked**. Very heavy; tick it only if you will not copy the videos by hand. |
+
+The profile of an account whose **browser is open** cannot be packed because its sign-in data is mid-write. That is why the box asks whether to close the browsers or skip those accounts. Video folders that no longer exist on the old computer are skipped and flagged with a yellow line.
+
+## Step by step: import the package on the new computer
+
+<Steps>
+
+1. On the **new computer**, click **⚙ Cài đặt**, choose the group **⬆ Cập nhật & giấy phép**, card **📦 Chuyển máy**.
+
+2. Click <kbd>📥 Nhập gói — gộp thêm (làm ở MÁY MỚI)</kbd> (*Import package, merge in, do this on the NEW computer*) and choose the `.zip` file you copied over.
+
+3. The **Nhập gói chuyển máy — chọn phần cần lấy** box opens, its first line reads **Gói từ máy …** (*Package from computer …*) with the creation time. Tick the parts you want to take. A part the package does not have is greyed out and marked **— gói không có** (*the package does not have it*).
+
+4. If you take the **Kho video**, in the **Giải nén kho video vào:** (*Extract the video library into:*) box click <kbd>Chọn…</kbd> and choose a folder with enough free space. The default is a folder named `Kho video chuyen may` inside the tool folder.
+
+5. Read the **preview** box: how many new accounts are added, how many same-ID accounts are overwritten, how many pages are added and how many pages are skipped as duplicates.
+
+6. Check the **Thư mục video của các trang** (*Video folders of the pages*) part. Each row is an old video folder and the matching folder box on this computer, with a status:
+   - **📦 giải nén từ gói**: will be taken from the package.
+   - **✅ có thư mục**: the folder already exists on this computer.
+   - **⚠ chưa có thư mục**: edit the box or click <kbd>Chọn…</kbd> to point to the right video folder.
+
+7. Click <kbd>📥 Nhập vào máy này</kbd> (*Import into this computer*). The **📋 Nhật ký tác vụ** bar shows a **Nhập gói chuyển máy** job.
+
+8. When done, the result reads like *"Acc thêm mới N · ghi đè N · profile N · trang thêm N"* (*N accounts added, N overwritten, N profiles, N pages added*). Open **📋 Quản lý acc** and the **Auto đăng** pages to check.
+
+</Steps>
+
+### Quickly replace video paths
+
+The new computer often keeps videos on another drive or folder. In the line **Thay gốc: đường dẫn bắt đầu bằng … đổi thành …** (*Replace root: paths starting with … change to …*), type the beginning of the old path into the first box and the beginning of the new path into the second (or click <kbd>Chọn…</kbd>), then click <kbd>Áp dụng</kbd> (*Apply*). Every video folder that starts with the old part is changed in one go.
+
+<Aside type="caution" title="Imported pages are always switched OFF for auto-posting">
+To avoid two computers posting the same post, every imported page has its **Bật tự động đăng** (*Enable auto-post*) option **turned off**. Check the video folders, then turn it back on yourself on the new computer. Also **turn off** those pages on the old computer.
+</Aside>
+
+<Aside type="note" title="Importing merges, it does not delete">
+The tool does not delete any account or page already on the new computer. For the same ID, the old computer's copy wins. Untick **Acc** and no account of the new computer is touched. Untick **Profile** and the new computer's profile folder is kept as it is.
+</Aside>
+
+## Buttons in the import box
+
+| Button / field | What it does |
+| --- | --- |
+| **👤 Acc (thêm mới + GHI ĐÈ acc trùng)** | Takes the accounts from the package. |
+| **📄 Trang tự động** | Takes the auto-post pages. |
+| **🦊 Profile** | Takes the profile data. |
+| **🎬 Kho video (dung lượng)** | Extracts the video library into the folder you choose. |
+| **Giải nén kho video vào:** | The destination folder for the video library. |
+| <kbd>Áp dụng</kbd> | Changes the video path root in bulk. |
+| <kbd>Huỷ</kbd> (Cancel) | Closes the box, imports nothing yet. |
+| <kbd>📥 Nhập vào máy này</kbd> | Starts the import. |
+
+## Common errors
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| Chưa tích phần nào để gói. / Chưa tích phần nào để lấy. | You unticked every part. | Tick at least one part. |
+| Chọn cách xử lý các acc đang mở trình duyệt. | Profile is ticked, some accounts are open, and you have not chosen how to handle them. | Pick one of the two choices in the yellow frame. |
+| Không mở được gói: … / File này không phải gói chuyển máy của Lvc Auto Post (thiếu manifest.json). | The chosen file cannot be read or is not a package made by the tool. | Choose the right `.zip` file exported by the tool; copy it again if it is damaged. |
+| Gói được tạo bằng bản tool MỚI hơn — hãy cập nhật tool máy này. | The old computer ran a newer version than the new one. | Update the new computer and try again. |
+| Chọn thư mục để giải nén kho video. | Kho video is ticked but the folder box is empty. | Choose a destination folder. |
+| Ổ đĩa chỉ còn …, kho video cần …. Chọn ổ khác hoặc bỏ tích Kho video. | The destination drive does not have enough space. | Choose another drive, or untick **Kho video** and copy the videos by hand. |
+| N acc sẽ bị GHI ĐÈ profile đang MỞ trình duyệt: … Tắt các trình duyệt đó rồi nhập? | Some same-ID accounts have their browser open on the new computer. | Click <kbd>Đồng ý</kbd> to let the tool close those browsers and import, or <kbd>Huỷ bỏ</kbd> to stop. |
+| N acc sẽ bị ghi đè đang chạy tác vụ khác: … — đợi xong rồi nhập lại. | Those accounts are busy with another job. | Wait for the running job to finish and import again. |
+| Chưa mở gói chuyển máy. | The import box lost its link to the package. | Close the box, click <kbd>📥 Nhập gói</kbd> again and choose the file again. |

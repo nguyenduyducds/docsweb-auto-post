@@ -1,0 +1,81 @@
+---
+title: Kiểm tra proxy
+description: Xem tất cả proxy đã gán trong một bảng, kiểm tra proxy còn sống hay đã chết và nhận cảnh báo khi nhiều acc dùng chung dải IP.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Proxy hết hạn là nguyên nhân phổ biến khiến acc không mở được. Tab con **🛡 Kiểm tra Proxy** gom mọi proxy đã gán vào một bảng để bạn kiểm tra cả loạt và loại bỏ proxy hỏng.
+
+{/* ANH:BEGIN */}
+![Tab con Kiểm tra Proxy: danh sách proxy và trạng thái từng proxy](../../../assets/shots/tk-tab-kiem-tra-proxy.png)
+{/* ANH:END */}
+
+## Làm từng bước
+
+<Steps>
+
+1. Ở tab **📋 Quản lý acc**, bấm tab con **🛡 Kiểm tra Proxy**. Bảng liệt kê mỗi acc có proxy thành một dòng. Acc chưa có proxy không hiện ở đây.
+
+2. (Tuỳ chọn) Thu hẹp danh sách: chọn **Mọi trạng thái**, **Sống**, **Chết** hoặc **Chưa kiểm** ở ô chọn, hoặc gõ vào ô **Tìm host, user, IP ra, UID…**.
+
+3. Bấm <kbd>⟳ Kiểm N proxy đang hiện</kbd>. Số N là số dòng đang hiện, nên đang lọc thì chỉ kiểm các dòng đó. Muốn kiểm một proxy riêng, bấm nút <kbd>Kiểm</kbd> ở cuối dòng.
+
+4. Chờ tác vụ **Check proxy** xong (xem [Thanh tác vụ](/tai-khoan/tac-vu/)). Cột **Trạng thái** của từng dòng đổi thành **● Sống** (xanh) hoặc **● Chết** (đỏ), cột **Kiểm lúc** ghi giờ vừa kiểm.
+
+</Steps>
+
+Dòng gợi ý trên bảng: *"Kết quả Sống / Chết lưu vào acc · cảnh báo nhiều acc chung dải IP"*. Nghĩa là kết quả được ghi nhớ trên từng acc (hiện cả ở cột **Proxy** của bảng acc dưới dạng chấm xanh hoặc đỏ).
+
+## Các cột
+
+| Cột | Hiện gì |
+| --- | --- |
+| **Loại** | Kiểu proxy: **HTTP**, **HTTPS**, **SOCKS5**, **SOCKS4**. |
+| **Host:Port** | Địa chỉ và cổng proxy. |
+| **User** | Tên đăng nhập proxy, **—** nếu proxy không cần. |
+| **Trạng thái** | **● Sống**, **● Chết**, **● Chưa kiểm**. |
+| **IP ra** | IP mà acc dùng khi ra mạng. Chưa dò được thì hiện địa chỉ proxy. |
+| **Nước · Múi giờ** | Mã quốc gia và múi giờ dò theo proxy. **—** nếu chưa dò (xem [User Agent, múi giờ](/tai-khoan/user-agent/)). |
+| **Độ trễ** | Thời gian phản hồi, **—** nếu chưa có. |
+| **Gắn với Profile** | Acc đang dùng proxy này. |
+| **Kiểm lúc** | Lần kiểm gần nhất. |
+| **Thao tác** | Nút <kbd>Kiểm</kbd> cho riêng dòng đó. |
+
+Có thể kiểm proxy ở bảng acc chính nữa: tích acc, bấm <kbd>🔍 Check ▾</kbd> rồi **Check proxy**, hoặc chuột phải, **🔍 Check**, **Check proxy**. Kết quả cũng được ghi vào cột **Proxy**.
+
+## Kết quả của một lần kiểm
+
+Tool thử đi ra Internet qua proxy rồi báo **IP ra ngoài** và thời gian. Mỗi acc kiểm lần lượt, không mở trình duyệt.
+
+- **Sống**: proxy ra mạng được. Nếu trước đó acc đang bị nhãn **🌐 Lỗi proxy**, nhãn này tự mất.
+- **Chết**: cột **Trạng thái** của acc ghi **🌐 Lỗi proxy**, kèm lý do ở bảng **Kết quả** của tác vụ.
+
+Lý do thường gặp ở bảng **Kết quả**:
+
+| Câu tool báo | Nghĩa là |
+| --- | --- |
+| **chưa gán proxy** | Acc đó không có proxy nên không có gì để kiểm. |
+| **Proxy từ chối user/pass (407)** | Sai tài khoản hoặc mật khẩu proxy, hoặc proxy đã hết hạn. |
+| **Không kết nối được tới …** | Proxy chết hoặc sai địa chỉ, cổng. |
+| **Proxy nhận user/pass OK nhưng không mở được …** | Proxy đăng nhập được nhưng không ra mạng. |
+| **Proxy trả về: …** | Proxy trả mã lạ. Thử lại hoặc đổi proxy. |
+
+Nếu chọn acc chưa có proxy nào mà bấm kiểm, tool báo *"Các acc đã chọn chưa gán proxy."*
+
+## Cảnh báo nhiều acc chung dải IP
+
+Sau khi kiểm xong, nếu có nhiều acc ra mạng bằng **cùng một IP** (hoặc cùng một dải IPv6 /64), tool mở hộp **Kết quả test proxy** với nội dung kiểu:
+
+> ⚠ CẢNH BÁO: nhiều acc dùng chung dải IP → Google dễ bắt CAPTCHA: …
+> → Nên cho mỗi acc một dải IP khác nhau (đổi proxy/IP).
+
+Danh sách acc chung IP được liệt kê ngay dưới. Hãy đổi proxy cho các acc đó, xem [Gán và đổi proxy](/tai-khoan/proxy/).
+
+<Aside type="caution">
+Một proxy **Sống** chỉ chứng tỏ nó ra mạng được. Không có nghĩa là Facebook sẽ chấp nhận IP đó. Acc vẫn có thể bị đá về đăng nhập nếu IP bị đánh dấu xấu hoặc quá lạ so với nơi lấy cookie.
+</Aside>
+
+<Aside type="tip">
+Trước mỗi lần **▶ Mở**, tool cũng tự kiểm nhanh proxy của acc. Kiểm hàng loạt ở đây giúp bạn phát hiện proxy hết hạn sớm, trước khi chạy đăng bài.
+</Aside>

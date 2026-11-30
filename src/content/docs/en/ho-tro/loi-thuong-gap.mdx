@@ -1,0 +1,83 @@
+---
+title: Troubleshooting
+description: Common error messages in LVC Auto Post, what they mean and how to fix them.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The messages below are copied exactly from the tool, so they appear in Vietnamese. A `…` stands for the part that changes each time (account name, page name, a number). Each error has a short fix; follow the link to the related page if you need more detail.
+
+<Aside type="tip" title="Seeing something unfamiliar?">
+Open the bell icon at the top of the window to see the log, filter the **Lỗi** (*Error*) level and copy the error line to support. See [Activity log](/en/ho-tro/nhat-ky/) and [Contact support](/en/ho-tro/lien-he/).
+</Aside>
+
+## Opening the tool and license sign-in
+
+| Message | What it means | How to fix it |
+| --- | --- | --- |
+| Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại. | No connection to the license server: no internet, or a VPN, proxy or antivirus is blocking it. | Check the internet, turn off the VPN and proxy, allow the tool in your antivirus, then try again. |
+| Sai tài khoản hoặc mật khẩu. | The server rejected the LVC username or password. | Retype them and tick **Hiện** (*Show*) to check. If it still fails, contact LVC Media. |
+| Key tool không hợp lệ cho máy này. | The key cannot be used on this computer. | Check the key and contact LVC Media. |
+| Cần đăng nhập lại: … or Cần kích hoạt lại: … | During auto sign-in the session expired, the password changed or the key expired. | Sign in by hand and enter the key again. See [License sign-in](/en/bat-dau/dang-nhap/). |
+| … Tự thử lại sau 30 giây... | No internet when the tool opened. The tool keeps the session and retries by itself. | Nothing to do, wait for the connection. |
+| Lvc Auto Post đang chạy rồi — mỗi máy chỉ mở được MỘT cửa sổ tool. | A tool window is already running. | Switch to that window. If you cannot see it, end the process in Task Manager and open the tool again. |
+
+## Updating the tool
+
+| Message | What it means | How to fix it |
+| --- | --- | --- |
+| LVC Auto Post.exe ĐANG CHẠY. Hãy đóng tool rồi chạy lại bộ cập nhật. | The tool is not fully closed, so the file cannot be replaced. | Close the tool, check Task Manager, then run the updater again. |
+| Tải thiếu … Mạng đứt giữa chừng — thử lại. | The connection dropped while downloading the new version. | Run the updater again. |
+| File tải về KHÔNG khớp mã kiểm tra … KHÔNG thay bản đang dùng. | The downloaded file does not match the original. Your current version is untouched. | Try again. If it still fails, tell support. |
+| Không thấy LVCAutoPostUpdate.exe cạnh tool | The updater file is missing, usually deleted by antivirus. | Copy `LVCAutoPostUpdate.exe` back next to `LVC Auto Post.exe`. See [Update the tool](/en/bat-dau/cap-nhat/). |
+
+## Accounts and proxies
+
+| Message | What it means | How to fix it |
+| --- | --- | --- |
+| Chưa chọn acc nào — hãy tích chọn acc trong bảng rồi chạy lại. | You clicked an action without ticking any account. | Tick the box at the start of the account's row and click again. |
+| Các acc này đang chạy tác vụ khác: … | The accounts are busy with another job. | Wait for that job to finish, then try again. See [Task bar and busy accounts](/en/tai-khoan/tac-vu/). |
+| Proxy không hợp lệ: Sai định dạng proxy. | The proxy is in the wrong format. | Fix it using the formats listed in [Assign and change a proxy](/en/tai-khoan/proxy/). |
+| N acc chưa có proxy — sẽ mở bằng IP của máy: … | The accounts have no proxy, so they would open with your computer's IP and Facebook may end the session. | Assign a proxy (right-click, **Đổi proxy**) before opening. |
+| Proxy … die hoặc đã hết hạn … vui lòng thay proxy mới. | Cannot connect to the proxy. | Switch to another proxy and open again. |
+| Proxy … sai user/pass hoặc đã hết hạn (407) | The proxy username or password is wrong. | Correct it or change the proxy. |
+| Các acc đã chọn chưa lưu cookie. | None of the selected accounts has a cookie. | Paste cookies (**Sửa cookie…** or **Nhập hàng loạt**) and try again. |
+| Facebook đòi mã 2 bước — dùng Đăng nhập web … | A 2FA code is needed. | Use **Đăng nhập Web** (*Web sign-in*); the account needs its 2FA key. See [Web sign-in](/en/tai-khoan/dang-nhap-web/). |
+| Facebook đã huỷ phiên này … cần Đăng nhập web | The cookie was revoked (password change, sign-out everywhere or a new IP). | Right-click the account and use Web sign-in. |
+| acc bị CHECKPOINT … gỡ checkpoint bằng tay | Facebook is holding the account for verification. | Open the account, verify by hand and sign in again. |
+| Khởi tạo profile không thành công (chưa thấy cookies.sqlite). | Firefox could not finish creating the profile. | Try again and add the tool folder to your antivirus exclusions. |
+
+## Auto posting to fanpages and groups
+
+| Message | What it means | How to fix it |
+| --- | --- | --- |
+| tên trang còn thiếu: … | You turned the page on or posted now while the settings are incomplete. | Read the list of missing items (video folder, time slots, accounts, fanpage ID…) and fill them in. See [A page's control panel](/en/auto-dang/bang-dieu-khien/). |
+| Giờ không hợp lệ: … Hãy nhập dạng HH:MM. | The time was typed wrongly and nothing was saved. | Correct it, for example `07:30`. See [Time slots](/en/auto-dang/moc-gio/). |
+| Thư mục video KHÔNG TỒN TẠI: … | The drive is gone or the folder was moved. | Reconnect the drive or choose the folder again, then save the settings. |
+| ACC … BỊ CHECKPOINT … / ACC … ĐÃ BỊ ĐĂNG XUẤT … | Facebook wants verification, or the cookie no longer works. This account pauses; other accounts keep posting. | Sign in by hand to clear the checkpoint, then click **↺ Mở lại acc** (*Reopen account*). See [Failed accounts & reopening](/en/auto-dang/acc-loi/). |
+| ACC … BỊ FACEBOOK CHẶN VÌ SPAM — TẠM DỪNG N ngày … | Facebook limited how often the account can post. This video was not posted and stays in the folder. | The account rests for the set number of days, then posts again. To get blocked less, space the times, post fewer videos and add accounts. |
+| ĐÃ DỪNG trang này: … | Every account failed, or several slots in a row could not post. | Try posting one video by hand: if that works, tell support; if it fails too, Facebook has blocked the account. When fixed, click **▶ Bật tự động đăng**. |
+| Trình duyệt đã đóng giữa chừng … Bài này chưa đăng. | The browser window was closed by hand or froze. | Do not close the window while the tool is posting. |
+| đã bấm Đăng rồi mới lỗi … coi như ĐÃ ĐĂNG, không đăng lại. | The error happened after Post was clicked, so the video may already be live. | Check on Facebook. The tool deliberately does not retry, to avoid a duplicate. |
+| NGÔN NGỮ LẠ: giao diện đang là '…' | The account's Facebook is in a language the tool cannot read. | Change the account's Facebook language to English or Vietnamese. |
+| TIÊU ĐỀ QUÁ DÀI: … | The file name used as the title is too long (Facebook accepts about 255 bytes). The video is skipped. | Shorten the file name in Windows. |
+| ACC CHƯA VÀO NHÓM — … nhóm CẦN DUYỆT | The account is not yet a member of a group that needs approval. | Wait for approval, or add the account to the group by hand. |
+| AI không viết được tiêu đề (…) → dùng tên file đã làm sạch | The AI failed or is not set up. The video still posts using the cleaned file name. | Check the key or cookie in [AI settings](/en/auto-dang/cau-hinh-ai/). |
+
+## Auto posting on X
+
+| Message | What it means | How to fix it |
+| --- | --- | --- |
+| Hãy chọn ít nhất một acc X.com trong bảng. | No X account is ticked. | Tick accounts in the **X.com** section and click again. |
+| Cookie dán vào thiếu auth_token của X.com … | The pasted cookie has no `auth_token`. | Copy the whole cookie again, or paste the 40-character `auth_token`. See [X account sign-in (cookie)](/en/auto-x/dang-nhap-cookie-x/). |
+| cookie X hết hạn hoặc bị văng phiên | The cookie is dead. | Get a new cookie and sign in again. |
+| VPN CHƯA NỐI: … không vào X. | NordVPN is installed on the account but not connected, so the tool will not enter X with your real IP. | Run **🛡 NordVPN** again to pick a location and check the NordVPN account. See [NordVPN for X accounts](/en/auto-x/nordvpn/). |
+
+## Settings and moving computers
+
+| Message | What it means | How to fix it |
+| --- | --- | --- |
+| Thư mục mẫu phải chứa FirefoxPortable.exe. | Cloning is ticked but the template folder has no Firefox. | Choose the right template folder, or leave it empty and keep the installer file in the `extension` folder. See [Browser & profiles](/en/cai-dat/trinh-duyet-profile/). |
+| Gói được tạo bằng bản tool MỚI hơn — hãy cập nhật tool máy này. | The receiving computer runs an older version than the one that made the package. | Update the tool on the receiving computer and import again. See [Move to another computer](/en/cai-dat/chuyen-may/). |
+| File này không phải gói chuyển máy của Lvc Auto Post | You picked the wrong file. | Choose the `.zip` the tool exported with **Chuyển máy** (*Move computer*). |
+| Lỗi không mong muốn: … | A feature hit an unexpected error and the tool wrote it to the log. | Open the log, filter the **Lỗi** level and copy it to support. |

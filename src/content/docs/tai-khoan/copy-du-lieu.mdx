@@ -1,0 +1,107 @@
+---
+title: Copy dữ liệu acc
+description: Copy nhanh ID, mật khẩu, 2FA, cookie, proxy của nhiều acc, hoặc copy theo mẫu riêng để dán vào Excel hay gửi cho người khác.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Tool có ba mức copy: copy **một loại dữ liệu** bằng một cú bấm, copy **theo mẫu** tự đặt, và hộp **Dữ liệu** để xem rồi copy từng ô, từng cột, từng dòng. Acc nhiều thì mỗi acc được chép thành **một dòng**.
+
+
+{/* ANH:BEGIN */}
+![Hộp Dữ liệu của các acc đã chọn](../../../assets/shots/tk-du-lieu.png)
+{/* ANH:END */}
+
+## Copy nhanh một loại dữ liệu
+
+<Steps>
+
+1. Tích các acc cần copy.
+
+2. Bấm <kbd>📋 Copy N tk ▾</kbd> ở hàng nút thứ ba. Danh sách thả xuống hiện ra.
+
+3. Chọn loại dữ liệu: **ID acc**, **Mật khẩu**, **Mail khôi phục**, **Secret 2FA**, **Mã 2FA hiện tại**, **Cookie**, **Proxy** hoặc **Ghi chú**.
+
+4. Chờ thông báo ở đầu màn hình, ví dụ **Đã copy mật khẩu của 3 acc.** Giờ dán (<kbd>Ctrl</kbd> + <kbd>V</kbd>) vào đâu cũng được.
+
+</Steps>
+
+| Mục | Chép ra gì |
+| --- | --- |
+| **Secret 2FA** | Khoá bí mật của 2FA. |
+| **Mã 2FA hiện tại** | Mã 6 số đang có hiệu lực, đổi mỗi 30 giây. Chép xong nên dùng ngay. |
+| **Proxy** | Proxy dạng một dòng, ví dụ `http://user:pass@1.2.3.4:8080`. |
+| **Theo mẫu gần nhất: …** | Chép theo mẫu bạn dùng lần trước (xem phần dưới). |
+| **📊 Xem chi tiết từng tab...** | Mở hộp **Dữ liệu** (xem phần dưới). |
+
+Trong menu chuột phải cũng có mục **📋 Copy** với các mục tương tự, thêm **Tuỳ chọn định dạng...**. Riêng **Mã 2FA** trong menu chuột phải chỉ chạy cho **một** acc, nhiều acc thì tool báo *"Chức năng này chỉ áp dụng cho một acc."*
+
+## Copy theo mẫu riêng
+
+Dùng khi bạn cần một dòng nhiều cột theo đúng thứ tự mình muốn, ví dụ để dán vào tool khác.
+
+<Steps>
+
+1. Tích acc, chuột phải, chọn **📋 Copy**, rồi **Tuỳ chọn định dạng...**. Hộp **Copy theo định dạng** mở ra, ghi *"Sẽ copy N acc, mỗi acc một dòng theo mẫu bên dưới."*
+
+2. Sửa ô **Mẫu copy**, hoặc bấm các nút trường bên dưới ô để chèn. Mỗi lần bấm, tool tự thêm dấu `|` ngăn với trường trước.
+
+3. Xem khung **Xem trước** (3 dòng đầu) có đúng ý chưa.
+
+4. Bấm <kbd>📋 Copy N dòng</kbd>. Chờ thông báo **Đã copy N dòng.**
+
+</Steps>
+
+Mẫu mặc định, cũng là ví dụ dễ hiểu nhất:
+
+```text
+{id}|{password}|{recovery_mail}|{twofa}|{proxy}
+```
+
+Mỗi `{…}` là một "chỗ trống" sẽ được thay bằng dữ liệu thật của từng acc. Các trường có thể chèn:
+
+| Trường | Nút trong hộp | Dữ liệu |
+| --- | --- | --- |
+| `{id}` | ID acc | ID acc. |
+| `{password}` | Mật khẩu | Mật khẩu. |
+| `{twofa}` | 2FA secret | Khoá 2FA. |
+| `{twofa_code}` | Mã 2FA hiện tại | Mã 6 số hiện tại. |
+| `{cookie}` | Cookie | Cookie đã lưu. |
+| `{proxy}` | Proxy | Proxy một dòng. |
+| `{proxy_host}`, `{proxy_port}` | Proxy host, Proxy port | Địa chỉ và cổng proxy. |
+| `{proxy_user}`, `{proxy_pass}` | Proxy user, Proxy pass | Tài khoản và mật khẩu proxy. |
+| `{recovery_mail}` | Email khôi phục | Email khôi phục. |
+| `{recovery_mail_password}` | Pass email KP | Mật khẩu email khôi phục. |
+| `{recovery_mail_backup}` | Email KP của email KP | Email khôi phục tầng hai. |
+| `{group}` | Nhóm | Tên nhóm. |
+| `{status}` | Trạng thái | Chưa rõ, Live, Checkpoint, Die. |
+| `{note}` | Ghi chú | Ghi chú (xuống dòng đổi thành dấu cách). |
+| `{timezone}`, `{language}` | Múi giờ, Ngôn ngữ | Múi giờ và ngôn ngữ đã dò theo proxy. |
+| `{folder}`, `{path}` | Tên thư mục, Đường dẫn profile | Thư mục profile của acc. |
+
+<Aside type="tip" title="Proxy dạng ip:cổng:user:pass">
+`{proxy}` cho ra dạng `http://user:pass@ip:cổng`. Muốn dạng `ip:cổng:user:pass`, dùng mẫu `{proxy_host}:{proxy_port}:{proxy_user}:{proxy_pass}`.
+</Aside>
+
+Tên trường gõ sai (không có trong bảng) sẽ cho ra ô trống, không báo lỗi, nên hãy xem khung **Xem trước**. Mẫu sai cú pháp thì khung xem trước ghi *"Mẫu sai: …"* và bấm Copy sẽ báo lỗi. Để trống ô mẫu rồi bấm Copy: *"Chưa nhập định dạng."* Mẫu bạn vừa dùng được **nhớ lại** cho lần sau, và hiện ở mục **Theo mẫu gần nhất** của nút <kbd>📋 Copy</kbd>.
+
+## Hộp Dữ liệu: xem rồi copy từng phần
+
+Bấm <kbd>📊 Dữ liệu N tk</kbd> (hoặc mục **📊 Xem chi tiết từng tab...**). Hộp **Dữ liệu N acc đã chọn** là một bảng gồm các cột chính: ID acc, Mật khẩu, 2FA, Mã 2FA hiện tại, Mail khôi phục, Cookie, Proxy, Ghi chú, Nhóm, Trạng thái.
+
+| Thao tác | Kết quả |
+| --- | --- |
+| Bấm vào một ô | Copy riêng ô đó. |
+| Bấm <kbd>⧉</kbd> ở đầu cột | Copy cả cột, mỗi acc một dòng. |
+| Bấm <kbd>📋 1</kbd>, <kbd>📋 2</kbd>… ở đầu dòng | Copy cả dòng theo các cột đã tích. |
+| Tích ô ở tiêu đề các cột rồi bấm <kbd>📋 Copy các cột đã tích</kbd> | Gộp nhiều cột thành mỗi acc một dòng. |
+| Chọn **Ký tự ngăn cách** | Gạch đứng, **Tab (dán vào Excel)**, dấu phẩy, hai chấm hoặc dấu cách. |
+| Tích ô ở cột **Acc** | Chỉ copy các acc đã tích. Không tích acc nào là copy tất cả. |
+| Chuột phải vào một acc | Menu copy từng thứ, kể cả **🔐 Mã 2FA mới (6 số)**. |
+| <kbd>＋ Thêm cột</kbd> | Hiện thêm các trường phụ có dữ liệu. |
+| <kbd>⟳ Mã 2FA mới</kbd> | Làm mới cột mã 2FA (mã đổi mỗi 30 giây). |
+| <kbd>⚙ Copy theo định dạng riêng…</kbd> (chân hộp) | Chuyển sang giao diện copy theo mẫu. Bấm <kbd>← Về bảng dữ liệu</kbd> để quay lại. |
+
+<Aside type="caution">
+Ô trống thì tool báo *"Ô này đang trống, không có gì để copy."* Acc chưa có 2FA thì báo *"Acc … chưa có secret 2FA."* Hộp này hiện mật khẩu và cookie, đừng mở khi đang chia sẻ màn hình.
+</Aside>

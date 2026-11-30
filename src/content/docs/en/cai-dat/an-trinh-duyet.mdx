@@ -1,0 +1,51 @@
+---
+title: Hide the browser
+description: Push the Firefox windows that the tool opens out of sight so you can do other work while the tool runs, switched on or off separately for each tab.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+When the tool posts or interacts automatically, it opens each account's Firefox window right on your screen. The **🙈 Ẩn trình duyệt theo tab** (*Hide browser per tab*) card makes those windows **step aside to the left of the screen** so they do not cover your work.
+
+<TutorialVideo id="cai-dat-an-trinh-duyet" />
+
+## Step by step
+
+<Steps>
+
+1. Click **⚙ Cài đặt** (*Settings*), choose the group **🎨 Giao diện & hiệu năng**, and scroll down to the **🙈 Ẩn trình duyệt theo tab** card.
+
+2. Flip the switch of the tab whose browser you want to hide to **on** (the switch turns green).
+
+3. The floating message **Ẩn trình duyệt (tab name): BẬT — trình duyệt của tab này sẽ bị dời sang trái, chừa 1 cm** (*Hide browser: ON, this tab's browser will be moved to the left, leaving 1 cm*) means it is applied. No saving needed.
+
+4. To show them again, flip the switch to **off**. The message reads **TẮT — trả trình duyệt về chỗ cũ** (*OFF, browser returned to its old place*).
+
+</Steps>
+
+## The switches
+
+Each switch only affects browsers opened by **that very tab**. All are **off** by default.
+
+| Switch | Hides the browser of |
+| --- | --- |
+| **Auto đăng fanpage** | Windows the tool opens when posting to fanpages automatically. |
+| **Auto đăng nhóm** | Windows the tool opens when posting into groups and scanning posts. |
+| **Auto đăng X** | Windows the tool opens when posting to X.com automatically. |
+| **Tương tác** | Windows the tool opens when running the Tương tác (*Interaction*) tab. |
+
+## What "hide" means
+
+- The window **keeps its size**, is moved to the left, and only a strip of about **1 cm** stays visible at the left edge of the main screen, in the lower half.
+- The window is **not minimized to the taskbar**, because a minimized Firefox runs slowly and can hang.
+- Switch it off and the window goes back to its **exact old position**.
+- The tool checks and applies every few seconds. The log records *"Dời N cửa sổ, trả lại M cửa sổ"* (*Moved N windows, returned M windows*).
+
+<Aside type="tip" title="Want to see a hidden window again">
+Look for the small strip at the left edge of the screen, or switch off that tab's switch. Closing the tool also returns the windows to their old place.
+</Aside>
+
+<Aside type="note">
+Profiles you open by hand (the **Mở** (*Open*) button on the account management page) are **not** hidden, since those are windows you want to see.
+</Aside>

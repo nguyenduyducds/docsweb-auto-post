@@ -1,0 +1,69 @@
+---
+title: AI content creation (group posts from photos + a script)
+description: Give Gemini product photos and a script, let AI write the posts (and redraw the photos), and have them added automatically to the group page's post queue.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+This feature is for **group pages**. You provide product photos (or just a script), pick a style and a language; **Gemini** writes the posts, can **redraw new photos** for each post, and adds the posts to the **📋 Bài chờ đăng** (Posts waiting) queue so the tool posts them on schedule.
+
+<TutorialVideo id="auto-dang-ai-sang-tao" />
+
+<Aside type="caution">
+This feature uses **Gemini Cookie**, not an API key. Paste / connect a cookie first, see [AI setup](/en/auto-dang/cau-hinh-ai/).
+</Aside>
+
+## Step by step
+
+<Steps>
+
+1. Open the group page's settings panel, step **3. Nội dung**, and set **Cách thêm nội dung** (How to add content) to **✨ AI viết content (Gemini Cookie)**. (You can also click **Khác ▾ → ✨ Mở chức năng AI Sáng tạo Content (Gemini Cookie)** in the queue box.)
+
+2. Connect the cookie: click <kbd>🍪 Mở Tab Dán Cookie từng Acc</kbd> (Open the per-account cookie tab), paste the cookie into **Luồng #1** (Thread #1) (or click <kbd>🌐 Lấy từ Chrome</kbd> and sign in to Gemini), click <kbd>🔌 Kết nối Luồng #1</kbd> (Connect thread #1). Wait for **✔ Đã kết nối (Live)**; the top bar shows `✔ Đã kết nối (1 luồng = 1 Acc Cookie)`.
+
+3. (Optional) click <kbd>📁 Chọn ảnh sản phẩm / bài viết…</kbd> (Choose product / post photos) to pick photos. With no photo, AI writes **text-only** posts from the script.
+
+4. Choose the **Phong cách AI** (AI style), for example **🛒 Bán hàng / Giới thiệu sản phẩm** (Sales / product intro), and the **Ngôn ngữ** (Language). Set **Số bài tạo ra** (Number of posts; 1 to 10).
+
+5. Fill the **📝 Kịch bản bài viết / Thông tin sản phẩm / Yêu cầu làm văn Facebook** (Post script / product info / writing request) box: product name, benefits, price, offer, how to contact... Click <kbd>+ Mẫu kịch bản Bán hàng ngắn gọn</kbd> (short sales script template) or <kbd>+ Mẫu Chia sẻ / Làm văn ngắn</kbd> (short sharing template) to prefill a frame.
+
+6. Click one of the two run buttons:
+   - <kbd>🎨✨ AI Tạo lại Ảnh + Viết Content & Tự thêm vào Hàng chờ</kbd>: AI writes the post and also draws a new photo for each post.
+   - <kbd>✍️ Chỉ viết Content (Giữ ảnh gốc) & Thêm vào Hàng chờ</kbd>: AI only writes the post and keeps your chosen photos.
+
+7. Wait for the blue bar starting with **✨ AI đang …** (for example writing, creating photos) to finish. The block **🎉 Kết quả AI vừa sáng tạo (N bài viết)** (Results, N posts) appears, each post with the chip **✔ Đã vào Hàng đợi "📋 Bài chờ đăng"** (already in the queue). The posts are already in the queue table below.
+
+</Steps>
+
+<Aside type="tip">
+While AI works you can **leave and do something else**: the page shows a `✨ …` label in the list, and posts that finish land in **Bài chờ đăng** with a notification. To stop midway click <kbd>■ Dừng AI</kbd> (Stop AI).
+</Aside>
+
+## Fields and buttons
+
+| Field / button | What it does |
+| --- | --- |
+| **Chọn Luồng Acc Cookie cho lịch này** (Choose the cookie thread for this page) | **⚡ Đa luồng: Chạy tất cả Acc Cookie** (Multi-thread: all cookie accounts, one Google account per thread, in parallel) or **👤 Chỉ dùng cho lịch này** (Only for this page; a fixed cookie account). |
+| **Model AI** | Pick the Gemini model. The newest is at the top; **⚡ Mặc định tài khoản** (Account default) follows the Gemini account. |
+| **Chế độ ghép ảnh** (Photo pairing mode; shown once photos are chosen) | **🖼 Mỗi ảnh tạo bài viết riêng** (each photo gets its own post; AI looks at each photo + the script) or **🗂 Phân tích gộp tất cả ảnh đang chọn** (analyze all chosen photos together; one group of photos makes the posts). |
+| **Phong cách AI** | Sales, Flash sale / promotion, Honest review, Emotional story, Tips sharing, Funny / trend, Touching / life, Free creative following the script. |
+| **Ngôn ngữ** | Tiếng Việt, Tiếng Anh (English), Tiếng Nhật (Japanese), Tiếng Hàn (Korean), Tiếng Trung (Chinese). |
+| **Số bài tạo ra** | `1` to `10`. In "each photo its own post" mode the total is photos times this number. |
+| **🎨 AI tự tạo lại ảnh mới cho từng bài viết** (AI redraws a new photo for each post) | Every post gets a newly drawn photo to avoid repetition. The **Yêu cầu tạo lại ảnh AI** (Photo redraw request) box lets you add instructions, for example `change the background to a luxury wooden table, warm studio light, keep the product unchanged`. |
+| <kbd>🎨 AI Tạo lại ảnh cho bài này</kbd> / <kbd>🎨 AI Tạo lại ảnh cho TẤT CẢ</kbd> | Redraws the photo of one result (or all results) and updates the queue. |
+| <kbd>➕ Đưa vào Hàng đợi Bài chờ đăng</kbd> | Adds a post to the queue again (the button becomes **➕ Thêm 1 bản nữa vào Hàng đợi**, "add one more copy", if the post is already there). |
+| <kbd>🖼 Sang tab Đăng bằng ảnh có tiêu đề</kbd> | Switches to the **🖼 Ảnh có tiêu đề** mode to view the queue. |
+| <kbd>■ Dừng AI</kbd> | Stops what the AI is doing (creating photos and writing posts) immediately. |
+
+The results block lets you **edit the text** of each post right in its box; your edit is what gets used when you click **➕ Đưa vào Hàng đợi Bài chờ đăng** for that post.
+
+{/* CẦN XÁC NHẬN: the checkbox "Tạo xong tự động đưa vào Hàng đợi" in the UI can be ticked/unticked, but on run the code always sends tu_dong_vao_hang_doi = true, so posts always enter the queue. This page describes "always enters the queue". */}
+
+<Aside type="note">
+The AI writes posts **without hashtags** (posts with hashtags often get removed by Facebook), keeps them **short**, and the tool strips hashtags if the AI slips one in. Choosing the "short" script templates usually gives 5-7 lines that are easy to read on a phone.
+</Aside>
+
+<Aside type="caution">
+Clicking run with neither photos nor a script gives `Hãy chọn ít nhất 1 ảnh sản phẩm HOẶC nhập kịch bản bài viết để AI sáng tạo!` (Choose at least 1 product photo OR enter a post script). With no cookie yet, the cookie tab opens and says `Chưa có Cookie Gemini — hãy dán Cookie từng Acc ở tab Cookie vừa mở rồi bấm Kết nối.` (No Gemini cookie: paste each account's cookie in the cookie tab that just opened, then click Connect).
+</Aside>

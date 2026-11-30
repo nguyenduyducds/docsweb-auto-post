@@ -1,0 +1,55 @@
+---
+title: Cập nhật & giấy phép
+description: Xem phiên bản đang dùng, kiểm tra bản mới, và xem tài khoản, hạn sử dụng, mã thiết bị của giấy phép trong nhóm Cập nhật & giấy phép.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Nhóm **⬆ Cập nhật & giấy phép** có ba thẻ xếp từ trên xuống: **⬆ Cập nhật tool**, **Giấy phép** và **📦 Chuyển máy**. Bài này nói về hai thẻ đầu. Thẻ **Chuyển máy** có bài riêng: [Chuyển máy: xuất và nhập gói](/cai-dat/chuyen-may/).
+
+<TutorialVideo id="cai-dat-giay-phep" />
+
+## Làm từng bước: xem giấy phép và kiểm tra bản mới
+
+<Steps>
+
+1. Bấm **⚙ Cài đặt** (hoặc bấm vào **tên tài khoản** ở góc trên bên phải), rồi chọn nhóm **⬆ Cập nhật & giấy phép** ở menu bên trái.
+
+2. Ở thẻ **⬆ Cập nhật tool**, đọc dòng **Đang dùng vX**. Đó là số phiên bản đang chạy.
+
+3. Bấm <kbd>🔄 Kiểm tra bản mới</kbd> để hỏi máy chủ. Nếu có bản mới, nút vàng <kbd>🎉 Có bản mới X — Cập nhật</kbd> hiện ra. Cách cập nhật ở bài [Cập nhật tool](/bat-dau/cap-nhat/).
+
+4. Kéo xuống thẻ **Giấy phép** để xem tài khoản, hạn dùng và mã thiết bị.
+
+</Steps>
+
+## Thẻ Cập nhật tool
+
+| Thành phần | Nghĩa là |
+| --- | --- |
+| **Đang dùng vX** | Số phiên bản đang chạy. Sau khi kiểm có thêm *mới nhất trên máy chủ: vY (kiểm lúc giờ:phút)*. |
+| **● Có bản mới X** (vàng) | Có bản mới hơn. Vài dòng **có gì mới** hiện kèm bên dưới. |
+| **● Bản mới nhất** (xanh) | Bạn đang dùng bản mới nhất. |
+| <kbd>🔄 Kiểm tra bản mới</kbd> | Hỏi máy chủ ngay. Đổi thành **Đang kiểm tra…** trong lúc chờ. |
+| <kbd>🎉 Có bản mới X — Cập nhật</kbd> | Đóng tool và cập nhật. Chỉ hiện khi có bản mới. |
+
+## Thẻ Giấy phép
+
+Thẻ này **chỉ để xem**, không có ô nào để sửa.
+
+| Dòng | Nghĩa là |
+| --- | --- |
+| **Tài khoản** | Tên tài khoản LVC đang đăng nhập. |
+| **Hạn sử dụng** | Ngày hết hạn và số ngày còn lại, dạng `dd/mm/yyyy (còn N ngày)`. Key vĩnh viễn ghi **Không giới hạn**. |
+| **Mã thiết bị** | Mã nhận dạng máy tính này. |
+
+<Aside type="tip" title="Cần gia hạn hoặc hỏi về số máy dùng key">
+Gửi cho LVC Media tên tài khoản và **Mã thiết bị** trong thẻ này khi cần gia hạn hay kiểm tra số máy dùng key. Đừng gửi mật khẩu.
+</Aside>
+
+<Aside type="note" title="Hết hạn thì sao?">
+Mỗi lần mở tool, tool hỏi máy chủ xem key còn hợp lệ không. Key hết hạn thì không đăng nhập được nữa. Làm lại hai bước ở [Đăng nhập bản quyền](/bat-dau/dang-nhap/) sau khi LVC Media gia hạn.
+</Aside>
+
+{/* CẦN XÁC NHẬN: câu thông báo chính xác khi key hết hạn (do máy chủ trả về) và việc tool có kiểm tra hạn lại khi đang chạy lâu không. */}

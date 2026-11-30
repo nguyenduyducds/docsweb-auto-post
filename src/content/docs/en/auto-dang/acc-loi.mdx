@@ -1,0 +1,84 @@
+---
+title: Account errors, checkpoint & reopening accounts
+description: Understand why an account is set aside from posting (errors, checkpoint, logout, spam), read the log messages and fix them with the Reopen account button.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The tool always tries to keep a page running: an account that runs into trouble is **set aside** while the other accounts keep posting. Once you have fixed the problem, click **↺ Mở lại acc** (Reopen account) to let that account post again.
+
+<TutorialVideo id="auto-dang-acc-loi" />
+
+## Spotting a stopped account
+
+In the page's settings panel, step **1. Tài khoản đăng** shows a red / orange summary line, for example `3 acc · ⛔ 1 checkpoint/đăng xuất · ⏸ 1 bỏ`. In the **Quản lý acc** box, the **Tình trạng acc** (Account status) column names each account's state:
+
+| Chip | Meaning |
+| --- | --- |
+| `⛔ checkpoint` | Facebook is holding the account for verification. |
+| `⛔ đăng xuất` (logged out) | The account's cookie no longer works. |
+| `⛔ bỏ (lỗi N lần)` (skipped, N errors) | The account failed repeatedly, so the tool set it aside. |
+| `⏳ giới hạn đăng — đăng lại HH:MM dd/mm` (posting limited, will resume) | The account is resting (for example blocked for spam) and resumes at that time. |
+| `⚠ lỗi N lần` (N errors) | A recent error, not yet at the skip limit. |
+
+The <kbd>↺ Mở lại acc</kbd> button only shows when some account needs reopening.
+
+## Step by step
+
+<Steps>
+
+1. Open the page's **5. Nhật ký** (Log) and find the latest red line to learn the reason (see the table below).
+
+2. Fix it **outside the tool**: for example open the account in the **Quản lý acc** tab, sign in by hand, clear the checkpoint or sign in again.
+
+3. Back on the page, in step **1. Tài khoản đăng** click <kbd>↺ Mở lại acc</kbd> (reopens every stopped account). Or click <kbd>👤 Quản lý acc</kbd>, tick the exact account and click <kbd>↺ Mở lại N acc</kbd>.
+
+4. Wait for the notice `Đã mở lại N acc.` (Reopened N accounts) and for the error chip to disappear. `Không có acc nào đang bị dừng.` (No account is stopped) means there was nothing to reopen.
+
+5. If the whole page turned itself off because no usable account was left, click <kbd>▶ Bật tự động đăng</kbd> again: turning it back on **automatically reopens every** stopped account.
+
+</Steps>
+
+<Aside type="note">
+The **Reset lỗi** button in **📊 Thống kê** is different from **Mở lại acc**: **Reset lỗi** only clears the number in the **Đăng lỗi** column and does not touch account states.
+</Aside>
+
+## When accounts are set aside
+
+- An account with ordinary errors in **2 time slots in a row** (counted per slot, not per item) is skipped.
+- **Checkpoint** or **logout** stops that account right away.
+- A **spam** block (group posting) makes the account rest for the **number of days** you set in **Bị chặn spam → nghỉ … ngày**, then it posts again by itself.
+- If **every account was skipped only because of ordinary errors** (not checkpoint / logout), the tool reopens them by itself at the start of the next slot to try again.
+- When no usable account is left because of checkpoint / logout, **the page turns itself off**.
+- A slot tries at most 3 items. **3 slots in a row** that post nothing turn the page off.
+
+## Log messages and what to do
+
+| Message | Meaning | What to do |
+| --- | --- | --- |
+| `ACC … BỊ CHECKPOINT — Facebook giữ acc lại để xác minh. ĐÃ DỪNG acc này; các acc khác vẫn đăng.` (ACCOUNT … HIT CHECKPOINT; this account is stopped, others keep posting) | Facebook demands verification of the account. | Sign in to the account manually, follow the verification, then **Mở lại acc**. |
+| `ACC … ĐÃ BỊ ĐĂNG XUẤT — cookie không còn dùng được. ĐÃ DỪNG acc này` (ACCOUNT … LOGGED OUT) | The login session expired (the tool already tried one automatic re-login and it did not work). | Sign in to the account again in **Quản lý acc**, then **Mở lại acc**. |
+| `acc … lỗi lần 1/2 — lỗi đủ 2 lần sẽ bỏ qua acc này.` (error 1 of 2; at 2 the account is skipped) | A first-error warning. | Look at the `… HỎNG — …` (FAILED) line just before it. |
+| `acc … lỗi 2 lần — BỎ QUA acc này, chỉ đăng bằng acc còn lại.` (2 errors; skipping this account) | The account failed repeatedly. | Check the account, then **Mở lại acc**. |
+| `ACC … BỊ FACEBOOK CHẶN VÌ SPAM — TẠM DỪNG N ngày, sẽ đăng lại lúc …. Bài này CHƯA lên, video giữ nguyên.` (BLOCKED FOR SPAM; paused N days; this post has NOT gone up) | Facebook limited the account's posting frequency. | Nothing to do, the account resumes by itself. To get blocked less, space out the times, post fewer items, add accounts. You can adjust the rest days. |
+| The **Trạng thái** column says `⏳ Bị giới hạn đăng — đăng lại lúc …` | Every account of the page is resting. | Wait until that time. |
+| `ĐÃ DỪNG trang này: TẤT CẢ acc đều bị checkpoint / đăng xuất.` (page STOPPED: ALL accounts hit checkpoint / logout) | No usable account left. | Clear the checkpoint / sign in again, then turn the page back on. |
+| `ĐÃ DỪNG trang này: … mốc giờ liên tiếp đều không đăng được bài nào` or `tất cả acc đều lỗi` (page STOPPED: N slots in a row posted nothing / all accounts failed) | Posting keeps failing. | **Try posting by hand**: post one video to the destination. If hand posting **works**, the fault is in the tool: contact support and attach the tool's error-report folder. If hand posting also **fails**, the account is blocked from posting by Facebook. |
+| `Trang bị lỗi, không tải lên được phần trăm nào — …` (the page is broken, nothing uploaded, not even a percent) | The posting page hangs at 0%. After **3 times in a row** the page turns off (`ĐÃ DỪNG tự động đăng`). | Try uploading one video by hand to see if the page is reachable, then turn it back on. |
+| `đã bấm Đăng rồi mới lỗi (…) — coi như ĐÃ ĐĂNG, không đăng lại. Nên kiểm tra thủ công.` (the error came after clicking Post; counted as POSTED, not reposted; please check by hand) | The error happened after Post was clicked, so the post may be live. | Check on Facebook. The tool deliberately **does not retry** to avoid double posting. |
+| `Trình duyệt đã đóng giữa chừng — … Bài này chưa đăng.` (the browser closed midway; this post is not posted) | The browser window was closed by hand or froze. | Do not close the window while the tool is posting. |
+| `Trang Business Suite không phản hồi.` / `Trang nhóm không phản hồi.` (the page does not respond) | The page loaded too slowly. | Check the network and the account's proxy, try again. |
+| `NGÔN NGỮ LẠ: giao diện đang là '…' — phải đổi sang tiếng Anh rồi mới đăng được.` (UNKNOWN LANGUAGE: the interface is '…'; switch to English first) | The account's Facebook is in a language the tool cannot read. | Change the account's Facebook language to English (or Vietnamese), then retry. |
+| `TIÊU ĐỀ QUÁ DÀI: Facebook báo "…" — nút Đăng không bật.` then `BỎ QUA …` (TITLE TOO LONG; skipped) | The file name used as the title is too long for a fanpage. | Shorten the video file name (rename it in Windows). That item is skipped and the tool moves to the next. |
+| `ACC CHƯA VÀO NHÓM — đã tự bấm 'Tham gia nhóm' nhưng nhóm CẦN DUYỆT` (ACCOUNT NOT IN THE GROUP; it clicked Join but the group needs approval) | The account is not a member and the group needs approval. | Wait for approval, or get the account into the group by hand. |
+| `Thư mục video KHÔNG TỒN TẠI: …` (video folder DOES NOT EXIST) | The drive is gone or the folder moved. | Plug the drive back in or choose the video folder again, then **Lưu cấu hình**. |
+| `Tới lượt nhưng chưa đăng được — … Khung vẫn còn, chưa tính là bỏ lỡ.` (its turn, but it could not post; the slot is kept, not counted as missed) | A scheduled page came due but no account was usable / setup incomplete. | Fix the account and **Mở lại acc**; the slot is still there so it runs on a later pass. |
+
+## The morning check ("Khám sáng")
+
+While a **fanpage** page is on, once a day, about 20 minutes before the first posting slot (or immediately when the tool is opened later than that), the tool opens the compose box with one account to **check without posting anything**. The log says `Khám sáng: composer bình thường (…)` (Morning check: composer normal), or `KHÁM SÁNG THẤY KHÁC LẠ — Facebook có thể vừa đổi giao diện` (MORNING CHECK SAW SOMETHING DIFFERENT: Facebook may have just changed its interface): when you see that, the day's slots may fail; tell support.
+
+<Aside type="tip">
+Prevention: use several rotating accounts, one proxy per account, space the times between pages with **🕒 Tạo giờ đăng bài**, and do not set **Chạy cùng lúc** too high.
+</Aside>

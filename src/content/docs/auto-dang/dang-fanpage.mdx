@@ -1,0 +1,94 @@
+---
+title: Auto đăng fanpage (Công khai)
+description: "Đăng video lên fanpage theo giờ bằng Meta Business Suite: chọn fanpage, thư mục video, đăng lẻ, xoá video sau khi đăng."
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Trang **Công khai** đến mốc giờ thì lấy **video kế tiếp** trong thư mục và đăng lên fanpage bằng acc của bạn. Mặc định tool mở **Meta Business Suite** bằng profile của acc, nạp video, điền nội dung rồi bấm Đăng, xong thì tự đóng trình duyệt.
+
+<TutorialVideo id="auto-dang-fanpage" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Vào **🎬 Auto đăng fanpage**, ở tab **Mặc định - Công khai** (hoặc tab Công khai bạn tạo) bấm <kbd>➕ Thêm fanpage</kbd>, đặt tên, bấm <kbd>Thêm</kbd>. Bảng cấu hình mở ra.
+
+2. Bước **1. Tài khoản đăng**: bấm <kbd>👤 Quản lý acc</kbd> → <kbd>➕ Thêm acc</kbd>, tích acc, bấm <kbd>Lưu danh sách acc</kbd>. Chi tiết ở bài [Acc đăng bài & luân phiên](/auto-dang/acc-luan-phien/).
+
+3. Bước **2. Nơi đăng: fanpage**: dán **ID hoặc link fanpage** vào ô **Đăng lên**, hoặc bấm <kbd>📄 Fanpage của acc</kbd> để tool liệt kê các fanpage acc đang quản lý, rồi bấm chọn một fanpage trong hộp **Fanpage của acc …**.
+
+4. Bấm <kbd>🔍 Nhận diện</kbd>. Chờ ô **Tên fanpage** hiện tên thật và dòng `→ tên fanpage` màu xanh. Tool có thể đổi ô ID sang số mà Business Suite dùng, kèm chữ `đã đổi sang ID mà Business Suite dùng`.
+
+5. Bước **3. Nội dung**: chọn **Cách thêm nội dung** (xem bảng dưới) và điền thư mục video.
+
+6. Bước **4. Lịch & tương tác**: chọn giờ đăng. Xem [Mốc giờ](/auto-dang/moc-gio/). Kiểm tra **Cách đăng** là **Mở business.facebook.com**.
+
+7. Bấm <kbd>💾 Lưu cấu hình</kbd>, rồi <kbd>▶ Đăng thử 1 bài</kbd> để thử, thấy trạng thái **Đang đăng…** và sau đó có dòng `ĐÃ ĐĂNG …` trong **5. Nhật ký** là đạt.
+
+8. Bấm <kbd>▶ Bật tự động đăng</kbd>.
+
+</Steps>
+
+<Aside type="tip">
+Muốn mở nhanh fanpage hay Business Suite bằng acc của trang, dùng nút <kbd>🔗 Fanpage</kbd> / <kbd>💼 Business</kbd> ngay trên dòng trang trong danh sách, hoặc <kbd>🔗 Mở fanpage</kbd> / <kbd>🌐 Mở Business</kbd> trong bước **2**. Cần nhập ID fanpage trước, acc phải có profile.
+</Aside>
+
+## Hai cách thêm nội dung
+
+Ô **Cách thêm nội dung** ở bước **3** (tool nhớ lựa chọn cho lần mở sau):
+
+| Cách | Dùng khi | Làm gì |
+| --- | --- | --- |
+| **🎬 Đăng lẻ video** | Đăng một vài video cụ thể | Bấm <kbd>📁 Chọn video...</kbd> (chọn được nhiều), gõ **tiêu đề** nếu muốn, rồi bấm <kbd>⚡ Đăng ngay 1 video</kbd> (đăng video đầu tiên đã chọn ngay bây giờ) hoặc <kbd>➕ Đưa vào lịch hẹn giờ</kbd> (chép video và tiêu đề vào thư mục của trang để đến giờ tool tự đăng). Bấm **✕ Bỏ chọn** để bỏ. |
+| **📂 Quét thư mục video** | Có sẵn một thư mục video, đến giờ tool tự lấy | Điền **Thư mục video** (hoặc <kbd>📁 Chọn…</kbd>, <kbd>📂 Mở</kbd> để mở thư mục). |
+
+Nếu trang chưa có thư mục mà bạn bấm **➕ Đưa vào lịch hẹn giờ**, tool tự tạo một thư mục riêng cho trang và điền vào ô **Thư mục video**. Chọn video xong mà chưa đưa vào lịch thì bấm **💾 Lưu cấu hình** cũng sẽ chép chúng vào thư mục.
+
+## Tool lấy video nào để đăng
+
+- Tool chỉ nhìn các file **nằm thẳng trong thư mục** (không vào thư mục con), đuôi `.mp4`, `.mov`, `.avi`, `.mkv`, `.flv`, `.wmv`, `.webm`, `.m4v`, `.mpg`, `.mpeg`.
+- Thứ tự là **theo tên file như Windows Explorer** (`Tập 2` đứng trước `Tập 10`), lấy video đứng trước, bài đã đăng thì bỏ qua. Muốn quyết định thứ tự thì đặt tên `01`, `02`, `03`.
+- Video chép dở (còn đang tăng dung lượng) được bỏ qua, tool xét video kế tiếp.
+- Bài nào lỗi thì tool chuyển sang bài kế tiếp (tối đa 3 bài mỗi mốc). Sau khi đăng được một bài, các mốc sau bắt đầu từ vị trí đó nên bài lỗi đứng trước bị bỏ qua; đi hết thư mục thì tool quay lại bài đầu.
+- Bài đã đăng thành công được tool nhớ để **không đăng trùng**, kể cả khi bạn tắt "xoá video".
+
+<Aside type="note">
+Ô gợi ý và dòng **Kiểu bài** trên giao diện ghi "lấy video cũ nhất", nhưng tool thực tế sắp theo **tên file** như trên. Dòng **Kiểu bài** hiện `Video (lấy video cũ nhất trong thư mục)`.
+</Aside>
+
+## Nội dung bài (tiêu đề / caption)
+
+Với fanpage, tool chọn nội dung theo thứ tự ưu tiên:
+
+1. Nội dung bạn gõ ở ô tiêu đề khi **Đăng lẻ**.
+2. File `.txt` **cùng tên** với video (ví dụ `clip1.mp4` đi với `clip1.txt`).
+3. Ô **Tiêu đề video** chung của trang.
+4. **Tên file** video (có thể làm sạch hoặc nhờ AI viết lại).
+
+Chi tiết cách làm sạch tên file, nhờ AI viết tiêu đề, nút **👁 Xem thử** ở bài [Tiêu đề & caption (có AI)](/auto-dang/tieu-de/).
+
+<Aside type="note">
+Tên file quá dài thì Facebook khoá nút **Đăng**. Tool tự **rút gọn tên file** khi tiêu đề vượt mức Facebook nhận (khoảng 255 byte, tiếng Việt có dấu tính nhiều byte hơn chữ không dấu) và ghi tên gốc đầy đủ vào file `.txt` đi kèm để caption vẫn đủ. Nhật ký có dòng `Tiêu đề … byte (Facebook chỉ nhận ~255 byte) — đã đổi tên video thành …`.
+</Aside>
+
+## Tuỳ chọn
+
+| Ô / nút | Làm gì |
+| --- | --- |
+| **Tiêu đề video** | Tiêu đề / nội dung chung cho video không có `.txt` riêng. Hỗ trợ mẫu xoay `{a\|b}` (mỗi lần đăng chọn ngẫu nhiên một phương án). Để trống thì lấy tên file. |
+| **Lấy tên file làm tiêu đề** | Tích để dùng tên file khi không có tiêu đề riêng. |
+| **Video dài hơn … giây thì bỏ qua** | `0` là theo nền tảng; Facebook đang hiện `không giới hạn`. Video dài hơn số này bị bỏ qua, tool không mở trình duyệt. |
+| **Đăng xong xoá video** | Bước **4**. Bật sẵn mặc định: đăng xong tool xoá video và `.txt` đi kèm khỏi thư mục. Tắt nếu muốn giữ file. |
+| **Cách đăng** | **Mở business.facebook.com** (mặc định, dùng profile acc) hoặc **Graph API (cần token)**: dán **Token fanpage** (ô ẩn; ô để trống nghĩa là giữ token cũ, chữ `✔ đã có token`). |
+| **🤝 Tương tác trước khi đăng** | Xem [Bảng điều khiển một trang](/auto-dang/bang-dieu-khien/). |
+
+<Aside type="caution">
+**Đăng xong xoá video** bật thì mỗi lần **⚡ Đăng ngay** / **▶ Đăng thử 1 bài** cũng xoá file, hộp xác nhận có dòng `Đăng xong sẽ XOÁ file khỏi thư mục.` Chỉ xoá khi video nằm trong **Thư mục video** của trang. Hãy copy video ra thư mục riêng cho tool, đừng trỏ vào thư mục gốc chứa bản duy nhất.
+</Aside>
+
+<Aside type="tip">
+Muốn đăng giờ ở nước khác, hẹn giờ đăng tương lai trên Business Suite, dùng tab **Đặt lịch**: [Đặt lịch fanpage](/auto-dang/dat-lich-fanpage/).
+</Aside>

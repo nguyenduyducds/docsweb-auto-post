@@ -1,0 +1,106 @@
+---
+title: License sign-in
+description: Sign in to your LVC account, enter the key to activate, automatic sign-in from the next run, check your expiry date and sign out.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Each time it opens, the tool shows the **Cổng đăng nhập bản quyền** (*License sign-in gate*) with two steps: sign in with your **LVC account**, then enter the **key tool** (license key) to activate it for this computer. After doing this once, the tool signs in by itself from then on.
+
+<TutorialVideo id="bat-dau-dang-nhap" />
+
+## Step by step
+
+<Steps>
+
+1. Open the tool. The window reads **Bước 1/2 · Cổng đăng nhập bản quyền** (*Step 1/2*) with the heading **Đăng nhập tài khoản** (*Sign in to your account*).
+
+2. Type the **Tên đăng nhập** (*Username*) and **Mật khẩu** (*Password*) that LVC Media gave you. To see the password as you type, tick **Hiện** (*Show*).
+
+3. Leave **Ghi nhớ thông tin đăng nhập** (*Remember my sign-in details*) ticked, then click <kbd>Đăng nhập</kbd> (*Sign in*). The line **⟳ Đang xác thực tài khoản...** (*Verifying your account...*) shows while you wait.
+
+4. On success the tool moves to **Bước 2/2** with the heading **Kích hoạt key tool** (*Activate key tool*). The sub-line shows **Đang đăng nhập:** (*Signed in as*) your username and the **Mã máy** (*Machine ID*).
+
+5. Paste your key into the **Key tool** box. Leave **Ghi nhớ key tool và giữ đăng nhập lần sau** (*Remember the key and stay signed in next time*) ticked.
+
+6. Click <kbd>Kích hoạt</kbd> (*Activate*). The line **⟳ Đang kiểm tra key tool...** (*Checking the key...*) appears. When activation finishes, the gate disappears and the main window opens. That is how you know you are done.
+
+</Steps>
+
+<Aside type="caution" title="You need Internet to get in">
+Each time it opens, the tool asks the license server whether your account and key are still valid. With no Internet, or a VPN, proxy or antivirus blocking the way to the server, the tool will not let you in.
+</Aside>
+
+## Fields and buttons
+
+### Step 1/2: Sign in to your account
+
+| Field / button | What it does | Notes |
+| --- | --- | --- |
+| **Tên đăng nhập** (Username) | The LVC account name from LVC Media. | This is **not** a Facebook account. If it is empty the browser reminds you to fill it in. |
+| **Mật khẩu** (Password) | The LVC account password. | Tick **Hiện** to see letters instead of dots. |
+| **Ghi nhớ thông tin đăng nhập** | Saves your name and password on this computer (encrypted) so the tool can sign in by itself next time. | Ticked by default. Untick and the tool **deletes** what it saved, so you must type it again every time. Untick it on a shared computer. |
+| <kbd>Đăng nhập</kbd> | Sends your name and password to the server. | While waiting, the button reads **Đang xác thực…** (*Verifying…*). |
+| <kbd>Thoát</kbd> (Exit) | Closes the tool. | The **×** at the top right of the gate also closes the tool. |
+
+### Step 2/2: Activate the key
+
+| Field / button | What it does | Notes |
+| --- | --- | --- |
+| **Mã máy** (Machine ID) | An identifier for this computer, shown in the sub-line. | View only. Send it to LVC Media when you need support about how many computers use a key. Do not post it publicly. |
+| **Key tool** | The box for the key from LVC Media. | Paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>. If a key was remembered, the box is filled in for you. |
+| **Ghi nhớ key tool và giữ đăng nhập lần sau** | Saves the key and the session so the tool can enter by itself next time. | Ticked by default. Untick and the tool deletes the saved key and session. |
+| <kbd>← Quay lại</kbd> (Back) | Back to Step 1 to change account. | |
+| <kbd>Kích hoạt</kbd> | Sends the key to the server to be checked for this computer. | While waiting, the button reads **Đang kiểm tra key tool…**. |
+
+The line **Key gắn với máy này. Đổi máy thì cần kích hoạt lại.** (*The key is tied to this computer. Switching computers needs a new activation.*) reminds you that the key is checked against the machine ID.
+
+## From the next run: automatic sign-in
+
+If you left both "remember" boxes ticked, each time you open the tool it will:
+
+1. Show the gate with the line **⟳ Đang đăng nhập lại bằng phiên đã lưu (username)...** (*Signing in again with the saved session...*).
+2. Sign in again with the remembered name and password, then re-check the remembered key.
+3. If valid, go straight to the main window without asking anything.
+
+**No Internet when the tool opens** (for example the tool starts with Windows before the network is up): the tool **keeps the saved session** and retries after **30 seconds**; the status line reads *"… Tự thử lại sau 30 giây..."* (*Retrying in 30 seconds*). You do not need to click anything. As soon as the network is up, the tool gets in.
+
+If the server refuses (password changed, key expired or revoked…), the tool stops at the gate with a red line starting **Cần đăng nhập lại:** (*Please sign in again*) or **Cần kích hoạt lại:** (*Please activate again*). Redo the two steps above.
+
+## See your account, expiry date and machine ID
+
+Go to **Cài đặt** (*Settings*) → **Cập nhật & giấy phép** (*Updates & license*). The **Giấy phép** (*License*) card shows **Tài khoản**, **Hạn sử dụng** (format `dd/mm/yyyy (còn N ngày)`, or **Không giới hạn** for a lifetime key) and **Mã thiết bị**. See also [Updates & license](/en/cai-dat/cap-nhat-giay-phep/).
+
+## Sign out
+
+Click **↪ Đăng xuất** at the bottom of the left sidebar. A confirmation box asks *"Xoá tài khoản và key tool đã lưu trên máy này? Bạn sẽ quay lại màn hình đăng nhập."* (*Delete the account and key saved on this computer? You will return to the sign-in screen.*) Click <kbd>Đồng ý xoá / thực hiện</kbd> to sign out, or <kbd>Huỷ bỏ</kbd> (*Cancel*) to keep everything.
+
+<Aside type="caution" title="Have your account and key ready before signing out">
+Signing out deletes the saved name, password, key and session on this computer, so next time you must type the name and password and paste the key again. Signing out does **not** delete your accounts, profiles or posting schedules.
+</Aside>
+
+## Where your sign-in details are stored
+
+The name, password, key and session are stored **outside the tool folder** (in your Windows user profile, in a folder called `LVC Auto Post`) and encrypted for the Windows account in use. So:
+
+- Updating the tool or moving the tool folder does **not** lose your sign-in.
+- Copying the tool to another computer, or signing in with a different Windows account, means signing in and activating again.
+
+## Common errors
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| Nhập đủ tên đăng nhập và mật khẩu. | The name or password box is empty. | Fill in both. |
+| Sai tài khoản hoặc mật khẩu. (mã 401) | The server rejected the name or password. The final **mã** (code) number comes from the server. | Retype it, watching capitals and spaces. Tick **Hiện** to check. Still failing: contact LVC Media. |
+| Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại. (…) | No Internet, or a VPN, proxy or antivirus is blocking the connection. | Check the Internet, turn off VPN and proxy, allow the tool in your antivirus. |
+| Lỗi kết nối máy chủ: … | An unknown error while calling the server during sign-in. | Try again in a few minutes. If it persists, send the exact sentence to [support](/en/ho-tro/lien-he/). |
+| Nhập key tool. | The **Key tool** box is empty. | Paste the key. |
+| Key tool không hợp lệ cho máy này. | The server says the key cannot be used on this computer. | Check the key for missing or extra characters. Still failing: contact LVC Media. |
+| Kích hoạt thất bại. (mã …) | The server refused activation. | Read the reason that comes with it, and send it to support if unclear. |
+| Chưa đăng nhập tài khoản. | Step 2 ran while you were not signed in to the account. | Click <kbd>← Quay lại</kbd>, sign in again, then activate. |
+| Máy chủ trả về dữ liệu không có chữ ký. / Chữ ký của máy chủ không hợp lệ. | The data from the server was altered on the way, usually by software interfering with the network. | Turn off VPN, proxy or anything that interferes with the network and try again. |
+| Chưa kết nối được lõi ứng dụng — đợi vài giây rồi thử lại. | The tool has not finished starting. | Wait a few seconds and click again. |
+| Cần đăng nhập lại: … / Cần kích hoạt lại: … | Automatic sign-in was rejected by the server. | Sign in and activate by hand. |
+| Lỗi kết nối (…). | Automatic sign-in hit an odd error. | Sign in by hand. |
+| Chưa đăng nhập / kích hoạt key tool. | A feature was called before you passed the sign-in gate. | Complete both sign-in steps. |

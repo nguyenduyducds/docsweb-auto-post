@@ -1,0 +1,96 @@
+---
+title: Main window tour
+description: Get to know the left sidebar, the top bar, the notification bell, the light/dark button, the update and shutdown labels, and how to minimize, maximize and close the tool.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+After you sign in you see the main window of LVC Auto Post. This page points out each area so you know where every button is. The window has no Windows title bar: the minimize, maximize and close buttons are inside the tool.
+
+<TutorialVideo id="bat-dau-cua-so-chinh" />
+
+## Step by step
+
+<Steps>
+
+1. Look at the **left sidebar** (dark background): this is the main menu. Click an item to switch pages; the open page is highlighted.
+
+2. Click the gold **Tạo profile** (*Create profile*) button at the top of the left sidebar to add a new account. The **Tạo profile** window opens.
+
+3. Look at the **top bar**: the page name is on the left; on the right are the light/dark button, the notification bell, your account name and three window controls.
+
+4. Click the **bell** to open **Nhật ký hoạt động** (*Activity log*). See [Activity log](/en/ho-tro/nhat-ky/).
+
+5. Click the **sun** or **moon** button to switch between **Sáng** (*Light*) and **Tối** (*Dark*). The look changes at once, no saving needed.
+
+6. Click **⚙ Cài đặt** (*Settings*) at the bottom of the left sidebar to adjust the browser, updates and shutdown timer. See [The Settings page](/en/cai-dat/tong-quan/).
+
+</Steps>
+
+## Left sidebar
+
+| Item | What it does |
+| --- | --- |
+| **LVC Auto Post** (logo) | Drag the logo to move the window. Click the **«** arrow button on its right to **Thu gọn thanh bên** (*Collapse the sidebar*, only icons remain) and click again to **Mở rộng thanh bên** (*Expand*). |
+| **Tạo profile** | Opens the new-account dialog. The account belongs to the platform currently chosen on the account management page (Facebook, X or YouTube). When collapsed only a **+** remains. |
+| **📋 Quản lý acc** (*Manage accounts*) | The list of accounts and profiles. The number on the right is how many accounts you have. |
+| **🎬 Auto đăng fanpage** (*Auto post to fanpage*) | The schedule that posts videos to fanpages automatically. The number is how many pages you created. |
+| **👥 Auto đăng nhóm** (*Auto post to groups*) | The schedule that posts into Facebook groups, plus post scanning. The number is how many pages you created. |
+| **🐦 Auto đăng X** (*Auto post to X*) | The schedule that posts to X.com. The number is how many pages you created. |
+| **🤖 Trợ lí AI** (*AI assistant*) | The chat box for supervising and commanding the tool. |
+| **🤝 Tương tác** (*Interaction*) | The account interaction feature group (has its own guide). |
+| **📜 Nhật ký** (*Log*) | The activity log. The number is how many recent lines. |
+| **⚙ Cài đặt** | The tool's settings page. |
+| **↪ Đăng xuất** (*Sign out*) | Deletes the saved account and key and returns to the sign-in gate. See [License sign-in](/en/bat-dau/dang-nhap/). |
+| **v… · Firefox Portable** | The running version number. |
+| **💬 Hỗ trợ: Nhóm Zalo** (*Support: Zalo group*) | Opens the support Zalo group in your default browser. Hidden when the sidebar is collapsed. |
+
+<Aside type="note">
+The sidebar collapses by itself when you drag the window narrow (under about 1020 pixels) and expands again when the window is wide enough (from about 1220 pixels).
+</Aside>
+
+## Top bar
+
+| Element | What it does |
+| --- | --- |
+| **Page name** | Shown on the left for the account management, Auto đăng Fanpage, Auto đăng nhóm and Auto đăng X.com pages. |
+| **⬆ Bản mới X** (green button) | Only appears when a new version exists. Click to open Settings and update. See [Update the tool](/en/bat-dau/cap-nhat/). |
+| **⏻ Tắt máy HH:MM (còn N′)** (outlined red label) | Only appears when you have set a shutdown timer (*Shutdown HH:MM, N minutes left*). Click to open Settings and cancel it. See [Shutdown timer](/en/cai-dat/hen-gio-tat-may/). |
+| **Light/dark button** | Switches between Light and Dark immediately. |
+| **Bell** | Opens the **Activity log**. A small red dot appears when the log has lines. |
+| **Account name** | A circle with two initials plus the signed-in account name. Click to open Settings. |
+| **Thu nhỏ / Phóng to / Đóng** (*Minimize / Maximize / Close*) | Three buttons at the top right. |
+
+### Floating messages
+
+The result of an action (saved, profile opened, error…) shows as a **floating message at the top center** of the window and disappears after a few seconds. Long messages stay longer so you can read them. To review what the tool has done, open **Nhật ký**.
+
+## Moving and resizing the window
+
+- **Move**: press and hold on an empty spot of the top bar, or on the logo in the sidebar, and drag.
+- **Maximize or restore the size**: double-click an empty spot of the top bar, or click **Phóng to**.
+- **Resize**: drag an edge or corner of the window. The window cannot get smaller than about 760×480.
+
+## Confirmation and system boxes
+
+Anything hard to undo (delete, sign out, shutdown timer…) always asks first with a confirmation box:
+
+| Button | Meaning |
+| --- | --- |
+| <kbd>Đồng ý</kbd> | Agree to do it. |
+| <kbd>Đồng ý xoá / thực hiện</kbd> (red button) | Agree to something more dangerous, such as deleting or signing out. |
+| <kbd>Huỷ bỏ</kbd> | Do nothing. |
+| <kbd>Đã hiểu</kbd> | Close a **🔔 Thông báo hệ thống** (*System notice*) box (read-only). |
+
+## The task log bar at the bottom
+
+While the tool runs a long job (bulk sign-in, creating profiles, moving to a new computer…), a small bar **📋 Nhật ký tác vụ (N tác vụ)** (*Task log, N tasks*) appears at the bottom of the window. Click it to see progress, click **■ Dừng** (*Stop*) or view **Kết quả** (*Results*). Details are in [Activity log](/en/ho-tro/nhat-ky/).
+
+## Closing the tool
+
+Click the **Đóng** (*Close*) button at the top right. The tool closes at once and does not ask again.
+
+<Aside type="caution" title="When the tool closes, the auto-post schedule stops">
+For the schedule to run, **the tool must be open** (it can be minimized to the taskbar). Closing the tool stops the schedule. Firefox windows that are open are separate processes and are not closed, and browsers that were hidden return to their old place. To have the tool start by itself when the computer starts, see [Start with Windows](/en/cai-dat/khoi-dong-windows/).
+</Aside>

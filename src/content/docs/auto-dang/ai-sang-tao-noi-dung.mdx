@@ -1,0 +1,69 @@
+---
+title: AI Sáng tạo Content (bài nhóm từ ảnh + kịch bản)
+description: Gửi ảnh sản phẩm và kịch bản cho Gemini, để AI viết bài (và vẽ lại ảnh) rồi tự đưa vào hàng đợi Bài chờ đăng của trang nhóm.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Chức năng này dành cho **trang nhóm**. Bạn đưa vào ảnh sản phẩm (hoặc chỉ một kịch bản), chọn phong cách và ngôn ngữ; **Gemini** viết bài, có thể **vẽ lại ảnh mới** cho từng bài, rồi tự thêm các bài vào hàng đợi **📋 Bài chờ đăng** để tool đăng theo giờ.
+
+<TutorialVideo id="auto-dang-ai-sang-tao" />
+
+<Aside type="caution">
+Chức năng này dùng **Gemini Cookie**, không dùng API key. Cần dán / kết nối cookie trước, xem [Cấu hình AI](/auto-dang/cau-hinh-ai/).
+</Aside>
+
+## Làm từng bước
+
+<Steps>
+
+1. Mở bảng cấu hình của trang nhóm, bước **3. Nội dung**, chọn **Cách thêm nội dung** là **✨ AI viết content (Gemini Cookie)**. (Cũng có thể bấm **Khác ▾ → ✨ Mở chức năng AI Sáng tạo Content (Gemini Cookie)** ở khung hàng đợi.)
+
+2. Kết nối cookie: bấm <kbd>🍪 Mở Tab Dán Cookie từng Acc</kbd>, dán cookie vào ô của **Luồng #1** (hoặc bấm <kbd>🌐 Lấy từ Chrome</kbd> rồi đăng nhập Gemini), bấm <kbd>🔌 Kết nối Luồng #1</kbd>. Chờ nhãn **✔ Đã kết nối (Live)**, ở thanh trên hiện `✔ Đã kết nối (1 luồng = 1 Acc Cookie)`.
+
+3. (Tuỳ chọn) bấm <kbd>📁 Chọn ảnh sản phẩm / bài viết…</kbd> để chọn ảnh. Không chọn ảnh thì AI viết bài **thuần chữ** theo kịch bản.
+
+4. Chọn **Phong cách AI** (ví dụ **🛒 Bán hàng / Giới thiệu sản phẩm**) và **Ngôn ngữ**. Đặt **Số bài tạo ra** (từ 1 đến 10).
+
+5. Điền ô **📝 Kịch bản bài viết / Thông tin sản phẩm / Yêu cầu làm văn Facebook**: tên sản phẩm, công dụng, giá, ưu đãi, cách liên hệ... Bấm <kbd>+ Mẫu kịch bản Bán hàng ngắn gọn</kbd> hoặc <kbd>+ Mẫu Chia sẻ / Làm văn ngắn</kbd> nếu muốn điền khung mẫu.
+
+6. Bấm một trong hai nút chạy:
+   - <kbd>🎨✨ AI Tạo lại Ảnh + Viết Content & Tự thêm vào Hàng chờ</kbd>: AI vừa viết bài vừa vẽ ảnh mới cho từng bài.
+   - <kbd>✍️ Chỉ viết Content (Giữ ảnh gốc) & Thêm vào Hàng chờ</kbd>: AI chỉ viết bài, giữ ảnh bạn chọn.
+
+7. Chờ thanh xanh bắt đầu bằng **✨ AI đang …** (ví dụ viết bài, tạo ảnh) chạy xong. Khối **🎉 Kết quả AI vừa sáng tạo (N bài viết)** hiện ra, mỗi bài có chip **✔ Đã vào Hàng đợi "📋 Bài chờ đăng"**. Bài đã nằm sẵn trong bảng hàng đợi ở bên dưới.
+
+</Steps>
+
+<Aside type="tip">
+Trong lúc AI chạy bạn **thoát ra làm việc khác được**: lịch hiện nhãn `✨ …` ở danh sách, bài tạo xong tự nằm trong **Bài chờ đăng** và có thông báo. Muốn dừng giữa chừng, bấm <kbd>■ Dừng AI</kbd>.
+</Aside>
+
+## Các ô và nút
+
+| Ô / nút | Làm gì |
+| --- | --- |
+| **Chọn Luồng Acc Cookie cho lịch này** | **⚡ Đa luồng: Chạy tất cả Acc Cookie** (mỗi luồng một tài khoản Google, chạy song song) hoặc **👤 Chỉ dùng cho lịch này** (gán cố định một acc cookie cho trang). |
+| **Model AI** | Chọn model Gemini. Đầu danh sách là model mới nhất; **⚡ Mặc định tài khoản** để theo tài khoản Gemini. |
+| **Chế độ ghép ảnh** (hiện khi đã chọn ảnh) | **🖼 Mỗi ảnh tạo bài viết riêng** (AI nhìn từng ảnh + kịch bản) hoặc **🗂 Phân tích gộp tất cả ảnh đang chọn** (một nhóm ảnh ra bài). |
+| **Phong cách AI** | Bán hàng, Sale sập sàn / Khuyến mãi, Review chân thực, Kể chuyện cảm xúc, Chia sẻ mẹo hay, Hài hước / Bắt trend, Cảm động / Đời sống, Tự do sáng tạo theo kịch bản. |
+| **Ngôn ngữ** | Tiếng Việt, Tiếng Anh, Tiếng Nhật, Tiếng Hàn, Tiếng Trung. |
+| **Số bài tạo ra** | `1` đến `10`. Ở chế độ mỗi ảnh một bài, tổng số bài là số ảnh nhân số này. |
+| **🎨 AI tự tạo lại ảnh mới cho từng bài viết** | Mỗi bài có một ảnh vẽ mới, tránh trùng lặp. Ô **Yêu cầu tạo lại ảnh AI** để dặn thêm, ví dụ `đổi nền sang bàn gỗ sang trọng, ánh sáng studio ấm áp, giữ nguyên sản phẩm`. |
+| <kbd>🎨 AI Tạo lại ảnh cho bài này</kbd> / <kbd>🎨 AI Tạo lại ảnh cho TẤT CẢ</kbd> | Vẽ lại ảnh của một bài (hoặc tất cả bài kết quả) và cập nhật vào hàng đợi. |
+| <kbd>➕ Đưa vào Hàng đợi Bài chờ đăng</kbd> | Thêm lại một bài vào hàng đợi (nút đổi thành **➕ Thêm 1 bản nữa vào Hàng đợi** nếu bài đã có). |
+| <kbd>🖼 Sang tab Đăng bằng ảnh có tiêu đề</kbd> | Chuyển sang cách **🖼 Ảnh có tiêu đề** để xem hàng đợi. |
+| <kbd>■ Dừng AI</kbd> | Dừng ngay việc AI đang tạo ảnh và viết bài. |
+
+Khung kết quả cho phép **sửa chữ** của từng bài ngay trong ô; bản sửa dùng khi bạn bấm **➕ Đưa vào Hàng đợi Bài chờ đăng** cho bài đó.
+
+{/* CẦN XÁC NHẬN: ô "Tạo xong tự động đưa vào Hàng đợi" trên giao diện có thể tích/bỏ, nhưng khi bấm chạy code luôn gửi tu_dong_vao_hang_doi = true, nên bài luôn vào hàng đợi. Bài viết đang mô tả "luôn vào hàng đợi". */}
+
+<Aside type="note">
+Bài AI viết **không kèm hashtag** (bài có hashtag hay bị Facebook gỡ), viết **ngắn gọn**, và tool tự xoá hashtag nếu AI lỡ viết. Chọn mẫu kịch bản "ngắn gọn" thường cho kết quả 5-7 dòng dễ đọc trên điện thoại.
+</Aside>
+
+<Aside type="caution">
+Bấm chạy mà chưa có ảnh lẫn kịch bản thì tool báo `Hãy chọn ít nhất 1 ảnh sản phẩm HOẶC nhập kịch bản bài viết để AI sáng tạo!`. Chưa có cookie thì mở sẵn tab cookie và báo `Chưa có Cookie Gemini — hãy dán Cookie từng Acc ở tab Cookie vừa mở rồi bấm Kết nối.`
+</Aside>

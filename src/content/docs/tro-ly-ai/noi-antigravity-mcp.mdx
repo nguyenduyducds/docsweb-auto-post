@@ -1,0 +1,69 @@
+---
+title: Nối Antigravity qua cổng MCP
+description: Cho Antigravity điều khiển tool từ xa qua cổng MCP chỉ máy này truy cập được, kết nối một chạm, đổi token và biết nó làm được gì.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Ngoài ô chat trong tool, bạn có thể để **Antigravity** (trợ lí AI cài trên máy bạn) điều khiển tool qua **cổng MCP**. Antigravity gọi các công cụ của tool: xem báo cáo, quét bài, gửi bài vào lịch nhóm, bật hoặc tắt lịch. Nó **không** mở profile, **không** đăng ngay và **không** xoá lịch.
+
+<TutorialVideo id="tro-ly-ai-antigravity-mcp" />
+
+Cổng MCP mặc định **TẮT**, chỉ **máy này** truy cập được và luôn cần **token** (mật khẩu của cổng). Cài đặt nằm ở tab **⚙ Cài đặt**, thẻ **🤖 Cổng MCP (Antigravity điều khiển Quét bài)**.
+
+## Kết nối một chạm
+
+<Steps>
+
+1. Ở thanh bên trái bấm **⚙ Cài đặt**, tìm thẻ **🤖 Cổng MCP (Antigravity điều khiển Quét bài)**.
+
+2. Bấm <kbd>🔗 Kết nối Antigravity (1 chạm)</kbd>. Tool tự bật cổng rồi ghi cấu hình vào Antigravity, giữ nguyên các MCP khác và sao lưu file cũ (đuôi `.lvc-bak`).
+
+3. Khi xong, dòng trạng thái hiện **● Đã ghi cấu hình — mở lại / làm mới MCP trong Antigravity**. Tool cũng ghi đường dẫn file cấu hình ở dưới.
+
+4. Mở lại hoặc làm mới MCP trong Antigravity. Tắt hẳn Antigravity rồi mở lại nếu nó chưa nhận.
+
+5. Quay lại thẻ, kiểm tra công tắc **Cổng MCP đang bật** đang bật và dòng **● Đang chạy tại ...** màu xanh.
+
+</Steps>
+
+Bạn cũng có thể gõ `kết nối antigravity` trong khung chat **🤖 Trợ lí AI** (có thẻ xác nhận), tool làm việc tương tự.
+
+## Các nút trong thẻ
+
+| Nút / ô | Làm gì |
+| --- | --- |
+| <kbd>🔗 Kết nối lại Antigravity</kbd> | Hiện thay cho nút trên khi đã kết nối. Dùng khi Antigravity báo cấu hình **đã cũ**. |
+| <kbd>Gỡ khỏi Antigravity</kbd> | Gỡ mục `lvc-auto-post` khỏi cấu hình Antigravity, các MCP khác giữ nguyên. Có hỏi xác nhận. |
+| Công tắc **Cổng MCP đang bật** | Tắt đi thì Antigravity không điều khiển được nữa (cấu hình bên Antigravity vẫn giữ). |
+| **Cấu hình thủ công / đổi token** | Mở rộng khi cổng đang bật. Có **Cách 1 — qua địa chỉ (HTTP)** và **Cách 2 — qua lệnh (cần Python trên máy)**, nút <kbd>📋 Chép cấu hình cách 1</kbd> và <kbd>📋 Chép cấu hình cách 2</kbd>. Dùng khi nút một chạm không ghi được hoặc bạn dùng ứng dụng MCP khác. |
+| <kbd>🔑 Đổi token</kbd> | Tạo token mới, cũ hết hiệu lực. Nếu đã nối một chạm thì tool tự ghi token mới vào Antigravity. Cấu hình dán tay thì phải dán lại. |
+
+## Antigravity làm được gì
+
+| Việc | Ghi chú |
+| --- | --- |
+| Báo cáo ngày, lịch cần chú ý, chi tiết lỗi | Giống các lệnh trong ô chat, xem [Báo cáo và giám sát](/tro-ly-ai/bao-cao-giam-sat/). |
+| Xem acc Facebook, lịch nhóm, bảng bài, tiến độ tác vụ | Chỉ đọc. |
+| Quét bài nhóm Facebook, quét video bằng yt-dlp | Chạy nền, trả mã tác vụ. |
+| Gửi bài vào lịch nhóm, xoá dòng khỏi bảng bài | Thay đổi dữ liệu. |
+| Bật hoặc tắt lịch nhóm, bật hoặc dừng tương tác Facebook | Điều khiển lịch. |
+
+Tool cũng gửi cho Antigravity chỉ dẫn mặc định: chỉ **giám sát và báo cáo**, không tự bật tắt lịch, gửi bài, quét bài, xoá bài nếu bạn chưa bảo, và trả lời ngắn để tiết kiệm token.
+
+<Aside type="tip">
+Antigravity **không tự chạy vào giờ cố định**. Bạn gõ lệnh cho nó, hoặc dùng chức năng hẹn giờ của Antigravity nếu bản của bạn có.
+</Aside>
+
+<Aside type="caution">
+Thông báo hay gặp:
+- **Không bật được cổng MCP.** Cổng bị chương trình khác giữ hoặc có lỗi, dòng **● Chưa chạy:** ghi lý do.
+- **Không ghi được: ...** Không ghi được vào file cấu hình Antigravity, ví dụ file có chú thích nên không phải JSON hợp lệ. Tool **không dám ghi đè**, hãy dùng **Cấu hình thủ công**.
+- **● Cấu hình bên Antigravity đã cũ — bấm Kết nối lại.** Token hoặc cổng đã đổi.
+- **Antigravity chưa có mục lvc-auto-post để gỡ.** Chưa từng kết nối.
+</Aside>
+
+<Aside type="danger">
+Token là mật khẩu của cổng. Đừng gửi cho ai và đừng chụp màn hình phần **Cấu hình thủ công** vì địa chỉ có chứa token.
+</Aside>

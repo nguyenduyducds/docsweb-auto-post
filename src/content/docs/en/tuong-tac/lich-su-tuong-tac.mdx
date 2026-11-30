@@ -1,0 +1,68 @@
+---
+title: Interaction history
+description: See which account watched which Reel and liked which post; filter, search, copy links, open accounts and clear the history.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Every round of [Facebook interaction](/en/tuong-tac/tuong-tac-facebook/) is recorded: which account, when, **which video it watched**, **which post it liked**. You review it in the history screen, or open it quickly right inside an Auto posting page.
+
+<TutorialVideo id="tuong-tac-lich-su" />
+
+## Open the history
+
+There are three ways:
+
+| Way | What it shows |
+| --- | --- |
+| **🤝 Tương tác** tab → **📘 Facebook** → <kbd>📜 Mở lịch sử xem & Like (N bài)</kbd> (*Open watch & like history*) | The full history. |
+| Same place, click <kbd>📜 Xem bài (N)</kbd> in the **Lịch sử xem / like** column of one account | The history of that account only. |
+| In an Auto posting page: <kbd>🤝 Lịch sử tương tác các tab</kbd> (all tabs) or <kbd>🤝 Lịch sử tương tác tab này</kbd> (this tab) | A history window, without switching to the Interaction tab. The "this tab" version only includes accounts that are in the tab's schedules. |
+
+In the Interaction tab, the two view switches at the top are **👥 Danh sách Acc (N)** (*Account list*) and **📜 Lịch sử bài đã xem & đã Like (N bài · M ❤️)** (*History of watched and liked posts*).
+
+## Step by step
+
+<Steps>
+
+1. Open the history screen in one of the ways above.
+
+2. Read the three summary chips: **👁 Đã xem: N video** (*Watched*), **❤️ Đã Like: N bài** (*Liked*), **👤 Số phiên: N** (*Sessions*).
+
+3. In **Lọc theo Acc** (*Filter by account*) pick an account, or leave **Tất cả tài khoản** (*All accounts*).
+
+4. In **Hành động** (*Action*) choose **👁 Tất cả bài đã xem** (all watched posts) or **❤️ Chỉ bài Đã Like** (only liked posts).
+
+5. To search for something specific, type into **🔎 Tìm tiêu đề bài, link Reel hoặc UID acc…** (*Search post title, Reel link or account UID*).
+
+6. Click <kbd>🔄 Làm mới</kbd> (*Refresh*) if you just finished a run and do not see new posts yet. Click <kbd>🔄 Hiện tất cả (N bài)</kbd> (*Show all*) to clear every filter.
+
+</Steps>
+
+## The columns
+
+| Column | Meaning |
+| --- | --- |
+| **#** | Row number. |
+| **Thời gian** (*Time*) | When the tool watched the post. |
+| **Tài khoản tương tác** (*Account*) | The account name and UID. |
+| **Hành động** | **👁 Đã xem (N s)** or **❤️ Đã Like (N s)**, with the seconds watched. |
+| **Bài viết / Video Reel đã xem** (*Post / Reel video watched*) | The post title and link. |
+| **Thao tác** (*Actions*) | <kbd>📋 Copy link</kbd> copies the Reel link (the tool reports **Đã copy link bài Reel vào clipboard!**). <kbd>🌐 Mở Acc</kbd> (*Open account*) opens that account's profile. |
+
+For a session where the tool could not read individual posts, a summary row appears, for example **Phiên tương tác: đã xem N video, thả M like** (*Interaction session: watched N videos, N likes*).
+
+## Clear the history
+
+Click <kbd>🗑 Xoá lịch sử</kbd> (*Clear history*) in the history screen of the Interaction tab and confirm **Xoá toàn bộ lịch sử bài đã xem / đã like?** The tool reports **Đã xoá lịch sử tương tác.** This clears **all** history, not one account.
+
+<Aside type="caution">
+- **Chưa có bài nào khớp bộ lọc.** (no post matches the filter) The filter is too strict, click **🔄 Hiện tất cả**.
+- **Chưa có lịch sử tương tác nào. Chạy tương tác ở tab 🤝 Tương tác để có dữ liệu.** (no history yet, run interaction first) You have not run interaction yet.
+- Clearing the history cannot be undone.
+</Aside>
+
+<Aside type="note">
+This history is for **Facebook** interaction (watching Reels and liking). The results of the X Scenario are in the table and the **Tác vụ** bar of the Scenario screen, see [Run an X Scenario](/en/auto-x/kich-ban-x-chay/).
+</Aside>

@@ -1,0 +1,100 @@
+---
+title: Time slots & generating posting times
+description: Set posting times as a list of slots or every N minutes, understand how the tool catches up on slots that already passed, and generate staggered times for many pages.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+For **Công khai** (Public) fanpage pages and for **group** pages the tool posts by **your computer's clock**. You pick one of two modes: post at a **list of time slots**, or post one item **every N minutes**. (**Đặt lịch** pages have their own time settings, see [Scheduled fanpage posts](/en/auto-dang/dat-lich-fanpage/).)
+
+<TutorialVideo id="auto-dang-moc-gio" />
+
+## Step by step
+
+<Steps>
+
+1. Open the page's settings panel and go to step **4. Lịch & tương tác** (Schedule & interaction).
+
+2. On the **Đặt lịch** (Schedule) row, choose **Kiểu lập lịch** (Schedule mode): **Theo danh sách giờ** (By list of times) or **Cách nhau N phút** (Every N minutes).
+
+3. **Theo danh sách giờ**: type the slots in the **Giờ đăng** (Posting times) box, separated by commas, for example `7:00, 9:00, 11:00, 20:00`. Or click <kbd>Mặc định</kbd> (Default) to prefill 10 slots `07:00, 09:00, 11:00, 13:00, 15:00, 18:00, 19:00, 20:00, 21:00, 22:00`.
+
+4. **Cách nhau N phút**: in **Cứ cách … phút đăng 1 bài** (Every … minutes post 1) type the number of minutes (1 or more).
+
+5. (Optional) on the **Khung giờ gợi ý** (Suggested time ranges) row, open **🌍 Chọn khung giờ đăng…** (Choose posting time range) and pick a market or a general range. The tool fills the **Giờ đăng** box for you.
+
+6. Click <kbd>💾 Lưu cấu hình</kbd>. If a time is mistyped, the tool says `Giờ không hợp lệ: … Hãy nhập dạng HH:MM.` (Invalid time, use HH:MM) and **saves nothing**.
+
+</Steps>
+
+The **Giờ đăng** box accepts several spellings: `8:5`, `08.05`, `0805`, `8h05` all become `08:05`. Duplicates are merged and slots are sorted by time of day.
+
+## How the two modes differ
+
+| | **Theo danh sách giờ** | **Cách nhau N phút** |
+| --- | --- | --- |
+| At each due time | Posts **1 item** | Posts **1 item** |
+| The clock counts from | The PC clock | **After the previous post finished** (and the browser closed) |
+| Slots per day | Each slot runs **once per day**; closing and reopening the tool does not repeat a slot that already ran | No fixed slots |
+| Turning the switch on | Waits for the next slot (see **catching up** below) | Posts the first item **immediately** (`đã bật — sẽ đăng bài đầu ngay bây giờ`) |
+| Reopening the tool | See **catching up** | **The countdown restarts from the beginning**; no immediate post |
+| Folder out of videos | Logs `Mốc 07:00: thư mục không có video nào.` (slot 07:00: no videos in the folder) and waits for the next slot | Logs `Đến lượt đăng nhưng thư mục không có video nào.` (its turn, but no videos) |
+
+The page's **Trạng thái** (Status) column shows what the tool is waiting for, for example `N bài · mốc kế tiếp 09:00` (N items, next slot 09:00) or `N bài · bài kế tiếp 14:30` (next post 14:30). **Cách nhau N phút** mode also shows an `mm:ss` countdown next to the status.
+
+## Catching up on slots that already passed (list mode)
+
+When you **open the tool** or **turn a page on**, the tool looks at today's slots that already passed without running:
+
+- If the **most recent passed slot is no more than 60 minutes old**, the tool **posts exactly 1 item** to make up for it.
+- **Every older slot** is skipped (treated as done); the tool **does not burst-post** a pile of old items at once.
+
+Example: a page has slots 09:00, 11:00, 13:00. Turned on at 13:20: slot 13:00 is only 20 minutes old, so 1 item is posted and the other two are skipped. Turned on at 15:00: the latest slot (13:00) is 120 minutes old, so all three are skipped and the tool waits for the next slot (or tomorrow).
+
+The page log says it plainly, for example `Bật lúc 13:20: mốc 13:00 vừa qua 20 phút — chạy BÙ 1 bài cho mốc này; bỏ qua mốc cũ hơn (09:00, 11:00).` (Turned on at 13:20: slot 13:00 passed 20 minutes ago, so 1 catch-up item runs; older slots skipped), or `Bật lúc 15:00: bỏ qua mốc đã qua (…) — chờ mốc 18:00.`
+
+<Aside type="note">
+The 60-minute figure is the tool's default and **has no input box** in the interface. Catching up only applies to list mode. **Đặt lịch** pages do not use it; they have their own two checks.
+</Aside>
+
+## When a slot fails to post
+
+- For each slot the tool tries **up to 3 items** in a row: if one fails it closes the browser and tries the next. As soon as one posts, the slot is done.
+- If all 3 fail, it logs `đã thử 3 bài đều lỗi — hãy kiểm tra lại: …` (tried 3 items, all failed, please check) and waits for the next slot.
+- If **3 slots in a row** post nothing, the tool **turns the page off by itself** and logs `ĐÃ DỪNG trang này…` (This page has been STOPPED). To tell whether the tool or the account is at fault, see [Account errors & reopening accounts](/en/auto-dang/acc-loi/).
+
+## Suggested time ranges by market
+
+The **🌍 Chọn khung giờ đăng…** box has two groups:
+
+- **Peak hours by foreign market**: USA (Eastern, Central, Western), Canada, Brazil, Mexico, France, UK, Germany, Spain, Portugal, Italy, Turkey, UAE, India, Thailand, Indonesia, Philippines, Vietnam, Japan, South Korea, Australia. The tool **converts that country's peak hours into your PC time** and fills the box. A note explains it; if New York evening falls on the next morning in Vietnam, it adds `có mốc rơi sang hôm sau` (some slots fall on the next day).
+- **General ranges**: **📆 Cả ngày – 10 mốc** (All day, 10 slots), **⭐ 3 mốc vàng (7h – 12h – 20h)** (3 golden slots), **☀️ Buổi sáng** (Morning), **🌤 Buổi trưa** (Noon), **🌇 Buổi chiều** (Afternoon), **🌙 Buổi tối** (Evening), **🦉 Đêm khuya** (Late night), **⏱ Mỗi 2 giờ** (Every 2 hours), **⏱ Mỗi 3 giờ** (Every 3 hours).
+
+<Aside type="caution">
+Peak hours are only **general suggestions** based on typical social-media habits, not official data. A daylight-saving change can shift them by 1 hour. After choosing you can still edit the **Giờ đăng** box freely.
+</Aside>
+
+## Generate staggered posting times
+
+When many pages (many accounts) post together, use **🕒 Tạo giờ đăng bài** so each page gets times a few minutes apart and they never collide.
+
+<Steps>
+
+1. In the tab toolbar click <kbd>🕒 Tạo giờ đăng bài</kbd>. The box **Tạo giờ đăng bài (lệch giờ tránh trùng)** (Generate posting times, staggered to avoid clashes) opens.
+
+2. In **List mốc giờ gốc** (Base time slots) type the base slots (default `7:00, 10:00, 19:00`).
+
+3. Fill **Số phút lệch** (Minutes of offset; default 3) and **Số dòng cần tạo** (Rows to create; default 10). Click <kbd>🕒 Tạo</kbd> (Create). Row i equals each base slot plus `i × offset minutes`. With a 3-minute offset: row 1 is `7:03, 10:03, 19:03`, row 2 is `7:06, 10:06, 19:06`...
+
+4. Each row has a page picker on the right (**— (không gửi)** (don't send) or `1. page name`). Click <kbd>↕ Gán theo thứ tự</kbd> (Assign in order) so row 1 goes to page 1, row 2 to page 2...
+
+5. Click <kbd>📨 Gửi vào các tab</kbd> (Send to the tabs). The tool asks for confirmation because **the pages' existing posting times will be replaced by the new ones**. You then get `Đã gửi list giờ vào N trang` (Sent the time list to N pages).
+
+</Steps>
+
+Other buttons in the box: <kbd>📋 Copy hết</kbd> (copy the whole table), a **Copy** button per row, <kbd>📤 Xuất TXT</kbd> (Export TXT; saves a file named `gio-dang-bai.txt`).
+
+<Aside type="tip">
+For normal pages the times you send become the slot list and the schedule mode switches to **Theo danh sách giờ**. For **Đặt lịch** pages they become the **Giờ đặt lịch video** (video schedule times); if that page is in list mode but has no **Giờ tool chạy** (tool run times), the tool warns `thiếu N giờ` (N times missing).
+</Aside>

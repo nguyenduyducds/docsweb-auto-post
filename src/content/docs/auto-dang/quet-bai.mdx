@@ -1,0 +1,104 @@
+---
+title: Quét bài (nhóm Facebook, YouTube, TikTok)
+description: Quét bài từ nhóm Facebook hoặc video từ YouTube/TikTok về bảng chờ xử lý, lọc đúng chủ đề bằng AI rồi gửi vào lịch nhóm để đăng lại.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+**🔎 Quét bài** lấy nội dung (chữ, ảnh, video) từ **nhóm Facebook** bằng acc của bạn, hoặc lấy **video từ YouTube / TikTok** bằng yt-dlp, rồi đưa về một bảng **bài chờ xử lý**. Từ bảng này bạn lọc, sửa, rồi **gửi vào trang nhóm** để đăng lại theo giờ.
+
+<Aside type="caution">
+Chỉ đăng lại những nội dung bạn **có quyền dùng lại**. Tool hiện nhắc điều này ngay ở hộp **Quét video**.
+</Aside>
+
+<TutorialVideo id="auto-dang-quet-bai" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Cần có sẵn **ít nhất một trang nhóm** (tab **👥 Auto đăng nhóm**, bấm **➕ Thêm nhóm**) để nhận bài. Nếu chưa có, ô **Lịch nhóm nhận bài** hiện `(chưa có lịch nhóm)`.
+
+2. Ở mục **👥 Auto đăng nhóm**, bấm nút <kbd>🔎 Quét bài</kbd> (hàng ngay dưới tên trang). Màn Quét bài mở ra; bấm lại nút để quay về danh sách trang.
+
+3. Bấm <kbd>⚙ Cài đặt quét</kbd> để chỉnh các tuỳ chọn (xem bảng bên dưới). Dải **Đang dùng:** phía trên tóm tắt các tuỳ chọn đang bật.
+
+4. Chọn cách quét:
+   - <kbd>🔎 Quét bài nhóm</kbd>: một acc, một nhóm.
+   - <kbd>🔎 Quét hàng loạt</kbd>: nhiều acc, mỗi acc một nhóm, chạy song song.
+   - <kbd>▶ Quét video (yt-dlp)</kbd>: video YouTube / TikTok.
+   - <kbd>✍ Thêm bài tay</kbd>: tự gõ caption và chọn ảnh.
+
+5. Điền hộp thoại theo hướng dẫn bên dưới rồi bấm **Quét**. Tool quét **ở nền**: tiến trình hiện ở thanh **Tác vụ**, mỗi acc một dòng kết quả.
+
+6. Chờ bảng xuất hiện các dòng bài với tình trạng **Sẵn sàng**. Dòng tổng kết dạng `Xong: N bài từ M acc` là đạt.
+
+7. Chọn **Lịch nhóm nhận bài**, rồi bấm <kbd>➡ Gửi N bài vào nhóm</kbd> (không tích dòng nào = gửi mọi bài trong bảng). Bài **rời khỏi bảng** và nằm trong **Bài chờ đăng** của trang đó, nơi tool tự xào caption bằng AI. Tool chuyển bạn sang trang nhóm vừa nhận bài.
+
+</Steps>
+
+## Các cách quét
+
+### Quét bài nhóm (một acc)
+
+Hộp **🔎 Quét nhóm mới**:
+
+| Ô | Làm gì |
+| --- | --- |
+| **Dùng acc (cookie + proxy)** | Chọn acc Facebook đã tạo profile. |
+| **Link nhóm** | Link dạng `https://www.facebook.com/groups/...` (phải chứa `/groups/`). |
+| **Số bài** | Từ 1 đến 200 (mặc định 20). |
+
+Acc phải **đã đăng nhập Facebook và là thành viên nhóm**. Tool mở nhóm trong trình duyệt bằng cookie và proxy của acc rồi lướt feed cho tới khi đủ số bài hoặc hết bài (khoảng 50 bài mất 1 đến 2 phút).
+
+### Quét hàng loạt
+
+Hộp **🔎 Quét hàng loạt**: tích nhiều acc ở cột trái, dán các link nhóm ở cột phải, **mỗi dòng một link**. Acc tích thứ nhất quét link dòng 1, acc thứ hai quét link dòng 2... Bảng bên dưới cho biết từng cặp ghép được chưa (`OK`) hay lỗi (`thiếu link`, `link không phải nhóm`, `chưa tạo profile`). Bấm <kbd>Quét tất cả</kbd>. Số bài tính **mỗi acc**.
+
+### Quét video (yt-dlp)
+
+Hộp **▶ Quét video bằng yt-dlp**:
+
+| Ô | Làm gì |
+| --- | --- |
+| **Nguồn** | Mỗi dòng một link kênh, playlist, video, **hoặc một từ khoá** (dòng không phải link `http` sẽ được tìm trên YouTube). |
+| **Số video mỗi nguồn** | Từ 1 đến 50 (mặc định 10). |
+| **Bỏ video dài hơn (phút)** | Mặc định 10, `0` là không giới hạn. |
+
+Tool **liệt kê trước** (chưa tải), bỏ video đã có hoặc quá dài, lọc theo chủ đề (nếu đang bật), rồi **chỉ tải video được giữ**. Tiêu đề video thành caption gốc để xào.
+
+### Thêm bài tay
+
+Hộp **✍ Thêm bài viết tay**: gõ **Caption**, bấm **Chọn ảnh...**, bấm **Thêm**. Bài vào bảng như bài quét. Nếu đang bật **Tự gửi**, bài đi luôn sang trang nhóm.
+
+## Cài đặt quét
+
+| Tuỳ chọn | Ý nghĩa |
+| --- | --- |
+| **🤖 Quét xong tự lọc, chỉ giữ bài đúng chủ đề (Gemini Cookie)** | Sau mỗi lần quét, AI loại bài lạc đề. Điền **Chủ đề cần giữ** (ô trống sẵn có một chủ đề mẫu về video AI, hãy sửa theo kênh của bạn). Bài lạc đề bị xoá kèm ảnh / video đã tải. **Gemini lỗi hoặc chưa kết nối cookie thì giữ nguyên hết**, không xoá nhầm. |
+| **➡ Quét xong tự gửi vào Auto đăng nhóm (rồi xào ở đó)** | Bật thì quét xong bài tự vào **Bài chờ đăng** của **Lịch nhóm nhận bài**. Tắt thì bạn gửi tay bằng nút **➡ Gửi**. |
+| **Lịch nhóm nhận bài** | Trang nhóm nhận bài (hiện dạng `tên trang — nhóm đích`). |
+| **Quét ẩn (không hiện cửa sổ trình duyệt)** | Mặc định bật: quét ngầm, không hiện cửa sổ. Nếu quét ra ít bài hơn bình thường thì bỏ tích. |
+| **Bỏ qua bài đã quét / đã gửi / đã xoá trước đó** | Mặc định bật. Tool nhớ các bài đã xử lý (hiện `đang nhớ N bài`) và không đưa lại lần quét sau. |
+| <kbd>♻ Quên lịch sử</kbd> | Xoá bộ nhớ ở trên: lần quét sau lấy lại cả những bài đã xử lý. Tool hỏi xác nhận. |
+| **Setup AI** | Nhà cung cấp AI, khoá, mẫu prompt dùng cho **xào caption**. Xem [Cấu hình AI](/auto-dang/cau-hinh-ai/). |
+
+## Làm việc với bảng bài
+
+| Cột / nút | Ý nghĩa |
+| --- | --- |
+| **Ảnh / Video** | `🖼 N` là có N ảnh, `🎬 1` là đã có video, `🎬✖ chưa có` là bài có video nhưng chưa tải được, `chỉ chữ` là bài chữ. |
+| **Tình trạng** | **Sẵn sàng**, **Thiếu video**, hoặc **Đã gửi · thiếu video** (đã gửi nhưng thiếu video: tải video rồi gửi lại). |
+| <kbd>Xem</kbd> hoặc bấm đúp dòng | Hộp **👁 Xem / đổi bài đã quét**: đọc đủ, sửa **Caption gốc**, bỏ bớt ảnh (bỏ tích), **▶ Phát video**, **⬇ Tải video**, **🌐 Mở link nguồn**, **🔗 Chép link**, **📂 Mở nơi lưu**. Chỉ **bỏ bớt** ảnh được, không thêm ảnh lạ. Bấm **Lưu thay đổi**. |
+| <kbd>⬇ Tải video</kbd> (hoặc **⬇ Tải video thiếu**) | Tải video cho bài chọn (hoặc mọi bài) còn thiếu video. |
+| <kbd>🧹 Lọc chủ đề</kbd> | Lọc tay các bài chọn theo chủ đề bằng Gemini Cookie. Tool hỏi xác nhận vì **bài lạc đề bị xoá khỏi bảng**. |
+| <kbd>🗑 Xoá N bài</kbd> / <kbd>🗑 Xoá hết</kbd> | Xoá bài khỏi bảng kèm ảnh / video đã tải. **Lần quét sau tool không đưa lại** chúng (muốn lấy lại dùng **♻ Quên lịch sử**). Cấu hình AI và mẫu prompt giữ nguyên. |
+
+<Aside type="note">
+Bài đã **gửi** sang trang nhóm thì rời khỏi bảng (hàng đợi của trang giữ bản riêng). Sửa bài đã gửi ở đây chỉ đổi bản trong bảng này, **bản trong hàng đợi không đổi**. Bài thiếu video được giữ lại trong bảng để bạn tải video rồi gửi lại.
+</Aside>
+
+<Aside type="caution">
+Gửi bài có video nhưng chưa tải được thì tool vẫn gửi nhưng **không kèm video** và báo `⚠ N bài có video nhưng CHƯA tải được — đang gửi không kèm video. Bấm ⬇ Tải video rồi gửi lại.` Lỗi quét thường gặp: `link nhóm không hợp lệ`, `chưa tạo profile`, `acc đang bận việc khác` (acc đang làm việc khác, thử lại sau), `không có trong bảng acc Facebook`.
+</Aside>

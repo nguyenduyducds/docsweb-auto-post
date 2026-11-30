@@ -1,0 +1,99 @@
+---
+title: Editing account details
+description: Edit one account with the full window, edit a single field, or overwrite the same value on many accounts at once.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The tool lets you edit at three levels: **the whole account** (one account), **a single field** (for one or many accounts) and **several fields at once** (for many accounts). Pick the level by how much you need to change.
+
+{/* ANH:BEGIN */}
+![The dialog for editing one account](../../../../assets/shots/tk-sua-acc.png)
+{/* ANH:END */}
+
+## Edit one whole account
+
+<Steps>
+
+1. Double-click the account's row, or tick exactly one account and click <kbd>Sửa</kbd> (*Edit*, on the third button row or at the end of the row).
+
+2. The **Sửa profile · UID** window opens with the same four tabs as [Create profile](/en/tai-khoan/tao-profile/). Edit whatever you want.
+
+3. Click <kbd>Lưu thay đổi</kbd> (*Save changes*), or <kbd>Lưu và mở</kbd> (*Save and open*) to save and then open Firefox.
+
+</Steps>
+
+The window only saves the boxes **you changed**, so work the tool is doing in the background (getting cookies, checking…) is not overwritten by the old copy in the window.
+
+If you **change the proxy**, the tool applies the new proxy to the profile and re-detects the time zone and language from it. If the account is busy with another job the tool says *"Đã lưu proxy mới cho …, nhưng acc đang bận việc khác nên chưa áp ngay: proxy tự áp ở lần mở profile tới…"* (New proxy saved, but the account is busy so it is not applied yet; it applies the next time the profile opens.)
+
+## Edit a single field
+
+<Steps>
+
+1. Tick accounts (one or many), right-click, choose **✏️ Sửa**.
+
+2. Choose the field to change, for example **Sửa mật khẩu** (*Edit password*). A small **Sửa mật khẩu — …** window opens.
+
+3. Type the new value and click <kbd>Lưu</kbd> (*Save*). With many accounts the value **overwrites all of them**. If the accounts currently have different values the window reminds you *"Các acc đang có giá trị khác nhau — lưu là thay hết."* (The accounts have different values, saving replaces all.)
+
+4. Wait for the message at the top of the screen, for example **Đã sửa mật khẩu cho 3 acc.** (*Password edited for 3 accounts*) If nothing differs it says *"Không có gì thay đổi (… vẫn như cũ)."* (Nothing changed.)
+
+</Steps>
+
+The items in **✏️ Sửa**:
+
+| Item | What it does |
+| --- | --- |
+| **Sửa tất cả...** (*Edit all*) | Opens the full window above. For **one** account only. |
+| **Sửa nhiều trường cùng lúc (hàng loạt)...** (*Edit several fields at once*) | Only shown when 2 or more accounts are selected. See below. |
+| **Sửa custom (hàng loạt)...** | Paste a list, each account with its own value. See [Bulk add](/en/tai-khoan/nhap-hang-loat/). |
+| **Sửa ID acc** | Change the ID. One account at a time, because the ID is the key that tells accounts apart. |
+| **Sửa mật khẩu**, **Sửa 2FA**, **Sửa cookie...** | Change one thing. The cookie window is a multi-line box. |
+| **Sửa proxy...** | Opens the proxy window, see [Assigning and changing proxies](/en/tai-khoan/proxy/). |
+| **Sửa email khôi phục**, **Sửa pass email khôi phục**, **Sửa email KP của email KP** | Change the three mail items. |
+| **Sửa nhóm**, **Sửa trạng thái** | Change the group or the status (**Chưa rõ**, **Live**, **Checkpoint**, **Die**). |
+| **Chuyên nghiệp (cột)** (*Professional, column*) | **Đánh dấu ĐÃ bật** (*Mark as ON*) or **Đánh dấu CHƯA bật** (*Mark as NOT on*): only edits the text in the **Chuyên nghiệp** column, it does not turn anything on in Facebook. |
+| **Sửa ghi chú...** | The notes window, see below. |
+| **Ngôn ngữ Facebook** | Switch the Facebook interface to **Tiếng Việt** or **English (US)**. See [User Agent, time zone and language](/en/tai-khoan/user-agent/). |
+| **Xoá cookie đã lưu** (*Delete saved cookie*) | Deletes the cookie in the table. The profile on disk keeps its login. The tool asks first, and says *"Các acc đã chọn vốn không có cookie."* (the selected accounts have no cookie) if there is nothing to delete. |
+
+Leaving a box empty and clicking **Lưu** **deletes that field's value** (the window says so: *"Để trống rồi bấm Lưu là xoá giá trị này."*).
+
+<Aside type="caution" title="Changing the ID of an account that has a profile">
+The profile folder is named after the ID. If you change the ID of an account that already has a profile, the tool asks: *"Đổi ID thành '…' thì tool sẽ tìm profile ở thư mục mới và coi như acc này chưa có profile. Thư mục cũ vẫn còn nguyên trên đĩa. Vẫn đổi?"* (The tool will look for the profile in the new folder and treat this account as having no profile. The old folder stays on disk. Change anyway?) In short, the old login in the old folder does not follow. Common errors: *"Đã có acc mang ID '…'."* (An account with this ID already exists.) and *"ID acc không được để trống."* (The account ID cannot be empty.)
+</Aside>
+
+## Edit several fields at once
+
+Use this when many accounts need the **same value**, for example the same group or note.
+
+<Steps>
+
+1. Tick two or more accounts and click <kbd>Sửa</kbd> on the third button row. The **Sửa hàng loạt — N acc** (*Bulk edit, N accounts*) window opens.
+
+2. For each field you want to change, type or choose the value. The tick box on the left switches on by itself when you type. A field that is **not ticked** stays as it is.
+
+3. Click <kbd>Lưu cho N acc</kbd> (*Save for N accounts*). Wait for **Đã sửa Nhóm, Ghi chú cho N acc.** (*Edited Group, Notes for N accounts*)
+
+</Steps>
+
+The fields in the window: **Nhóm** (choose **(Không nhóm)** to remove from groups), **Trạng thái**, **Mật khẩu FB**, **Mail khôi phục**, **Pass mail khôi phục**, **Mail KP của mail KP**, **Ghi chú**. **Ghi chú** has a **Thêm vào cuối** (*Append*) box: ticked appends after the old note, unticked overwrites.
+
+ID, cookie and 2FA are **not** in this window because each account has its own. Use **Sửa custom (hàng loạt)** for those.
+
+<Aside type="caution">
+- Clicking save with no field ticked: *"Chưa tích trường nào để sửa."* (No field ticked to edit.)
+- Ticking a field but leaving it empty: the tool asks *"Ô … đang để trống — sẽ XOÁ giá trị này của N acc. Vẫn làm?"* (The box is empty, this will DELETE the value for N accounts. Continue?) Clicking **Đồng ý** really deletes.
+- Choosing **Thêm vào cuối** without typing a note: *"Chưa nhập ghi chú để thêm vào."* (No note entered to append.)
+</Aside>
+
+## Notes
+
+Right-click, **✏️ Sửa**, **Sửa ghi chú...** opens the **Ghi chú — …** window. With several accounts selected there are two modes above the box: **Ghi đè** (*Overwrite*, replace all) and **Thêm vào cuối** (*Append*). The window tells you whether the accounts share one note or have different ones.
+
+Results: **Đã lưu ghi chú cho …**, **Đã thêm ghi chú cho N acc.** or **Đã cập nhật ghi chú của a/b acc.** Overwriting many accounts with an empty box makes the tool ask *"Ô ghi chú đang để trống. Xoá ghi chú của N acc?"* (The note box is empty. Delete the notes of N accounts?)
+
+<Aside type="tip">
+Notes are searchable with the search box, so write memorable notes (for example "via nuôi 10/2026") to filter faster later.
+</Aside>

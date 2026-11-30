@@ -1,0 +1,88 @@
+---
+title: Bảng acc và các cột
+description: Mỗi cột trong bảng acc nói lên điều gì, cách sắp xếp, ẩn, hiện, đổi thứ tự cột và chuyển sang dạng lưới.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Bảng acc là nơi bạn nhìn thấy cùng lúc mật khẩu, proxy, trạng thái, nhóm của từng tài khoản. Bài này giải thích từng cột và cách chỉnh bảng cho vừa mắt.
+
+{/* ANH:BEGIN */}
+![Hộp Cột hiển thị: bỏ tick để ẩn cột, dùng nút Lên và Xuống để đổi thứ tự](../../../assets/shots/tk-cot-hien-thi.png)
+
+![Bảng acc ở dạng Lưới](../../../assets/shots/tk-dang-luoi.png)
+{/* ANH:END */}
+
+## Các cột trong bảng
+
+Ô vuông ở đầu mỗi dòng dùng để **chọn acc**. Ô vuông ở dòng tiêu đề chọn hoặc bỏ chọn tất cả acc đang hiện. Tiếp theo là các cột sau (bạn có thể ẩn bớt, xem phần dưới):
+
+| Cột | Hiện gì |
+| --- | --- |
+| **#** | Số thứ tự dòng. |
+| **ID acc** | Ô vuông nhỏ chỉ nền tảng (**f** là Facebook, **X** là X.com), rồi ID acc. Biểu tượng ⏳ cạnh ID nghĩa là acc đang bận một tác vụ. |
+| **Tên acc** | Tên Facebook của acc. Hiện **—** khi chưa lấy được. |
+| **Ngày sinh** | Ngày sinh lấy từ Facebook. Hiện **—** khi chưa có. |
+| **Mật khẩu FB** | Mật khẩu lưu trong tool. |
+| **Mail khôi phục** | Email khôi phục. |
+| **Pass mail khôi phục** | Mật khẩu của email khôi phục. |
+| **2FA** | **—** nếu acc chưa có khoá 2FA. Có khoá thì hiện nút <kbd>🔑 Lấy mã</kbd>. Chữ đỏ **có (lỗi)** nghĩa là khoá 2FA không hợp lệ. |
+| **Nhóm** | Nhãn màu của nhóm, **—** nếu chưa có nhóm. |
+| **Profile** | **đã tạo** (chữ xanh) hoặc **chưa tạo**. Cho biết acc đã có thư mục Firefox riêng chưa. |
+| **Cookie** | Số cookie đã lưu cho acc. **—** là chưa có. |
+| **Token** | Token đã lấy, luôn bị che bớt. **—** là chưa có. |
+| **Đang chạy** | Dấu **▶** xanh khi Firefox của acc đang mở. |
+| **Trạng thái** | Việc gần nhất tool biết về acc (Live, Checkpoint, Die, Cookie chết…). Xem [Check tài khoản và trạng thái](/tai-khoan/check-trang-thai/). |
+| **Chuyên nghiệp** | **Bật** hoặc **Chưa bật** (chế độ chuyên nghiệp của Facebook). |
+| **Proxy** | Chấm màu và proxy của acc: xanh là **Sống**, đỏ là **Chết**, xám là chưa kiểm. Rê chuột vào để xem lần kiểm gần nhất. |
+| **Ghi chú** | Ghi chú của bạn, cắt ngắn nếu dài. Rê chuột vào để đọc đủ. |
+| **Múi giờ / Ngôn ngữ** | **—** nếu acc không có proxy. Có proxy mà chưa dò thì ghi **chưa khớp**. Đã dò thì hiện múi giờ và ngôn ngữ. |
+| **Thao tác** | Ba nút: **▶ Mở** (hoặc **Đóng**, **Đang chạy…**), **Sửa**, **Khác ▾** (mở menu giống chuột phải). Cột này nằm ngay sau **Mật khẩu FB**, nên dễ bấm. |
+
+### Lấy mã 2FA ngay trong bảng
+
+Ở cột **2FA**, bấm <kbd>🔑 Lấy mã</kbd>. Mã 6 số của acc đó hiện ngay trong ô và được **tự copy vào bộ nhớ tạm**. Thông báo **Đã copy mã 2FA của … : …** hiện ở đầu màn hình. Mã tự ẩn khi hết hạn (khoảng 30 giây), bấm lại để lấy mã mới. Chỉ acc bạn bấm mới sinh mã, nên bảng không bị chậm khi có nhiều acc.
+
+<Aside type="caution">
+Chưa có khoá 2FA thì bấm vào cũng không ra mã. Tool báo *"Profile này chưa có mã 2FA."* Hãy điền khoá ở ô **Mã 2FA (Secret TOTP)**, xem [Tạo profile](/tai-khoan/tao-profile/).
+</Aside>
+
+## Sắp xếp theo cột
+
+Bấm vào tên một cột để sắp xếp. Bấm lần nữa để đảo chiều. Mũi tên **▲** (tăng dần) hoặc **▼** (giảm dần) hiện cạnh tên cột đang dùng. Cột **#** và **Cookie** sắp theo số, các cột khác theo chữ. Cách sắp xếp không được nhớ, mở lại tool là về như cũ.
+
+## Ẩn, hiện và đổi thứ tự cột
+
+<Steps>
+
+1. Bấm <kbd>🧱 Cột hiển thị</kbd> ở hàng nút thứ hai. Hộp **Cột hiển thị** mở ra, liệt kê mọi cột kèm ô tích.
+
+2. Bỏ tích cột muốn ẩn. Tích lại để hiện.
+
+3. Muốn đổi chỗ, bấm chọn một dòng trong danh sách rồi bấm <kbd>▲ Lên</kbd> hoặc <kbd>▼ Xuống</kbd>.
+
+4. Bấm <kbd>Áp dụng</kbd>. Chờ thông báo **Đang hiện N/18 cột.**
+
+</Steps>
+
+| Nút trong hộp | Làm gì |
+| --- | --- |
+| <kbd>Hiện hết</kbd> | Tích lại mọi cột. |
+| <kbd>Mặc định</kbd> | Trả thứ tự và danh sách cột về như lúc cài. |
+| <kbd>Huỷ</kbd> | Đóng, không đổi gì. |
+
+Ẩn cột **không làm mất dữ liệu**, chỉ là không hiện lên bảng. Lựa chọn này được nhớ cho lần mở tool sau. Phải để lại ít nhất một cột, nếu ẩn hết tool báo *"Phải chừa lại ít nhất một cột."*
+
+## Cuộn ngang và cột cố định
+
+Bảng có nhiều cột nên có thể cuộn ngang. Ô chọn, **#** và **ID acc** được ghim ở bên trái khi **ID acc** đứng đầu danh sách (hoặc ngay sau **#**), nhờ vậy cuộn sang phải bạn vẫn biết đang xem acc nào.
+
+## Dạng bảng và dạng lưới
+
+Ở góc phải của hàng nút thứ ba có hai nút **Bảng** và **Lưới**. **Lưới** hiện mỗi acc thành một thẻ: tên, nhóm, proxy, trạng thái và một nút **▶ Mở** hoặc **Đóng**. Chuột phải vào thẻ vẫn mở menu như trong bảng.
+
+Cạnh hai nút có dòng đếm, ví dụ **2 đã chọn · 5/12 profile**: đã chọn 2 acc, đang hiện 5 trên tổng 12.
+
+<Aside type="tip">
+Muốn giữ bí mật khi quay màn hình, bỏ tích **Hiện mật khẩu** ở hàng nút thứ hai. Cột **Mật khẩu FB**, **Pass mail khôi phục** và **Proxy** sẽ chỉ còn dấu chấm (riêng mật khẩu của proxy chỉ hiện `***`).
+</Aside>

@@ -1,0 +1,82 @@
+---
+title: Tổng quan Auto đăng & tạo trang
+description: Hiểu cách Auto đăng fanpage / nhóm tổ chức công việc (tab, trang, nhóm trang) và cách tạo trang đăng bài đầu tiên.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Hai mục **🎬 Auto đăng fanpage** và **👥 Auto đăng nhóm** ở thanh bên trái giúp bạn đăng video (và ảnh, bài chữ ở mục nhóm) lên Facebook **tự động theo giờ bạn hẹn**, bằng các acc đã quản lý trong tool. Mỗi việc đăng bài được gọi là một **trang** (hoặc **lịch**): một trang = một nơi đăng + các acc đăng + thư mục chứa video + giờ đăng.
+
+<TutorialVideo id="auto-dang-tong-quan" />
+
+## Bố cục: tab, trang, nhóm trang
+
+| Khái niệm | Là gì |
+| --- | --- |
+| **Tab** | Thanh tab kiểu Notepad ngay dưới tên mục. Mỗi tab có danh sách trang riêng, để bạn tách theo khách hàng, theo kênh... |
+| **Trang** (lịch) | Một cấu hình đăng bài: đích (fanpage / nhóm), acc, thư mục video, giờ đăng. Mỗi trang có một dòng trong bảng. |
+| **Nhóm trang** | Thư mục gom nhiều trang trong cùng một tab cho dễ nhìn. Không ảnh hưởng cách đăng. |
+
+Ở mục **🎬 Auto đăng fanpage** có hai loại tab:
+
+- **🌐 Công khai**: đến mốc giờ, tool đăng ngay bài lên fanpage. Xem [Đăng fanpage](/auto-dang/dang-fanpage/).
+- **🕒 Đặt lịch**: tool đưa video lên Meta Business Suite rồi **hẹn giờ đăng** theo múi giờ của fanpage. Xem [Đặt lịch fanpage](/auto-dang/dat-lich-fanpage/).
+
+Mục **👥 Auto đăng nhóm** chỉ có tab loại **Nhóm**, và có thêm nút **🔎 Quét bài**. Xem [Đăng nhóm](/auto-dang/dang-nhom/) và [Quét bài](/auto-dang/quet-bai/).
+
+## Làm từng bước
+
+<Steps>
+
+1. Ở thanh bên trái, bấm **🎬 Auto đăng fanpage** (hoặc **👥 Auto đăng nhóm**).
+
+2. Muốn một tab riêng (tuỳ chọn): bấm dấu **+** cuối thanh tab. Ở hộp **Thêm tab**, chọn **Loại tab** (**🌐 Công khai** hoặc **🕒 Đặt lịch**), gõ **Tên tab**, bấm **Tạo tab**. Tab mới **trống**, tên hiện dạng `<tên> - Công khai` hoặc `<tên> - Đặt lịch`.
+
+3. Đứng trong tab muốn dùng, bấm <kbd>➕ Thêm fanpage</kbd>. Ở tab đặt lịch nút là <kbd>➕ Thêm trang đặt lịch</kbd>, ở mục nhóm là <kbd>➕ Thêm nhóm</kbd>.
+
+4. Gõ tên vào ô **Tên fanpage** (tên gợi nhớ, tuỳ bạn). Ô **Thêm vào nhóm** để mặc định **— Chưa phân nhóm —**, hoặc chọn một nhóm có sẵn, hoặc **➕ Nhóm mới...**.
+
+5. Bấm <kbd>Thêm</kbd>. Dòng mới hiện trong bảng và **bảng cấu hình của trang tự mở**. Trạng thái trang là **Đang tắt**, tool chưa đăng gì cho tới khi bạn bật.
+
+</Steps>
+
+Bước tiếp theo là điền bảng cấu hình: xem [Bảng điều khiển một trang](/auto-dang/bang-dieu-khien/).
+
+## Bảng danh sách trang
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| **Tên lịch** | Tên bạn đặt. Chấm xanh `●` là đang bật, chấm rỗng `○` là đang tắt. Kéo biểu tượng `⋮⋮` thả vào tiêu đề nhóm để chuyển nhóm. |
+| **Tài khoản** | Acc đầu danh sách. Có chữ `+N acc luân phiên` nếu trang dùng nhiều acc. |
+| **Điều khiển** | <kbd>▶ Bật</kbd> / <kbd>■ Tắt</kbd>, <kbd>⚡ Đăng ngay</kbd>, các nút mở nhanh (<kbd>🔗 Fanpage</kbd>, <kbd>💼 Business</kbd> hoặc <kbd>👥 Mở nhóm</kbd>), <kbd>Xoá</kbd>. |
+| **Fanpage / Đích** (hoặc **Nhóm đích**) | Tên fanpage / nhóm đã nhận diện. |
+| **Thư mục video/bài** | Thư mục tool lấy video để đăng. |
+| **Khung giờ** | Các mốc giờ, hoặc `Mỗi N phút`, hoặc `N khung đặt lịch`. |
+| **Trạng thái** | Ví dụ **Đang tắt**, **Đang đăng…**, **Tới giờ — đang chờ lượt**, kèm `Đã đăng N · lỗi N` và đồng hồ đếm ngược nếu có. |
+
+## Thanh công cụ của tab
+
+| Nút / ô | Làm gì |
+| --- | --- |
+| <kbd>➕ Thêm …</kbd> | Thêm trang mới (như các bước trên). |
+| <kbd>👤 Acc đăng bài</kbd> | Xem acc nào đã nằm trong trang nào, tạo trang hàng loạt cho nhiều acc. Xem [Acc đăng bài & luân phiên](/auto-dang/acc-luan-phien/). |
+| <kbd>🗑 Xoá</kbd> | Xoá các trang đang chọn. Tool hỏi lại; cấu hình, lịch và nhật ký của trang mất, **video trong thư mục vẫn còn nguyên**. |
+| <kbd>🕒 Tạo giờ đăng bài</kbd> | Sinh danh sách giờ lệch dần để nhiều acc không đăng trùng giờ. Xem [Mốc giờ](/auto-dang/moc-gio/). |
+| <kbd>📊 Thống kê tab này</kbd>, <kbd>📜 Lịch sử acc tab này</kbd>, <kbd>🤝 Lịch sử tương tác tab này</kbd> | Xem số liệu và lịch sử. Xem [Thống kê, lịch sử, nhật ký](/auto-dang/thong-ke-lich-su/). |
+| <kbd>🗂 Nhóm mới</kbd> | Tạo nhóm trang. Trang chuột phải → **Chuyển vào nhóm** hoặc kéo thả vào tiêu đề nhóm. Nhóm có sẵn nút **✏️ Sửa** và **🗑 Xoá** (xoá nhóm thì trang về **Chưa phân nhóm**, không bị xoá). |
+| Ô **🔎 Tìm tên lịch / acc / trang / thư mục…** | Lọc nhanh. Nhiều từ khoá ngăn bằng dấu phẩy. |
+| **Chạy cùng lúc** | Số trang được đăng cùng một lúc (1 đến 30, mặc định 3). Mỗi trang mở một trình duyệt nên máy yếu đừng đặt cao. Trang dùng chung một acc luôn **xếp hàng**, không chạy chồng. |
+| **Cách nhau giữa các trang** (chỉ ở tab đặt lịch) | Số phút giãn giữa hai trang đặt lịch (mặc định 3, ghi `0` để tắt). Tránh cả loạt acc cùng mở trình duyệt một lúc. |
+
+<Aside type="tip">
+Chọn nhiều trang cùng lúc bằng ô tick, hoặc giữ **Ctrl** / **Shift** rồi bấm dòng, hoặc giữ chuột kéo qua các dòng. Khi đã chọn từ 2 trang, xuất hiện nút <kbd>▶ Bật N lịch</kbd> và <kbd>■ Tắt N lịch</kbd>. Chuột phải một dòng để mở menu: chuyển nhóm, chuyển tab, bật / tắt, **⚡ Đăng ngay 1 bài**, đổi tên, xoá.
+</Aside>
+
+<Aside type="note">
+Bấm đúp vào tên tab để **đổi tên**, bấm **×** trên tab để xoá tab. Hai tab mặc định (**Mặc định - Công khai**, **Mặc định - Nhóm**) không đổi tên, không xoá được. Xoá một tab thì các trang trong tab đó được chuyển về tab mặc định, giữ nguyên cấu hình. Tab quá nhiều sẽ gom vào menu **▾ Tab ẩn bớt**.
+</Aside>
+
+<Aside type="caution">
+Ô **Thêm vào nhóm** ở hộp thêm trang là nhóm **trang** để bạn gom danh sách cho gọn, không phải **nhóm Facebook**. Nhóm Facebook cần đăng lên được nhập ở bước **Nơi đăng** của trang. Xem [Đăng nhóm](/auto-dang/dang-nhom/).
+</Aside>

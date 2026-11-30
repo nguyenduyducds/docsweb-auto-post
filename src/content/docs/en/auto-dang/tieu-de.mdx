@@ -1,0 +1,77 @@
+---
+title: Titles & captions (with AI)
+description: "Decide the text that goes with each post: .txt files, a shared title, the file name, cleaned-up file names or AI-written titles, with a Preview button."
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Every post needs text (a title / caption). The tool can take it from a `.txt` file, from a shared title box, or **from the video's file name**. When it comes from the file name you can **keep it as is**, **clean it up** (remove ID numbers, `#tags`, `[1080p]`...) or **let AI rewrite it** to be more catchy.
+
+<TutorialVideo id="auto-dang-tieu-de" />
+
+## Where the text comes from (order of priority)
+
+| Order | Source | Notes |
+| --- | --- | --- |
+| 1 | Text you type when **posting a single video** (the title box next to **Chọn video...**) | For that one post only. |
+| 2 | A `.txt` file with the **same name** as the video, e.g. `clip1.mp4` goes with `clip1.txt` | Writing it in Notepad is fine (the tool recognizes the common encodings). If the post was **rewritten by AI** (xào), the rewritten version is used. |
+| 3 | The page's shared **Tiêu đề video** (Video title) box | Used for videos without their own `.txt`. |
+| 4 | The video's **file name** | Fanpages can always use it. For groups it is only used when **Lấy tên file làm tiêu đề** (Use the file name as the title) is ticked; otherwise a group post goes up **with no text**. |
+
+Titles and `.txt` files support **spin templates** `{a\|b}`: each post the tool picks one option at random, for example `Watch now {please|now|today}`. Handy when posting to many groups so the text is never identical.
+
+The clean-up / AI options **only apply when the text is taken from the file name** (level 4). Posts with their own `.txt`, a shared title or a hand-typed title are left as they are.
+
+## Step by step: let AI write a title from the file name
+
+<Steps>
+
+1. Open the page's settings panel, step **3. Nội dung**.
+   - Fanpage page: set **Cách thêm nội dung** (How to add content) to **📂 Quét thư mục video** (Scan a video folder).
+   - Group page: choose **🎬 Đăng video** and tick **Lấy tên file làm tiêu đề**.
+
+2. **Empty** the shared **Tiêu đề video** box. If it has text, the tool uses it and shows the reminder `Đang có “Tiêu đề video” chung nên tool dùng tiêu đề đó, không dùng tên file` (a shared title exists, so the tool uses it instead of the file name).
+
+3. In **Tiêu đề từ tên file** (Title from the file name) choose **✨ AI viết lại tiêu đề hay** (AI rewrites a better title). The boxes **AI dùng** (AI to use), **Ngôn ngữ tiêu đề** (Title language), **Yêu cầu thêm cho AI** (Extra request for AI) and a key / cookie entry box appear.
+
+4. Choose **AI dùng**: **🔑 Gemini API key (nhiều key, tự xoay model)** (several keys, models rotate automatically) or **🍪 Gemini Cookie (tài khoản Google)** (Google account). Choose the **Ngôn ngữ tiêu đề**.
+
+5. Enter the API key or cookie if you have not yet. See [AI setup](/en/auto-dang/cau-hinh-ai/).
+
+6. (Optional) type an **Yêu cầu thêm cho AI**, for example `funny tone, end with #moviereview #goodmovie`.
+
+7. Click <kbd>👁 Xem thử</kbd> (Preview). Wait for the box showing `Video kế tiếp: <file name>` (Next video) and a line `→ the title AI wrote`. You can preview before saving.
+
+8. Happy with it? Click <kbd>💾 Lưu cấu hình</kbd> (the title mode, AI and language boxes save as soon as you pick a value).
+
+</Steps>
+
+## Three ways to handle the file name
+
+| Mode | Result |
+| --- | --- |
+| **Giữ nguyên tên file** (Keep the file name) | Uses the exact file name (without extension). |
+| **🧹 Làm sạch tên file (bỏ _ , [1080p], #tag, mã số…)** (Clean the file name) | Removes `#hashtags`, technical parts in brackets like `[1080p]`, `(Full HD)`, the suffixes `- Copy`, `(1)`, long ID numbers at the end, 11-character YouTube IDs, prefixes like `VID_20240101_`; turns `_` into spaces; capitalizes the first letter; an ALL-CAPS name is lowercased first. |
+| **✨ AI viết lại tiêu đề hay** | AI writes **one** short, catchy title based on the file name, keeping the real topic and proper names and inventing nothing. About 220 characters at most. |
+
+<Aside type="note">
+If AI is not set up, has no key, is out of quota or fails, the tool **falls back to the cleaned-up file name** and the post **still goes out**. The log says `AI không viết được tiêu đề (…) → dùng tên file đã làm sạch` (AI could not write the title, using the cleaned file name). AI results are remembered per file, so **Xem thử** and the real post give **the same title**, and posting the same item again with another account costs no extra AI calls.
+</Aside>
+
+## The option fields
+
+| Field / button | What it does |
+| --- | --- |
+| **AI dùng** | **🔑 Gemini API key** or **🍪 Gemini Cookie**. Chosen separately per page. |
+| **Ngôn ngữ tiêu đề** | AI writes the title in this language whatever language the file name is in: Tiếng Việt, English, 中文 (simplified / traditional), ไทย (Thai), Bahasa Indonesia, Español, Português, Français, Deutsch, 日本語 (Japanese), 한국어 (Korean), हिन्दी (Hindi), العربية (Arabic), Русский (Russian), Filipino, or **Giữ ngôn ngữ của tên file** (Keep the file name's language). |
+| **Yêu cầu thêm cho AI** | Extra instructions: tone, hashtags at the end... Saved when you leave the box. |
+| <kbd>👁 Xem thử</kbd> | Shows the title that will be posted for the **next video** in the folder. If that video has its own `.txt` / rewritten version it shows `Lưu ý: video này có file .txt / bài xào riêng nên khi đăng sẽ dùng nội dung đó.` (Note: this video has its own .txt, so that text will be used). If the folder has no video it says `Thư mục chưa có video nào để xem thử.` (No video in the folder to preview). |
+
+<Aside type="tip">
+Not sure the AI result suits you? Run **Xem thử** a few times with different videos (change the file order) before turning auto posting on. For a steady voice across a whole channel, use the **Yêu cầu thêm cho AI** box instead of editing each post.
+</Aside>
+
+<Aside type="caution">
+On a **group** page, if the **Tiêu đề video** is empty and **Lấy tên file làm tiêu đề** is not ticked, a video without a `.txt` goes up **with no text**. Fanpages always get a title because the tool uses the file name.
+</Aside>

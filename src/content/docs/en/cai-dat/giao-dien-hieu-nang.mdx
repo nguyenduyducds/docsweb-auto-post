@@ -1,0 +1,51 @@
+---
+title: Appearance & threads
+description: Switch between Light and Dark, choose the number of parallel threads and the style of the browser windows.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The **Giao diện, cửa sổ & hiệu năng** (*Appearance, windows & performance*) card in the **🎨 Giao diện & hiệu năng** group has three choices: the color theme, how many jobs run at once, and how Firefox windows are arranged on screen. Right below it is the [Hide the browser](/en/cai-dat/an-trinh-duyet/) part.
+
+<TutorialVideo id="cai-dat-giao-dien" />
+
+## Step by step
+
+<Steps>
+
+1. Click **⚙ Cài đặt** (*Settings*), choose the group **🎨 Giao diện & hiệu năng**.
+
+2. In the **Giao diện** (*Appearance*) box, choose **Sáng** (*Light*) or **Tối** (*Dark*).
+
+3. In the **Số luồng chạy song song** (*Parallel threads*) box, type a whole number from 1 to 16.
+
+4. In the **Kiểu cửa sổ trình duyệt** (*Browser window style*) box, choose **Bình thường (không sắp xếp)** (*Normal, no arranging*) or **Xếp lớp 3 cột** (*Stack in 3 columns*).
+
+5. Click <kbd>💾 Lưu cài đặt</kbd>. The message **Đã lưu cài đặt.** shows up and you are done. Light/Dark changes at once.
+
+</Steps>
+
+## Options
+
+| Field | What it does | Default and notes |
+| --- | --- | --- |
+| **Giao diện** | Choose **Sáng** or **Tối**. | Light. For a quick change without going into Settings, click the sun or moon button in the top bar; it changes at once and needs no saving. |
+| **Số luồng chạy song song** | How many jobs run at the same time for bulk tasks: cookie sign-in, creating profiles, going pro, web sign-in. Accepts a whole number from 1 to 16. | 5. A higher number runs faster but makes the computer heavier. Weak computers should use a low number, such as 2 or 3. |
+| **Kiểu cửa sổ trình duyệt** | How the tool arranges the Firefox windows it opens. | **Bình thường (không sắp xếp)**: the tool does not touch window positions. |
+
+### Window style: Xếp lớp 3 cột
+
+With **Xếp lớp 3 cột** chosen, new Firefox windows opened by the tool are placed into **3 fixed columns** across the screen. From the 4th window on, windows **stack on top of each other** in the same column, offset a little so you can still see the one underneath. The windows remain free windows, so you can drag them elsewhere. The log records *"Đã xếp N cửa sổ trình duyệt vào 3 cột"* (*Arranged N browser windows into 3 columns*) each time the tool arranges.
+
+<Aside type="tip" title="Running many accounts at once? Use Xếp lớp 3 cột">
+When you open many accounts at once, Firefox windows easily pile on each other and become hard to find. **Xếp lớp 3 cột** makes each window easier to see.
+</Aside>
+
+## Common errors
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| Số luồng phải là số nguyên từ 1 trở lên. | The **Số luồng chạy song song** box is empty or not a whole number. | Type a whole number, for example 3. |
+| Số luồng phải là số nguyên (1–16). | The typed value could not be read. | Type a whole number from 1 to 16. A number above 16 is brought down to 16. |
+| Kiểu cửa sổ trình duyệt không hợp lệ. | The chosen style is not in the list. | Choose one of the two styles again. |

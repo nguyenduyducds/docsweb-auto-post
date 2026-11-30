@@ -1,0 +1,77 @@
+---
+title: Get info, Token and professional mode
+description: Fetch the name, date of birth and token of Facebook accounts and turn on professional mode, then read the results in the table columns.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+These three buttons fill in the **Tên acc**, **Ngày sinh**, **Token** and **Chuyên nghiệp** columns so you do not have to type them. All three are for **Facebook** accounts only, and the account should already have a cookie or be signed in (see [Signing in with a cookie](/en/tai-khoan/dang-nhap-cookie/)).
+
+{/* ANH:BEGIN */}
+![The Lấy thông tin, Lấy Token and Bật chuyên nghiệp buttons](../../../../assets/shots/tk-nut-dang-nhap.png)
+{/* ANH:END */}
+
+## Get name and date of birth
+
+<Steps>
+
+1. Tick accounts and click <kbd>Lấy thông tin</kbd> (*Get info*, or right-click, **🪪 Lấy tên + ngày sinh**).
+
+2. If some accounts have no date of birth yet, the **Lấy tên + ngày sinh** window asks: *"Tên lấy bằng cookie (nhanh, không mở trình duyệt). Ngày sinh thì phải MỞ TRÌNH DUYỆT lần lượt N acc (mỗi acc khoảng 30-60 giây) vì Facebook chỉ hiện ngày sinh trong Trung tâm tài khoản. Lấy cả ngày sinh?"* In English: the name is fetched by cookie (fast, no browser); the date of birth requires OPENING THE BROWSER for each of N accounts in turn (about 30 to 60 seconds each) because Facebook only shows it in the Accounts Center; fetch the date of birth too? Choose one of three buttons:
+   - **Có — lấy tên và ngày sinh** (*Yes, get name and date of birth*)
+   - **Không — chỉ lấy tên** (*No, name only*)
+   - **Huỷ** (*Cancel*)
+
+3. Wait for the job to finish. The result reads, for example, **Đã lấy tên 5 · ngày sinh 5 trên 5 acc** (*Got name 5, date of birth 5 on 5 accounts*). The **Tên acc** and **Ngày sinh** columns are filled in.
+
+</Steps>
+
+- The **name** is fetched by cookie, very fast, many accounts at once, no browser.
+- The **date of birth** needs the browser opened for each account one at a time, so it is slow. Accounts whose cookie is dead are skipped to save time.
+- Per-account errors show in the **Kết quả** table as *"tên: …"* (name) or *"ngày sinh: …"* (date of birth), with the reason.
+
+<Aside type="note">
+When the tool starts, it fills in **Tên acc** for Facebook accounts that lack it (in the background, no browser). To also fetch the date of birth at start-up, turn on **Mở tool thì tự lấy ngày sinh acc (phải mở trình duyệt từng acc)** (*On start, fetch account birth dates automatically, a browser must open for each account*) in **⚙ Cài đặt**, section **Cách mở profile**. Each round only handles up to 3 idle accounts.
+</Aside>
+
+## Get Token
+
+The token is taken from Facebook's **business_locations** page (the tool looks for the line starting with `EAAG`).
+
+<Steps>
+
+1. Tick accounts and click <kbd>Lấy Token</kbd> (or right-click, **🔑 Lấy token (business_locations)**). It runs straight away and **always fetches a new one**, even for accounts that already have a token.
+
+2. Wait for the job to finish; accounts are processed **one after another**. The tool tries the quick cookie route first. If that fails it opens the account's browser, goes to business_locations and reads it.
+
+3. Look at the **Token** column. Accounts that succeeded show the **partly masked** token. The tool only writes the masked line to the log and never prints the full token.
+
+</Steps>
+
+The result reads, for example, **Lấy token 4/5 acc — acc còn lại dán token tay vào cột Token** (*Got token for 4/5 accounts, paste the token by hand for the rest*). An account that fails reports *"token: …"* in the **Kết quả** table. That account needs a living session, so [sign in](/en/tai-khoan/dang-nhap-cookie/) again and retry.
+
+To paste tokens by hand for many accounts, use **Sửa custom (hàng loạt)** with the **Token** column, see [Bulk add](/en/tai-khoan/nhap-hang-loat/).
+
+<Aside type="caution">
+A token is sensitive. The **Token** column is always partly masked, but the **Dữ liệu** window can list the full token when you click **＋ Thêm cột**. Do not open it while sharing your screen.
+</Aside>
+
+## Turn on professional mode
+
+Professional mode is a feature of a Facebook personal profile that some jobs need.
+
+<Steps>
+
+1. Tick accounts and click <kbd>Bật chuyên nghiệp</kbd> (or right-click, **💼 Bật chế độ chuyên nghiệp**).
+
+2. The tool asks: *"Bật chế độ chuyên nghiệp cho N acc (K luồng cùng lúc)? Acc chưa có profile sẽ tự tạo trước. Tool mở profile từng acc rồi bấm 'Bật'."* (Turn on professional mode for N accounts, K at a time? Accounts without a profile get one first. The tool opens each profile and clicks "Turn on".) Click **Đồng ý**.
+
+3. Wait for the job to finish. When an account succeeds its **Chuyên nghiệp** column changes to **Bật**, and its Firefox closes by itself.
+
+</Steps>
+
+An account that fails reports *"chưa bật được"* (could not turn on yet, with a reason if available) in the **Kết quả** table, and the **Chuyên nghiệp** column stays **Chưa bật**. Accounts with no profile get one created first.
+
+<Aside type="tip">
+Already turned on professional mode by hand? Right-click, **✏️ Sửa**, **Chuyên nghiệp (cột)**, **Đánh dấu ĐÃ bật** so the table records it correctly without running anything again.
+</Aside>

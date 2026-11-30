@@ -1,0 +1,97 @@
+---
+title: Times and schedule for X
+description: Set time slots or a minute interval so the tool posts to X automatically, generate drifting times for several pages, use the Scheduled tab and turn auto posting on.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+At each **time slot** the tool posts exactly **one post**, taking the oldest video in the folder. You can list fixed times, or have the tool post every N minutes.
+
+<TutorialVideo id="auto-x-lich-gio" />
+
+This article covers the **🌐 Công khai** (*Public*) tab (posts right away at your computer's time). The **🕒 Đặt lịch** (*Scheduled*) tab has its own section at the end.
+
+## Set times for a Public tab
+
+<Steps>
+
+1. In **🐦 Auto đăng X** click the page row in the table to open its settings panel and choose step **4. Lịch & tương tác** (*Schedule and interaction*).
+
+2. In the **Đặt lịch** (*Schedule*) box choose **Theo danh sách giờ** (*By list of times*).
+
+3. Type the time slots into **Giờ đăng** (*Posting times*), separated by commas, for example `7:00, 9:00, 11:00`. Click <kbd>Mặc định</kbd> (*Default*) to fill 10 slots from 07:00 to 22:00.
+
+4. (Optional) Open the **🌍 Chọn khung giờ đăng…** (*Choose a posting time window*) box on the **Khung giờ gợi ý** (*Suggested time windows*) row: pick a market (USA, Brazil, Japan...) or a general window (Morning, 3 golden slots...). The tool **converts it to your computer's time** and fills **Giờ đăng**, with an explanatory line beside it.
+
+5. Click <kbd>💾 Lưu cấu hình</kbd>. The **Khung giờ** (*Time slots*) column of the page table shows the slots you just set.
+
+</Steps>
+
+To post at an even pace instead of fixed times, in **Đặt lịch** choose **Cách nhau N phút** (*Every N minutes*), then type the number into **Cứ cách ... phút đăng 1 bài** (*Post 1 every ... minutes*). The **Khung giờ** column shows **Mỗi N phút** (*Every N min*).
+
+<Aside type="tip">
+Peak times for a market are only general suggestions based on how people use social media, not official data. You can edit freely after choosing.
+</Aside>
+
+## Generate drifting times for several pages
+
+With several X pages, posting at the same time can overlap. The <kbd>🕒 Tạo giờ đăng bài</kbd> button in the toolbar generates time lists that **drift a few minutes apart**.
+
+<Steps>
+
+1. Click <kbd>🕒 Tạo giờ đăng bài</kbd>. The **Tạo giờ đăng bài (lệch giờ tránh trùng)** (*Generate posting times, drifted to avoid overlap*) box opens.
+
+2. Enter **List mốc giờ gốc** (*Base time list*, default `7:00, 10:00, 19:00`), **Số phút lệch** (*Minutes of drift*) and **Số dòng cần tạo** (*Rows to generate*), then click <kbd>🕒 Tạo</kbd> (*Generate*).
+
+3. Each result row is a time list for one page. Click <kbd>↕ Gán theo thứ tự</kbd> (*Assign in order*) to give row 1 to page 1, row 2 to page 2..., or choose the page in the right column of each row.
+
+4. Click <kbd>📨 Gửi vào các tab</kbd> (*Send to the tabs*) and confirm. The existing posting times of those pages are **replaced** by the new ones.
+
+</Steps>
+
+There are also <kbd>📋 Copy hết</kbd> (*Copy all*) and <kbd>📤 Xuất TXT</kbd> (*Export TXT*) if you want to use the list elsewhere.
+
+## Turn auto posting on
+
+| Button | Where | What it does |
+| --- | --- | --- |
+| <kbd>▶ Bật tự động đăng</kbd> (*Turn auto posting on*) / <kbd>■ Tắt tự động đăng</kbd> (*Turn off*) | Bottom of the settings panel | Turns auto posting on or off for the open page. |
+| <kbd>▶ Bật</kbd> / <kbd>■ Tắt</kbd> | **Điều khiển** column | Same, straight from the page table. |
+| <kbd>▶ Đăng thử 1 bài</kbd> (*Try posting 1*) and <kbd>⚡ Đăng ngay</kbd> (*Post now*) | Bottom of the panel and the **Điều khiển** column | Posts **for real**, one post right now, without waiting for a time slot. The tool asks for confirmation first. |
+
+When on, the status bar changes to **Đang chạy tự động** (*Running automatically*). The status and a countdown appear in the **Trạng thái** column of the page table, with **Đã đăng N · lỗi N** (*Posted N, errors N*).
+
+<Aside type="caution">
+**▶ Đăng thử 1 bài** is not a dry run: the post goes live on the account's wall, and the video may be deleted if you ticked **Đăng xong xoá video**.
+</Aside>
+
+## The Scheduled tab
+
+The **🕒 Đặt lịch** tab does not post immediately. At the **tool run time** the tool opens X and uses X's scheduling feature to **schedule** the post for the **scheduled time** you declare. Add the tab with the **+** and choose type **🕒 Đặt lịch**, then add pages with <kbd>➕ Thêm trang X đặt lịch</kbd>.
+
+| Field | Meaning |
+| --- | --- |
+| **Bắt đầu chạy lúc** (*Start running at*) | The computer time to begin. Leave empty for no restriction. |
+| **Độ trễ cho phép** (*Allowed delay*) | How many minutes the tool still tolerates running late after its run time (default 5). Later than that and the slot is **skipped**, with no catch-up. |
+| **Khoảng an toàn** (*Safety margin*) | From the moment of running to the scheduled time there must be at least this many minutes (default 30). Less than that, or a time already past, and the slot is skipped. |
+| **Số ngày đặt lịch** (*Days to schedule*) | How many days ahead to schedule (1 to 30). <kbd>↺ Chạy lại từ đầu</kbd> (*Run again from the start*) makes the page post again from the first video; already posted ones are still remembered. |
+| **Giờ tool chạy (giờ máy)** (*Tool run times, computer time*) | **Theo danh sách giờ** or **Cách nhau N phút**. |
+| **Múi giờ quốc gia đăng bài**, **Múi giờ của acc đăng bài** (*Time zone of the country / of the account*) | The time zones used to compute the scheduled time. Leave the account on **Tự động (theo proxy của acc)** (*Automatic, from the account's proxy*) and the tool works it out. |
+| **Khung giờ theo thị trường** (*Time windows by market*) | Pick a market and the tool fills the time zone and the peak times there. |
+| **Giờ đặt lịch video** (*Scheduled video times*) | The times the post will show on X, in the chosen time zone. |
+
+The conversion table below shows how each slot converts to your computer's time and whether it is still waiting or already past. While you type without saving it is labelled **Xem trước (chưa lưu)** (*Preview, not saved*).
+
+{/* CẦN XÁC NHẬN: cách X hiểu "Múi giờ của acc đăng bài" (giờ nhập ở hộp hẹn lịch theo đồng hồ trình duyệt của acc, có thể khác giờ máy khi acc chạy proxy nước ngoài). Cần người phát triển xác nhận lời giải thích dành cho khách. */}
+{/* CẦN XÁC NHẬN: ô "🤝 Tương tác trước khi đăng" hiện ở bước 4 của trang X, nhưng bộ đăng X trong bản React (ui/react_api/_uploader.py, _wire_uploader_x) không gọi tương tác trước khi đăng, chỉ bộ đăng Facebook có. Vì vậy bài này không hướng dẫn gắn mẫu tương tác cho trang X. */}
+
+<Aside type="caution">
+Common messages:
+- **giờ đăng (chưa đặt mốc nào)** (no times set) / **số phút giãn cách** (minute interval): the page has no schedule yet and cannot be turned on.
+- **khung giờ đặt lịch (chưa thêm khung nào)** (no scheduled slots added) / **múi giờ page** (page time zone): missing in a Scheduled tab.
+- **Số phút phải là một số nguyên từ 1 trở lên.** (minutes must be a whole number of 1 or more) The minutes box is wrong.
+- **Có N giờ tool chạy nhưng M giờ đặt lịch ...** (N run times but M scheduled times) The **Theo danh sách giờ** mode pairs times in order, so both boxes need the **same number of times**.
+- **Không đặt lịch được ... trên X** (could not schedule on X) or **Trang đặt lịch X nhưng không đọc được giờ hẹn của khung.** Open the page log for details and contact support if it repeats.
+- **GIỚI HẠN ĐĂNG ... X báo "You've hit the daily post limit"** (posting limit reached): the account hit its daily posting limit. The post did not go out, the video is kept, and the account rests for 24 hours and then posts again by itself.
+</Aside>

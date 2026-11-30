@@ -1,0 +1,84 @@
+---
+title: Auto post to Facebook groups
+description: Post videos, photos with captions or text-only posts to a Facebook group on a schedule, detect the group, choose how to add content, and handle spam blocks.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+A group page posts **videos, photos or text-only posts** to a Facebook group at the times you set. The tool posts directly on the group's own page (not through Business Suite) using an account that **has joined the group**.
+
+<TutorialVideo id="auto-dang-nhom" />
+
+## Step by step
+
+<Steps>
+
+1. Go to **👥 Auto đăng nhóm**. In the **Mặc định - Nhóm** tab click <kbd>➕ Thêm nhóm</kbd> (Add group), type a name, click <kbd>Thêm</kbd>. The settings panel opens on step **3. Nội dung** (Content).
+
+2. Step **1. Tài khoản đăng** (Posting accounts): click <kbd>👤 Quản lý acc</kbd> → <kbd>➕ Thêm acc</kbd>, tick accounts that **have joined the group**, click <kbd>Lưu danh sách acc</kbd>. Details in [Posting accounts & rotation](/en/auto-dang/acc-luan-phien/).
+
+3. Step **2. Nơi đăng: nhóm** (Where to post: group): paste the group link into the **Đăng lên nhóm** (Post to group) box (for example `https://www.facebook.com/groups/group-name`).
+
+4. Click <kbd>🔍 Nhận diện</kbd> (Detect). Wait for the **Tên nhóm** (Group name) box to show the group name. To check by eye click <kbd>🌐 Mở nhóm</kbd> (Open group; opens the group with the page's account).
+
+5. Step **3. Nội dung**: choose **Cách thêm nội dung** (How to add content) and add posts (table below).
+
+6. Step **4. Lịch & tương tác**: set the posting times on the **Đặt lịch** row. See [Time slots](/en/auto-dang/moc-gio/).
+
+7. Click <kbd>💾 Lưu cấu hình</kbd>, then <kbd>▶ Đăng thử 1 bài</kbd> (Test-post 1). A `ĐÃ ĐĂNG …` (POSTED) line in **5. Nhật ký** (Log) means success.
+
+8. Click <kbd>▶ Bật tự động đăng</kbd>.
+
+</Steps>
+
+## Three ways to add content
+
+The **Cách thêm nội dung** box in step **3** (default **🖼 Ảnh có tiêu đề**). Switching modes does not lose posts you already added.
+
+| Mode | Description |
+| --- | --- |
+| **🎬 Đăng video** (Post video) | Videos with their own title, or an automatic scan of a whole video folder. |
+| **🖼 Ảnh có tiêu đề** (Photo with caption) | Photo posts or text-only posts. Has the **post queue (Bài chờ đăng)** for adding, AI rewriting and regenerating photos. See [Post queue](/en/auto-dang/hang-doi-bai/). |
+| **✨ AI viết content (Gemini Cookie)** (AI writes content) | Send photos and a script; Gemini writes the posts and puts them in the queue. See [AI content creation](/en/auto-dang/ai-sang-tao-noi-dung/). |
+
+### Mode 🎬 Đăng video
+
+- **Add one by one**: type the title in **Nhập tiêu đề / nội dung bài viết kèm theo video...** (Enter the title / post text for the video...), click <kbd>📁 Chọn video...</kbd> (Choose videos; several allowed), then click <kbd>➕ Thêm video có tiêu đề</kbd> (Add video with title) to put it in the queue, or <kbd>⚡ Đăng ngay 1 video</kbd> (Post 1 video now) to post the first chosen video immediately.
+- **Scan a folder**: fill **Thư mục video** (Video folder), or use <kbd>📁 Chọn…</kbd> and <kbd>📂 Mở</kbd>. At each slot the tool takes the files in the folder one by one.
+
+Extra fields in this mode:
+
+| Field | What it does |
+| --- | --- |
+| **Tiêu đề video** (Video title) | Shared text for videos in the folder. Supports spin templates `{a\|b}`. |
+| **Lấy tên file làm tiêu đề** (Use file name as title) | If not ticked, a video without its own `.txt` is posted **with no text**. If ticked it uses the file name; you can clean it up or let AI rewrite it, see [Titles & captions (with AI)](/en/auto-dang/tieu-de/). |
+| **Video dài hơn … giây thì bỏ qua** (Skip videos longer than … seconds) | `0` means no limit. |
+| **Đăng xong xoá video khỏi thư mục** (Delete the video from the folder after posting) | After a successful post, the file (and its companion `.txt`) is removed from the folder. |
+
+<Aside type="note">
+The tool takes posts from two places in this order: the **Thư mục bài chờ đăng** (post queue folder) first, then the **Thư mục video**. Both auto-detect each file as video, photo or text (`.txt`). A `.txt` file with the **same name** as a video or photo is that item's **caption**, not a separate text post. Posts go **by file name** like Windows Explorer (`2` before `10`).
+</Aside>
+
+## Group-specific options
+
+| Field / button | What it does |
+| --- | --- |
+| **Đăng lên nhóm** | The group link (or ID). Switching to another group clears the old group name; click **Nhận diện** again. |
+| <kbd>🔍 Nhận diện</kbd> | Asks Facebook for the group name using the first account in the list. An account must be chosen. |
+| **Bị chặn spam → nghỉ … ngày** (Blocked for spam → rest … days) | How many days an account rests when Facebook blocks it for posting too much (default 3 days). |
+| **🤝 Tương tác trước khi đăng** | See [The control panel of one page](/en/auto-dang/bang-dieu-khien/). |
+
+## When Facebook blocks for spam or the account is not in the group
+
+<Aside type="caution">
+When the group reports a posting-frequency limit (spam), the log says `ACC … BỊ FACEBOOK CHẶN VÌ SPAM — TẠM DỪNG N ngày, sẽ đăng lại lúc …. Bài này CHƯA lên, video giữ nguyên.` (ACC … BLOCKED BY FACEBOOK FOR SPAM, paused N days, will post again at …; this post has NOT gone up, the video is kept). The account rests for exactly the **number of days** you set, then posts again by itself; no post or video is lost. If the page has a single account, the page status shows `⏳ Bị giới hạn đăng — đăng lại lúc …` (posting limited, will resume at …).
+</Aside>
+
+<Aside type="caution">
+If the account is not a member of the group, the tool clicks **Join group** by itself. If the group needs an admin's approval it reports `ACC CHƯA VÀO NHÓM — đã tự bấm 'Tham gia nhóm' nhưng nhóm CẦN DUYỆT; chờ nhóm duyệt rồi tool sẽ đăng ở lượt sau.` (ACCOUNT NOT IN THE GROUP YET: it clicked Join but the group needs approval; the tool will post on a later turn once approved). Get the account into the group before turning the page on.
+</Aside>
+
+<Aside type="tip">
+To post to many groups with many accounts: bulk-create pages with <kbd>👤 Acc đăng bài</kbd> (one page per account, with the **Link nhóm Facebook đích** prefilled), then use **🕒 Tạo giờ đăng bài** to space the times between pages. See [Posting accounts & rotation](/en/auto-dang/acc-luan-phien/) and [Time slots](/en/auto-dang/moc-gio/).
+</Aside>

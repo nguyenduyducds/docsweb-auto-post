@@ -1,0 +1,77 @@
+---
+title: Lấy thông tin, Token và chế độ chuyên nghiệp
+description: Tự lấy tên, ngày sinh, token của acc Facebook và bật chế độ chuyên nghiệp, rồi xem kết quả ở các cột trong bảng.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Ba nút này điền sẵn các cột **Tên acc**, **Ngày sinh**, **Token** và **Chuyên nghiệp** để bạn khỏi gõ tay. Cả ba chỉ dùng cho acc **Facebook**, và acc nên đã có cookie hoặc đã đăng nhập (xem [Đăng nhập bằng cookie](/tai-khoan/dang-nhap-cookie/)).
+
+{/* ANH:BEGIN */}
+![Các nút Lấy thông tin, Lấy Token và Bật chuyên nghiệp](../../../assets/shots/tk-nut-dang-nhap.png)
+{/* ANH:END */}
+
+## Lấy tên và ngày sinh
+
+<Steps>
+
+1. Tích acc, bấm <kbd>Lấy thông tin</kbd> (hoặc chuột phải, **🪪 Lấy tên + ngày sinh**).
+
+2. Nếu có acc chưa có ngày sinh, hộp **Lấy tên + ngày sinh** hỏi: *"Tên lấy bằng cookie (nhanh, không mở trình duyệt). Ngày sinh thì phải MỞ TRÌNH DUYỆT lần lượt N acc (mỗi acc khoảng 30-60 giây) vì Facebook chỉ hiện ngày sinh trong Trung tâm tài khoản. Lấy cả ngày sinh?"* Chọn một trong ba nút:
+   - **Có — lấy tên và ngày sinh**
+   - **Không — chỉ lấy tên**
+   - **Huỷ**
+
+3. Chờ tác vụ xong. Kết quả ghi, ví dụ **Đã lấy tên 5 · ngày sinh 5 trên 5 acc**. Cột **Tên acc** và **Ngày sinh** được điền.
+
+</Steps>
+
+- **Tên** lấy bằng cookie, rất nhanh, nhiều acc chạy cùng lúc, không mở trình duyệt.
+- **Ngày sinh** phải mở trình duyệt từng acc một, nên chậm. Acc cookie đã chết thì bị bỏ qua cho đỡ tốn thời gian.
+- Lỗi theo acc hiện ở bảng **Kết quả** dưới dạng *"tên: …"* hoặc *"ngày sinh: …"*, kèm lý do.
+
+<Aside type="note">
+Khi mở tool, nó tự điền **Tên acc** cho các acc Facebook còn thiếu (chạy nền, không mở trình duyệt). Muốn tự lấy cả ngày sinh lúc mở tool, bật ô **Mở tool thì tự lấy ngày sinh acc (phải mở trình duyệt từng acc)** ở **⚙ Cài đặt**, mục **Cách mở profile**. Mỗi lượt chỉ làm tối đa 3 acc đang rảnh.
+</Aside>
+
+## Lấy Token
+
+Token được lấy từ trang **business_locations** của Facebook (tool tìm dòng bắt đầu bằng `EAAG`).
+
+<Steps>
+
+1. Tích acc, bấm <kbd>Lấy Token</kbd> (hoặc chuột phải, **🔑 Lấy token (business_locations)**). Việc chạy luôn, **luôn lấy mới** kể cả acc đã có token.
+
+2. Chờ tác vụ xong, các acc được xử lý **lần lượt từng acc**. Tool thử đường nhanh bằng cookie trước. Không ra thì mở trình duyệt của acc, vào business_locations rồi đọc.
+
+3. Nhìn cột **Token**. Acc lấy được sẽ hiện token đã **che bớt**. Tool chỉ ghi dòng đã che vào nhật ký, không bao giờ in token đầy đủ.
+
+</Steps>
+
+Kết quả ghi, ví dụ **Lấy token 4/5 acc — acc còn lại dán token tay vào cột Token**. Acc không lấy được báo lỗi dạng *"token: …"* trong bảng **Kết quả**. Acc đó cần phiên đăng nhập còn sống, hãy [đăng nhập](/tai-khoan/dang-nhap-cookie/) lại rồi thử.
+
+Muốn dán token bằng tay cho nhiều acc, dùng **Sửa custom (hàng loạt)** với cột **Token**, xem [Thêm acc hàng loạt](/tai-khoan/nhap-hang-loat/).
+
+<Aside type="caution">
+Token là thông tin nhạy cảm. Cột **Token** luôn che bớt, nhưng hộp **Dữ liệu** có thể liệt kê token đầy đủ khi bạn bấm **＋ Thêm cột**. Đừng mở khi chia sẻ màn hình.
+</Aside>
+
+## Bật chế độ chuyên nghiệp
+
+Chế độ chuyên nghiệp là tính năng trên hồ sơ cá nhân Facebook mà một số việc cần tới.
+
+<Steps>
+
+1. Tích acc, bấm <kbd>Bật chuyên nghiệp</kbd> (hoặc chuột phải, **💼 Bật chế độ chuyên nghiệp**).
+
+2. Tool hỏi: *"Bật chế độ chuyên nghiệp cho N acc (K luồng cùng lúc)? Acc chưa có profile sẽ tự tạo trước. Tool mở profile từng acc rồi bấm 'Bật'."* Bấm **Đồng ý**.
+
+3. Chờ tác vụ xong. Acc bật được thì cột **Chuyên nghiệp** đổi thành **Bật**, và Firefox của acc đó tự đóng.
+
+</Steps>
+
+Acc không bật được báo *"chưa bật được"* (kèm lý do nếu có) trong bảng **Kết quả**, cột **Chuyên nghiệp** giữ **Chưa bật**. Acc chưa có profile được tạo profile trước.
+
+<Aside type="tip">
+Bạn đã bật chế độ chuyên nghiệp bằng tay rồi? Chuột phải, **✏️ Sửa**, **Chuyên nghiệp (cột)**, **Đánh dấu ĐÃ bật** để bảng ghi đúng mà không phải chạy lại.
+</Aside>

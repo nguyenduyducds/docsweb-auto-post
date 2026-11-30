@@ -1,0 +1,105 @@
+---
+title: Install the tool
+description: Extract the package, understand the files and folders that come with it, open LVC Auto Post for the first time and let it set up the sample Firefox Portable.
+---
+
+import { Steps, Aside, FileTree } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+LVC Auto Post **does not install into Windows**. You extract the package into a folder and double-click `LVC Auto Post.exe` to run it.
+
+<TutorialVideo id="bat-dau-cai-dat" />
+
+## Step by step
+
+<Steps>
+
+1. Download the package file that LVC Media sent you.
+
+2. Right-click the downloaded file and extract **the whole folder** to a permanent place, for example `D:\LVC_Auto_Post`. If your extraction program asks for a password, enter the one LVC Media sent you separately.
+
+3. Open the extracted folder. Check that `LVC Auto Post.exe`, `LVCAutoPostUpdate.exe` and the three folders `data`, `profile` and `extension` sit **in the same place**.
+
+4. Double-click `LVC Auto Post.exe`.
+
+5. A window called **Lvc Auto Post** appears with the line **Bước 1/2 · Cổng đăng nhập bản quyền** (*Step 1/2 · License sign-in gate*). Seeing this window means the tool runs. Sign in as described in [License sign-in](/en/bat-dau/dang-nhap/).
+
+6. To open it faster next time, right-click `LVC Auto Post.exe` → *Send to* → *Desktop (create shortcut)*.
+
+</Steps>
+
+<Aside type="caution" title="Do not run it from inside the archive, and do not move the .exe on its own">
+Do not open `LVC Auto Post.exe` from inside your extraction program's window, and do not copy the `.exe` alone somewhere else. The tool looks for the `data`, `profile` and `extension` folders **next to** the `.exe`. Run it from anywhere else and your data and Firefox are missing.
+</Aside>
+
+## What is in the folder
+
+<FileTree>
+- LVC_Auto_Post
+  - LVC Auto Post.exe the main program
+  - LVCAutoPostUpdate.exe the updater
+  - phien_ban.txt installed version number (written by the tool)
+  - data/ account list, cookies, settings
+  - profile/ one Firefox folder per account
+  - extension/ Firefox Portable installer and add-on
+</FileTree>
+
+| File / folder | What it does | Notes |
+| --- | --- | --- |
+| `LVC Auto Post.exe` | The main program. Double-click to open. | Do not copy it out on its own. Pinning it to the taskbar or making a shortcut is fine. |
+| `LVCAutoPostUpdate.exe` | The updater. Downloads the new version and replaces the program file. | Without it, the update button only shows an address to download by hand. See [Update the tool](/en/bat-dau/cap-nhat/). |
+| `data\` | Your account list, cookies, passwords, posting schedules and tool settings. | **Do not share.** It holds sensitive information in plain form. Back it up regularly. |
+| `profile\` | The separate Firefox folder of each account, named after the account ID. X.com accounts use a separate folder called `profile_x`. | Losing it means losing the Facebook sign-in sessions of your accounts. You can change where it lives in [Browser & profile](/en/cai-dat/trinh-duyet-profile/). |
+| `extension\` | The Firefox Portable installer and the bundled add-on. The tool installs the sample Firefox into a `FirefoxPortable` folder inside it. | Do not delete. |
+
+<Aside type="note" title="Why the three folders must sit next to the .exe">
+These three folders are **not inside the `.exe`** and are **not updated automatically**. When updating, the updater only replaces the program file. If one of the three is missing, the updater warns *"Thiếu N thư mục cần đặt CẠNH .exe"* (*N folders missing that must sit NEXT TO the .exe*) with the reason: without `data` the account list, cookies and settings break; without `profile` each account's Firefox profile breaks; without `extension` the Firefox Portable installer and add-on break.
+</Aside>
+
+## What your computer needs
+
+| Requirement | Why |
+| --- | --- |
+| **Windows** | The tool only runs on Windows. |
+| **Internet connection** | Every time it opens, the tool signs in and checks your license with the LVC server. See [License sign-in](/en/bat-dau/dang-nhap/). |
+| **Free disk space** | The sample Firefox is installed once (about 180 MB) and each account adds a profile folder. |
+
+## First run: the tool installs the sample Firefox
+
+The tool uses **Firefox Portable** for each account. The first time you create a profile (the **Tạo profile** (*Create profile*) button in the left sidebar), if there is no sample folder yet, the tool sets it up once:
+
+- The status line reads *"Chưa có thư mục mẫu Firefox — đang tự cài Firefox từ bộ cài đi kèm (làm 1 lần, dùng chung cho mọi acc)…"* (*No sample Firefox folder yet, installing Firefox from the bundled installer, done once and shared by all accounts*).
+- The tool installs Firefox from the installer file in `extension\`. The installer window is pushed off screen, so you do not have to click anything.
+- Afterwards, every new account is just copied from the sample, which takes a few seconds each.
+
+You know it is done when **Cài đặt** (*Settings*) → **Trình duyệt & profile** (*Browser & profile*) shows the green line **● Đang dùng thư mục mẫu Firefox** (*Using the sample Firefox folder*).
+
+<Aside type="caution" title="Errors while setting up the sample Firefox">
+If you see *"Cài xong nhưng không thấy FirefoxPortable.exe trong thư mục mẫu."* or *"Installer báo lỗi: …"*: temporarily turn off your antivirus or allow the tool folder, close any stuck Firefox installer window, then create the profile again. If the installer file is missing from `extension\`, the tool reports a clear error when you create a profile; copy the `extension` folder back from the original package.
+</Aside>
+
+## Opening two copies at once
+
+Only **one** LVC Auto Post window can run per computer. Open it again and the tool brings the running window to the front and exits. If it cannot find the window, a dialog says *"Lvc Auto Post đang chạy rồi — mỗi máy chỉ mở được MỘT cửa sổ tool. Nếu không thấy cửa sổ, chờ vài giây rồi mở lại."* (*Already running, only ONE tool window per computer. If you cannot see it, wait a few seconds and open again.*)
+
+<Aside type="tip">
+Told it is running but cannot see any window? Open **Task Manager** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>), find **Lvc Auto Post**, choose **End task**, then open the tool again.
+</Aside>
+
+## Moving the tool to another computer
+
+Your sign-in and key are stored **outside the tool folder** (in your Windows user profile) and encrypted for that machine, so copying the folder to a new computer means signing in and activating the key again. To bring your accounts, profiles and schedules along, use [Transfer to a new computer: export and import a package](/en/cai-dat/chuyen-may/).
+
+## Removing the tool
+
+The tool is not installed into Windows, so there is no entry in Control Panel.
+
+<Steps>
+
+1. Go to **Cài đặt** → **Windows & tắt máy** (*Windows & shutdown*) and **turn off** the **Mở cùng Windows** (*Start with Windows*) switch (the tool starts with Windows by default).
+
+2. Click **↪ Đăng xuất** (*Sign out*) to delete the saved account and key, then close the tool.
+
+3. Back up the `data\` and `profile\` folders if you still need them, then delete the whole tool folder.
+
+</Steps>

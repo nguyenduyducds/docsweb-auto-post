@@ -1,0 +1,53 @@
+---
+title: Updates & license
+description: See the version in use, check for a new version, and see the account, expiry date and machine ID of your license in the Cập nhật & giấy phép group.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The **⬆ Cập nhật & giấy phép** (*Updates & license*) group has three cards from top to bottom: **⬆ Cập nhật tool**, **Giấy phép** and **📦 Chuyển máy**. This page covers the first two. The **Chuyển máy** card has its own page: [Transfer to a new computer: export and import a package](/en/cai-dat/chuyen-may/).
+
+<TutorialVideo id="cai-dat-giay-phep" />
+
+## Step by step: view the license and check for a new version
+
+<Steps>
+
+1. Click **⚙ Cài đặt** (*Settings*) (or click your **account name** at the top right), then choose the group **⬆ Cập nhật & giấy phép** in the left menu.
+
+2. In the **⬆ Cập nhật tool** card, read the line **Đang dùng vX** (*In use vX*). That is the running version number.
+
+3. Click <kbd>🔄 Kiểm tra bản mới</kbd> (*Check for a new version*) to ask the server. If there is a new version, the gold button <kbd>🎉 Có bản mới X — Cập nhật</kbd> appears. How to update is in [Update the tool](/en/bat-dau/cap-nhat/).
+
+4. Scroll down to the **Giấy phép** card to see the account, the expiry date and the machine ID.
+
+</Steps>
+
+## The Update tool card
+
+| Element | What it means |
+| --- | --- |
+| **Đang dùng vX** | The running version number. After a check it also shows *mới nhất trên máy chủ: vY (kiểm lúc giờ:phút)* (*latest on the server: vY, checked at time*). |
+| **● Có bản mới X** (gold) | A newer version exists. A few lines of **what is new** show below. |
+| **● Bản mới nhất** (green) | You are on the latest version. |
+| <kbd>🔄 Kiểm tra bản mới</kbd> | Asks the server right now. Changes to **Đang kiểm tra…** while it works. |
+| <kbd>🎉 Có bản mới X — Cập nhật</kbd> | Closes the tool and updates. Only appears when a new version exists. |
+
+## The License card
+
+This card is **view only**; there is nothing to edit.
+
+| Line | What it means |
+| --- | --- |
+| **Tài khoản** (Account) | The name of the LVC account that is signed in. |
+| **Hạn sử dụng** (Expiry) | The expiry date and the days left, in the form `dd/mm/yyyy (còn N ngày)`. A lifetime key reads **Không giới hạn** (*Unlimited*). |
+| **Mã thiết bị** (Machine ID) | An identifier for this computer. |
+
+<Aside type="tip" title="Need to renew, or ask about how many computers use the key">
+Send LVC Media your account name and the **Mã thiết bị** from this card when you need to renew or check how many computers use the key. Never send your password.
+</Aside>
+
+<Aside type="note" title="What happens when it expires?">
+Each time the tool opens, it asks the server whether the key is still valid. An expired key cannot sign in any more. After LVC Media renews it, redo the two steps in [License sign-in](/en/bat-dau/dang-nhap/).
+</Aside>

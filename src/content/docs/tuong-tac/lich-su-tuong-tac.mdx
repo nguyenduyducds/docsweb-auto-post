@@ -1,0 +1,68 @@
+---
+title: Lịch sử tương tác
+description: Xem acc nào đã xem Reel nào, like bài nào; lọc, tìm kiếm, chép link, mở acc và xoá lịch sử.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mỗi lượt [tương tác Facebook](/tuong-tac/tuong-tac-facebook/) được ghi lại: acc nào, lúc nào, **xem video nào**, **like bài nào**. Bạn xem lại ở màn lịch sử, hoặc mở nhanh ngay trong trang Auto đăng.
+
+<TutorialVideo id="tuong-tac-lich-su" />
+
+## Mở lịch sử
+
+Có ba cách mở:
+
+| Cách | Hiện gì |
+| --- | --- |
+| Tab **🤝 Tương tác** → **📘 Facebook** → <kbd>📜 Mở lịch sử xem & Like (N bài)</kbd> | Toàn bộ lịch sử. |
+| Cùng chỗ, bấm <kbd>📜 Xem bài (N)</kbd> ở cột **Lịch sử xem / like** của một acc | Lịch sử của riêng acc đó. |
+| Ở trang Auto đăng: <kbd>🤝 Lịch sử tương tác các tab</kbd> (tổng) hoặc <kbd>🤝 Lịch sử tương tác tab này</kbd> | Cửa sổ lịch sử, không phải chuyển sang tab Tương tác. Bản "tab này" chỉ gồm acc đang nằm trong lịch của tab. |
+
+Trong tab Tương tác, hai nút chuyển chế độ phía trên là **👥 Danh sách Acc (N)** và **📜 Lịch sử bài đã xem & đã Like (N bài · M ❤️)**.
+
+## Làm từng bước
+
+<Steps>
+
+1. Mở màn lịch sử bằng một trong các cách trên.
+
+2. Đọc ba chip tổng: **👁 Đã xem: N video**, **❤️ Đã Like: N bài**, **👤 Số phiên: N**.
+
+3. Ở ô **Lọc theo Acc** chọn một acc, hoặc để **Tất cả tài khoản**.
+
+4. Ở ô **Hành động** chọn **👁 Tất cả bài đã xem** hoặc **❤️ Chỉ bài Đã Like**.
+
+5. Muốn tìm cụ thể, gõ vào ô **🔎 Tìm tiêu đề bài, link Reel hoặc UID acc…**.
+
+6. Bấm <kbd>🔄 Làm mới</kbd> nếu vừa chạy xong mà chưa thấy bài mới. Bấm <kbd>🔄 Hiện tất cả (N bài)</kbd> để bỏ hết bộ lọc.
+
+</Steps>
+
+## Các cột
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| **#** | Số thứ tự. |
+| **Thời gian** | Lúc tool xem bài. |
+| **Tài khoản tương tác** | Tên và UID acc. |
+| **Hành động** | **👁 Đã xem (N s)** hoặc **❤️ Đã Like (N s)**, kèm số giây xem. |
+| **Bài viết / Video Reel đã xem** | Tiêu đề bài và link. |
+| **Thao tác** | <kbd>📋 Copy link</kbd> chép link Reel (tool báo **Đã copy link bài Reel vào clipboard!**). <kbd>🌐 Mở Acc</kbd> mở profile của acc đó. |
+
+Phiên nào tool không đọc được từng bài thì hiện một dòng tóm tắt, ví dụ **Phiên tương tác: đã xem N video, thả M like**.
+
+## Xoá lịch sử
+
+Bấm <kbd>🗑 Xoá lịch sử</kbd> ở màn lịch sử trong tab Tương tác và xác nhận **Xoá toàn bộ lịch sử bài đã xem / đã like?** Tool báo **Đã xoá lịch sử tương tác.** Việc này xoá **tất cả** lịch sử, không xoá riêng một acc.
+
+<Aside type="caution">
+- **Chưa có bài nào khớp bộ lọc.** Bộ lọc quá chặt, bấm **🔄 Hiện tất cả**.
+- **Chưa có lịch sử tương tác nào. Chạy tương tác ở tab 🤝 Tương tác để có dữ liệu.** Bạn chưa chạy tương tác lần nào.
+- Xoá lịch sử không hoàn tác được.
+</Aside>
+
+<Aside type="note">
+Lịch sử này là của tương tác **Facebook** (xem Reel và like). Kết quả của Kịch bản X nằm ở bảng và thanh **Tác vụ** của màn Kịch bản X, xem [Chạy kịch bản X](/auto-x/kich-ban-x-chay/).
+</Aside>

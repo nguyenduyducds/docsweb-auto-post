@@ -1,0 +1,95 @@
+---
+title: Tạo profile (thêm một acc)
+description: Dùng nút vàng Tạo profile để thêm một tài khoản mới vào bảng, kèm mật khẩu, 2FA, proxy và cookie nếu có.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Nút vàng **Tạo profile** ở thanh bên trái dùng để thêm **một** acc. Muốn thêm nhiều acc cùng lúc, xem [Thêm acc hàng loạt](/tai-khoan/nhap-hang-loat/).
+
+{/* ANH:BEGIN */}
+![Hộp Tạo profile, tab Cơ bản](../../../assets/shots/tk-tao-profile-co-ban.png)
+
+![Hộp Tạo profile, tab Vân tay](../../../assets/shots/tk-tao-profile-van-tay.png)
+
+![Hộp Tạo profile, tab Cookie & 2FA](../../../assets/shots/tk-tao-profile-cookie-2fa.png)
+
+![Hộp Tạo profile, tab Bảo vệ](../../../assets/shots/tk-tao-profile-bao-ve.png)
+{/* ANH:END */}
+
+## Làm từng bước
+
+<Steps>
+
+1. Bấm nút vàng **Tạo profile** ở thanh bên trái. Hộp thoại **Tạo profile** hiện ra, đang ở tab **Cơ bản**.
+
+2. Gõ ô **UID / Mã profile** (có dấu sao, viền vàng). Đây là ô bắt buộc. Với Facebook, gõ UID của acc. Ví dụ: `61500000000000`.
+
+3. Ô **Nền tảng** tự chọn theo tab con bạn đang đứng (**Facebook** hoặc **X.com**). Đổi nếu cần.
+
+4. Điền thêm những ô bạn có: **Mật khẩu tài khoản**, **Mã 2FA (Secret TOTP)**, **Mail khôi phục**, **Proxy (HTTP / SOCKS5)**. Ô nào chưa có thì để trống.
+
+5. Bấm <kbd>Kiểm</kbd> cạnh ô proxy để thử proxy. Chờ dòng chữ xanh **● Sống · IP ra ngoài: …** hiện bên dưới.
+
+6. Bấm <kbd>Tạo</kbd> để chỉ thêm vào bảng, hoặc <kbd>Tạo và mở</kbd> để thêm rồi mở luôn Firefox của acc. Hộp đóng lại và thông báo **Đã lưu profile …** hiện ở đầu màn hình.
+
+</Steps>
+
+<Aside type="note" title="Tạo profile chưa phải tạo thư mục Firefox">
+Bấm **Tạo** chỉ thêm một dòng vào bảng, cột **Profile** lúc này ghi **chưa tạo**. Thư mục Firefox riêng của acc được tool tự tạo lúc bạn mở acc lần đầu, hoặc lúc chạy các lệnh như Đăng nhập cookie. Cột **Profile** sẽ đổi thành **đã tạo**. Muốn tạo sẵn cho nhiều acc, chuột phải rồi chọn **🧩 Tạo profile** (xem [Menu chuột phải](/tai-khoan/menu-chuot-phai/)).
+</Aside>
+
+## Bốn tab trong hộp thoại
+
+### Cơ bản
+
+| Ô | Điền gì |
+| --- | --- |
+| **UID / Mã profile** | Bắt buộc. Mỗi acc một mã duy nhất. Tên thư mục profile cũng lấy theo mã này. |
+| **Tên hiển thị** | Tên gọi cho dễ nhìn, ví dụ `FB - Marketing 01`. Bỏ trống cũng được. |
+| **Nền tảng** | **Facebook** hoặc **X.com**. |
+| **Nhóm** | Chọn nhóm có sẵn hoặc gõ tên nhóm mới. Xem [Quản lý nhóm](/tai-khoan/nhom/). |
+| **Mật khẩu tài khoản** | Mật khẩu Facebook hoặc X. |
+| **Mã 2FA (Secret TOTP)** | Chuỗi bí mật của 2FA (khoảng 16 đến 32 ký tự chữ hoa và số), không phải mã 6 số. |
+| **Mail khôi phục** | Email khôi phục của acc. |
+| **Mật khẩu mail khôi phục** | Mật khẩu của email đó. |
+| **Mail khôi phục của mail khôi phục** | Email dự phòng tầng hai. |
+| **Proxy (HTTP / SOCKS5)** | Một dòng, để trống nếu đi bằng mạng của máy. Xem [Gán và đổi proxy](/tai-khoan/proxy/). |
+| **Ghi chú** | Ghi chú riêng cho acc. |
+
+### Vân tay
+
+| Ô | Điền gì |
+| --- | --- |
+| **Múi giờ (IANA, vd Asia/Ho_Chi_Minh)** | Để trống thì tool tự khớp theo proxy. |
+| **Trạng thái tài khoản** | **Chưa rõ**, **Live**, **Checkpoint** hoặc **Die**. Thường để tool tự cập nhật sau khi check. |
+| **User-Agent** | Để trống thì dùng UA gốc của Firefox. Muốn đổi hàng loạt, dùng nút **Đổi UA**. |
+
+Khung **Vân tay trình duyệt** bên dưới chỉ để xem: nhân trình duyệt là Firefox Portable, WebRTC và múi giờ tự đồng bộ theo IP của proxy.
+
+### Cookie & 2FA
+
+Một ô lớn **Chuỗi Cookie (c_user=...; xs=...; hoặc JSON / Netscape)**. Dán cookie của acc vào đây nếu bạn có. Cách dùng cookie xem [Đăng nhập bằng cookie](/tai-khoan/dang-nhap-cookie/). Ô 2FA nằm ở tab **Cơ bản**.
+
+### Bảo vệ
+
+Chỉ hiển thị thông tin (Nhiễu Canvas và WebGL, Chống rò rỉ WebRTC, Tự khớp múi giờ và ngôn ngữ), không có ô để chỉnh.
+
+## Ba nút ở chân hộp
+
+| Nút | Làm gì |
+| --- | --- |
+| <kbd>Huỷ</kbd> | Đóng hộp, không lưu. |
+| <kbd>Tạo</kbd> | Thêm acc vào bảng. Khi sửa acc có sẵn, nút này là <kbd>Lưu thay đổi</kbd>. |
+| <kbd>Tạo và mở</kbd> | Thêm rồi mở Firefox. Khi sửa, nút này là <kbd>Lưu và mở</kbd>. Acc đang mở sẵn thì chỉ lưu. |
+
+<Aside type="caution" title="Lỗi hay gặp khi bấm Tạo">
+- **Vui lòng nhập UID hoặc Tên profile.** Bạn chưa điền ô bắt buộc. Gõ UID rồi bấm lại.
+- **ID '…' đã tồn tại trong danh sách.** Đã có acc mang mã này. Dùng mã khác, hoặc tìm acc cũ trong bảng để sửa.
+- **Proxy không hợp lệ: Sai định dạng proxy. Ví dụ: 1.2.3.4:8080:user:pass.** Proxy gõ sai dạng. Xem các dạng hợp lệ ở [Gán và đổi proxy](/tai-khoan/proxy/).
+- **✕ Lỗi: …** hiện dưới ô proxy sau khi bấm **Kiểm** nghĩa là proxy không ra được mạng. Đổi proxy khác.
+</Aside>
+
+<Aside type="tip">
+Bấm đúp vào một dòng trong bảng, hoặc bấm <kbd>Sửa</kbd> ở cuối dòng, sẽ mở lại đúng hộp này với tiêu đề **Sửa profile · UID**. Acc đã có thì không đổi được **Nền tảng**.
+</Aside>

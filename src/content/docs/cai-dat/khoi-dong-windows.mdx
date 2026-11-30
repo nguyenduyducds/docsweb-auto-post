@@ -1,0 +1,61 @@
+---
+title: Khởi động cùng Windows
+description: Cho tool tự mở khi bật máy để lịch đăng chạy liên tục, và dọn các mục Firefox tự khởi động gây ra hàng chục cửa sổ.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Thẻ **🚀 Khởi động cùng Windows** có hai việc: cho **tool tự mở** khi bạn đăng nhập Windows, và **dọn** các mục khiến Firefox tự bật lên cùng Windows.
+
+<TutorialVideo id="cai-dat-khoi-dong-windows" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Bấm **⚙ Cài đặt**, chọn nhóm **🖥 Windows & tắt máy**. Thẻ **🚀 Khởi động cùng Windows** nằm ở trên cùng.
+
+2. Công tắc **Mở cùng Windows** mặc định đang **bật** (màu xanh). Muốn tắt, bấm công tắc cho chuyển xám.
+
+3. Thông báo nổi ghi **🚀 tool sẽ tự mở khi đăng nhập Windows** (bật) hoặc **🚀 đã tắt mở cùng Windows** (tắt) là đã áp dụng. Không cần bấm lưu.
+
+4. Nếu máy bạn bật lên là hiện cả chục cửa sổ Firefox, bấm <kbd>🚫 Dọn Firefox tự khởi động cùng Windows</kbd>. Hộp kết quả bên dưới ghi **Đã bỏ N mục tự khởi động của các profile trong tool.**
+
+</Steps>
+
+## Tuỳ chọn
+
+| Ô / nút | Làm gì | Mặc định · lưu ý |
+| --- | --- | --- |
+| **Mở cùng Windows** | Tool tự mở khi bạn đăng nhập Windows. | **Bật**. Mỗi lần mở tool, tool đối chiếu lại với lựa chọn này. |
+| <kbd>🚫 Dọn Firefox tự khởi động cùng Windows</kbd> | Xoá các mục "Firefox tự khởi động cùng Windows" của các profile trong tool. | Tool cũng tự dọn một lần mỗi khi mở. Bấm nút này để dọn ngay. |
+
+## Tool tự mở lúc bật máy: cần gì để chạy trơn
+
+- **Giữ ghi nhớ đăng nhập.** Tool chỉ tự vào được nếu bạn đã tích **Ghi nhớ thông tin đăng nhập** và **Ghi nhớ key tool và giữ đăng nhập lần sau** ở lần đăng nhập trước. Xem [Đăng nhập bản quyền](/bat-dau/dang-nhap/).
+- **Mạng chưa lên thì tool tự thử lại.** Nếu Windows mở tool khi mạng chưa sẵn sàng, tool giữ phiên và thử lại sau mỗi **30 giây** cho tới khi vào được. Lịch đăng bắt đầu chạy sau khi tool vào được cửa sổ chính.
+- **Tool phải ở trạng thái đang mở.** Đóng tool là lịch tự đăng dừng.
+
+<Aside type="tip" title="Máy khởi động lại thì tool tự mở lại">
+Để **Mở cùng Windows** bật, kèm ghi nhớ đăng nhập, thì mỗi khi máy bật lại, tool tự mở và lịch đăng chạy tiếp mà bạn không phải làm gì.
+</Aside>
+
+## Vì sao cần dọn Firefox tự khởi động
+
+Firefox có tính năng tự ghi một mục "tự khởi động cùng Windows" cho **mỗi profile**. Tool dùng mỗi acc một Firefox riêng, nên tạo 20 profile là có thể có 20 mục: bật máy lên là 20 cửa sổ Firefox tự mở. Nút dọn xoá đúng các mục đó.
+
+Kết quả dọn hiện trong hộp bên dưới nút:
+
+| Dòng trong hộp kết quả | Nghĩa là |
+| --- | --- |
+| Đã bỏ N mục tự khởi động của các profile trong tool. | Số mục vừa được gỡ. |
+| Còn những mục này KHÔNG phải của tool nên tôi không đụng vào: … | Các mục khác (không phải của tool) được liệt kê, tool không xoá. |
+| Muốn bỏ thì xoá tay trong Task Manager > Startup apps. | Cách tự gỡ các mục không phải của tool. |
+
+## Lỗi hay gặp
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Mở cùng Windows: không ghi được khóa Run của Windows (không phải Windows hoặc bị chặn). | Phần mềm diệt virus hoặc chính sách máy chặn tool ghi mục khởi động. | Cho phép tool trong phần mềm diệt virus, thử gạt lại. Công tắc không đổi nếu ghi thất bại. |
+| Không dọn được. / Không đọc được mục tự khởi động: … | Không đọc được danh sách khởi động của Windows. | Thử lại, hoặc xoá tay trong Task Manager, thẻ **Startup apps**. |

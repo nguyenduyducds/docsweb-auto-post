@@ -1,0 +1,65 @@
+---
+title: MCP gateway
+description: An advanced option that lets Antigravity scan posts, send posts into group schedules and turn schedules on or off for you. Only this computer can reach it and it is off by default.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+This is an **optional feature for advanced users**. If you do not use Antigravity, skip this page and leave the gateway **off**.
+
+The **🤖 Cổng MCP (Antigravity điều khiển Quét bài)** (*MCP gateway, Antigravity controls Post scanning*) card opens a small gateway on your computer so that Antigravity (or other software that supports MCP) can control some of the tool's work.
+
+<TutorialVideo id="cai-dat-cong-mcp" />
+
+## What this gateway allows and does not allow
+
+| Allows | Does not allow |
+| --- | --- |
+| Scanning posts, viewing the post table | Opening profiles |
+| Sending posts into group schedules | Posting immediately |
+| Turning schedules on or off | Deleting schedules |
+
+The gateway **only listens inside this computer**; other computers on the network cannot get in. Every command must carry a **token** (a secret string the tool creates at random). The gateway is **off by default** and only works after you have signed in to the tool.
+
+## Step by step: connect Antigravity with one touch
+
+<Steps>
+
+1. Click **⚙ Cài đặt** (*Settings*), choose the group **🖥 Windows & tắt máy**, and scroll down to the **🤖 Cổng MCP** card.
+
+2. Click <kbd>🔗 Kết nối Antigravity (1 chạm)</kbd> (*Connect Antigravity, one touch*). The tool turns the gateway on and writes the configuration into Antigravity, keeping your other MCPs and saving a copy of the old file with the `.lvc-bak` ending.
+
+3. The message **Đã ghi vào …** (*Written to …*) appears, and next to the button reads **● Đã ghi cấu hình — mở lại / làm mới MCP trong Antigravity** (*Configuration written, reopen or refresh MCP in Antigravity*).
+
+4. Open Antigravity and refresh the MCP list. The tool appears under the name `lvc-auto-post`.
+
+</Steps>
+
+The **Cổng MCP đang bật** (*MCP gateway is on*) switch shows the state. When the gateway is running, a green line **● Đang chạy tại …** (*Running at …*) shows below. If the gateway is on but not running, a red line **● Chưa chạy: …** (*Not running*) gives the reason.
+
+## Options
+
+| Button / field | What it does | Notes |
+| --- | --- | --- |
+| <kbd>🔗 Kết nối Antigravity (1 chạm)</kbd> | Turns the gateway on and writes the configuration into Antigravity. | Once connected, the button becomes <kbd>🔗 Kết nối lại Antigravity</kbd> (*Reconnect*). |
+| <kbd>Gỡ khỏi Antigravity</kbd> (*Remove from Antigravity*) | Deletes the `lvc-auto-post` entry from Antigravity's configuration. | Only appears when that entry exists. Asks for confirmation; other MCPs are kept. |
+| **Cổng MCP đang bật** | Turns the gateway on or off. | Turned off, Antigravity can no longer control the tool, but the configuration in Antigravity stays. The next time the tool opens, the gateway turns itself on again if you left it on. |
+| **Cấu hình thủ công / đổi token** (*Manual configuration / change token*) | Expands when the gateway is on. Has two ways of configuring, to paste into other MCP software. | Use it when the connect button cannot write, or when you use other MCP software. |
+| <kbd>📋 Chép cấu hình cách 1</kbd> | Copies the configuration via address (HTTP). | |
+| <kbd>📋 Chép cấu hình cách 2</kbd> | Copies the configuration via command. | Needs Python on the computer. |
+| <kbd>🔑 Đổi token</kbd> (*Change token*) | Creates a new token; the old one stops working. | If you connected with the one-touch button, the tool writes the new token for Antigravity by itself. A configuration pasted by hand must be pasted again. |
+
+<Aside type="danger" title="The token is the gateway's password">
+Whoever has the token can control the things listed above. Do not send the token or the copied configuration to anyone, and do not take screenshots that show the token. If you suspect it leaked, click <kbd>🔑 Đổi token</kbd>.
+</Aside>
+
+## Common messages
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| Đã bật cổng MCP (chỉ máy này). / Đã tắt cổng MCP. | The result when you flip the switch. | Nothing to do. |
+| Không bật được cổng MCP. | The gateway could not open. | Read the red line **● Chưa chạy: …** for the reason, then turn it off and on again. |
+| Không ghi được: … | The configuration could not be written into Antigravity (file missing or blocked). | Use the **Cấu hình thủ công** part to paste it by hand. |
+| ● Cấu hình bên Antigravity đã cũ — bấm Kết nối lại | The configuration in Antigravity no longer matches (for example after changing the token). | Click <kbd>🔗 Kết nối lại Antigravity</kbd>. |
+| Antigravity chưa có mục lvc-auto-post để gỡ. | There is nothing to remove. | Nothing to do. |

@@ -1,0 +1,61 @@
+---
+title: Start with Windows
+description: Make the tool open by itself when the computer starts so schedules keep running, and clean up the Firefox auto-start entries that cause dozens of windows.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The **🚀 Khởi động cùng Windows** (*Start with Windows*) card does two things: it makes the **tool open by itself** when you sign in to Windows, and it **cleans up** the entries that make Firefox start with Windows.
+
+<TutorialVideo id="cai-dat-khoi-dong-windows" />
+
+## Step by step
+
+<Steps>
+
+1. Click **⚙ Cài đặt** (*Settings*), choose the group **🖥 Windows & tắt máy** (*Windows & shutdown*). The **🚀 Khởi động cùng Windows** card is at the top.
+
+2. The **Mở cùng Windows** (*Start with Windows*) switch is **on** by default (green). To turn it off, click the switch so it turns grey.
+
+3. The floating message **🚀 tool sẽ tự mở khi đăng nhập Windows** (*the tool will open when you sign in to Windows*, on) or **🚀 đã tắt mở cùng Windows** (*start with Windows turned off*) means it is applied. No saving needed.
+
+4. If your computer shows a dozen Firefox windows as soon as it starts, click <kbd>🚫 Dọn Firefox tự khởi động cùng Windows</kbd> (*Clean up Firefox auto-start*). The result box below reads **Đã bỏ N mục tự khởi động của các profile trong tool.** (*Removed N auto-start entries of the profiles in the tool*).
+
+</Steps>
+
+## Options
+
+| Field / button | What it does | Default and notes |
+| --- | --- | --- |
+| **Mở cùng Windows** | The tool opens when you sign in to Windows. | **On**. Each time the tool opens, it re-matches this choice. |
+| <kbd>🚫 Dọn Firefox tự khởi động cùng Windows</kbd> | Removes the "Firefox starts with Windows" entries of the profiles in the tool. | The tool also cleans up once each time it opens. Click this button to clean up right now. |
+
+## When the tool starts at boot: what it needs to run smoothly
+
+- **Keep the sign-in remembered.** The tool can only get in by itself if you ticked **Ghi nhớ thông tin đăng nhập** and **Ghi nhớ key tool và giữ đăng nhập lần sau** at your earlier sign-in. See [License sign-in](/en/bat-dau/dang-nhap/).
+- **No network yet? The tool retries.** If Windows opens the tool before the network is ready, the tool keeps the session and retries every **30 seconds** until it gets in. The posting schedule starts running once the tool is in the main window.
+- **The tool must stay open.** Closing the tool stops the auto-post schedule.
+
+<Aside type="tip" title="The computer restarts and the tool opens again">
+With **Mở cùng Windows** on and sign-in remembered, every time the computer starts the tool opens by itself and the schedule continues without you doing anything.
+</Aside>
+
+## Why clean up Firefox auto-start
+
+Firefox can write a "start with Windows" entry for **each profile**. The tool uses a separate Firefox per account, so creating 20 profiles can mean 20 entries: when you switch the computer on, 20 Firefox windows open by themselves. The cleanup button removes exactly those entries.
+
+The cleanup result shows in the box under the button:
+
+| Line in the result box | What it means |
+| --- | --- |
+| Đã bỏ N mục tự khởi động của các profile trong tool. | The number of entries just removed. |
+| Còn những mục này KHÔNG phải của tool nên tôi không đụng vào: … | Other entries (not the tool's) are listed and the tool does not delete them. |
+| Muốn bỏ thì xoá tay trong Task Manager > Startup apps. | How to remove entries that are not the tool's by yourself. |
+
+## Common errors
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| Mở cùng Windows: không ghi được khóa Run của Windows (không phải Windows hoặc bị chặn). | Antivirus or a machine policy blocks the tool from writing a startup entry. | Allow the tool in your antivirus and flip the switch again. The switch does not change if writing fails. |
+| Không dọn được. / Không đọc được mục tự khởi động: … | The Windows startup list could not be read. | Try again, or delete the entries by hand in Task Manager, **Startup apps** tab. |

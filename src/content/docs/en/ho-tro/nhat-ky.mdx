@@ -1,0 +1,87 @@
+---
+title: Activity log
+description: Review everything the tool has done, filter by text, level or module, copy the log to send to support, and follow the progress of running tasks.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The tool records what it does: sign-in, opening profiles, posting, errors, updates… When something looks wrong, open the **Nhật ký hoạt động** (*Activity log*) to see what just happened, and copy the log to send to support.
+
+<TutorialVideo id="ho-tro-nhat-ky" />
+
+## Step by step
+
+<Steps>
+
+1. Click the **bell** in the top bar, or **📜 Nhật ký** (*Log*) in the left sidebar. The **Nhật ký hoạt động** page opens with the newest line on top.
+
+2. To search quickly, type text in the **Lọc theo chữ: profile, mô-đun, nội dung…** (*Filter by text: profile, module, content…*) box. The table filters as you type.
+
+3. To see only errors, open the **Mọi mức** (*Every level*) filter and choose **Lỗi** (*Error*). To see one feature, open the **Mọi luồng / mô-đun** (*Every thread / module*) filter and choose that feature's name.
+
+4. Click a line in the table. The right panel **LƯỢT ĐANG XEM** (*Entry being viewed*) shows that line in full.
+
+5. Click <kbd>📋 Chép</kbd> (*Copy*) to copy the lines currently shown (after filtering) to the clipboard, then paste them into Zalo to send to support. The message **Đã chép N dòng nhật ký.** (*Copied N log lines*) means it worked.
+
+</Steps>
+
+## The columns in the table
+
+| Column | Meaning |
+| --- | --- |
+| **Lúc** (Time) | The date and time that line was written, in the form `day/month hour:minute:second`. |
+| **Profile** | The related account. General tool work reads **Hệ thống** (*System*). |
+| **Luồng / Mô-đun** | The feature that wrote the line (for example Bản quyền, Cài đặt, Auto đăng FB). |
+| **Dấu hiệu** (Sign) | A short result, for example **OK**, **Lỗi**, **Hẹn giờ**. Green is normal, yellow is a warning, red is an error. |
+| **Chi tiết** (Detail) | The content of the log line. |
+| **Thời gian** (Duration) | Processing time. This column is hidden when the window is narrow. |
+
+## Buttons and filter boxes
+
+| Button / box | What it does | Notes |
+| --- | --- | --- |
+| **Lọc nhật ký** (Filter the log) | Keeps only lines that contain the text you typed in any column. | Not case sensitive. |
+| **Mọi mức** | Filters by level: **OK**, **Cảnh báo** (*Warning*), **Lỗi**. | |
+| **Mọi luồng / mô-đun** | Filters by the feature that wrote the line. | The list is built from the log lines currently held. |
+| **N dòng** or **a / b dòng** (*N lines*) | How many lines are shown. | With a filter it reads *shown / total*. |
+| <kbd>📋 Chép</kbd> | Copies the lines shown to the clipboard. | Greyed out when there are no lines. |
+| <kbd>🗑 Xoá</kbd> (*Delete*) | Deletes the whole log. | Does not ask again. The message **Đã xoá N dòng nhật ký.** appears. |
+
+When the log is empty, the table reads **(chưa có hoạt động nào)** (*no activity yet*). When the filter matches no line, it reads **Không có dòng nào khớp bộ lọc.** (*No line matches the filter*).
+
+<Aside type="note" title="The log is only kept for the working session">
+The log lives in the tool's memory and is **lost when you close the tool**. The tool keeps at most the 2000 latest lines, and overlong lines are trimmed. When you hit an error, copy the log **before closing the tool**. The small red dot on the bell and the number next to **📜 Nhật ký** show that the log has lines.
+</Aside>
+
+<Aside type="tip" title="Sending it to support quickly">
+When you hit an error, open the level filter and choose **Lỗi**, click <kbd>📋 Chép</kbd>, then paste into the support group together with the version number at the bottom of the left sidebar. See [Contact support](/en/ho-tro/lien-he/).
+</Aside>
+
+## The task log (running jobs)
+
+Some jobs take long and cover many accounts: bulk sign-in, creating profiles, moving profiles, exporting and importing a transfer package… While they run, a small bar **📋 Nhật ký tác vụ (N tác vụ)** (*Task log, N tasks*) appears at the **bottom of the window** (on every page). Next to the button are the words **● N đang chạy** (*N running*) and the newest job's line.
+
+<Steps>
+
+1. Click <kbd>📋 Nhật ký tác vụ (N tác vụ)</kbd>. The **Nhật ký tác vụ (N)** box lists each task.
+
+2. Each task has a status tag: **Đang chạy** (*Running*), **Đang dừng…** (*Stopping…*), **Xong** (*Done*), **Đã dừng** (*Stopped*), **Lỗi** (*Error*), or **Có lỗi** (*Has errors*, the task finished but some accounts failed, and the row is tinted red). Beside it is the progress as `done/total acc`, with the number of errors and skipped accounts.
+
+3. To stop a running job, click <kbd>■ Dừng</kbd> on its row.
+
+4. To see each account's result, click <kbd>Kết quả</kbd> (*Results*). The table has three columns **Acc**, **Kết quả**, **Chi tiết**. Tick **Chỉ hiện dòng lỗi** (*Show error lines only*) to filter, click <kbd>Chép bảng</kbd> (*Copy table*) to copy the whole table.
+
+5. For a finished job, click <kbd>Bỏ</kbd> (*Dismiss*) to remove it from the list, or <kbd>Xoá đã xong</kbd> (*Clear finished*) to remove all. Click <kbd>← Quay lại trang</kbd> (*Back to the page*) to close the box.
+
+</Steps>
+
+| Button | What it does |
+| --- | --- |
+| <kbd>■ Dừng</kbd> | Stops a running task. The tool stops after the step it is on. |
+| <kbd>Kết quả</kbd> | Opens the per-account result table, which refreshes by itself while the task runs. |
+| <kbd>Bỏ</kbd> | Removes one finished task from the list. |
+| <kbd>Xoá đã xong</kbd> | Removes every finished task. |
+| <kbd>Chép bảng</kbd> | Copies the result table (Acc, Kết quả, Chi tiết) to the clipboard. |
+
+The tool keeps about the 30 most recent finished tasks so you can review their results.

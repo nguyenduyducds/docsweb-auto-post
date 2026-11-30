@@ -1,0 +1,52 @@
+---
+title: Lệnh cần xác nhận
+description: Các lệnh thay đổi dữ liệu như bật tắt lịch nhóm, gửi bài, quét bài luôn hiện thẻ xác nhận, bạn bấm Chạy thì trợ lí mới làm.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Lệnh xem báo cáo thì chạy ngay. Nhưng lệnh **thay đổi dữ liệu hoặc mở trình duyệt** thì trợ lí không tự làm: nó hiện một **thẻ xác nhận** và chờ bạn đồng ý. Nhờ vậy gõ nhầm cũng không gây hậu quả.
+
+<TutorialVideo id="tro-ly-ai-xac-nhan" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Gõ lệnh, ví dụ `bật Nhóm mới 1` (tên lịch là ví dụ, bạn thay bằng tên lịch của mình).
+
+2. Trợ lí trả lời: **Mình sắp làm: ... Bấm Chạy để xác nhận.** kèm mô tả việc sắp làm, ví dụ **Bật/tắt lịch — BẬT: tên lịch**.
+
+3. Đọc kỹ mô tả. Đúng ý thì bấm <kbd>▶ Chạy</kbd>. Không đúng thì bấm <kbd>Huỷ</kbd>, bong bóng đổi thành **Đã huỷ.**
+
+4. Sau khi bấm **▶ Chạy**, bong bóng ghi **... — đang chạy…** rồi một bong bóng kết quả hiện ra, bắt đầu bằng **✅** (xong) hoặc **⚠** (có vấn đề).
+
+</Steps>
+
+## Các lệnh cần xác nhận
+
+| Lệnh | Việc làm |
+| --- | --- |
+| `bật <lịch>`, `tắt <lịch>` | Bật hoặc tắt một lịch Auto đăng **nhóm Facebook**. Gọi theo tên (một phần cũng được) hoặc mã như `fb:3`. |
+| `gửi bài vào <lịch>` | Đưa các bài trong bảng bài vào hàng đợi của một lịch nhóm. |
+| `quét <link nhóm> <uid acc>` | Quét bài từ một nhóm Facebook bằng một acc, chạy ẩn, mỗi nhóm 20 bài. |
+| `lấy cookie chrome` | Mở Chrome để lấy cookie Gemini, xem [Kết nối Gemini Cookie](/tro-ly-ai/ket-noi-gemini-cookie/). |
+| `kết nối antigravity` | Ghi cấu hình MCP cho Antigravity, xem [Nối Antigravity](/tro-ly-ai/noi-antigravity-mcp/). |
+
+Ngoài ra, nếu bạn gõ câu tự do và Gemini chọn lệnh **Quét video** hoặc **Xoá dòng bài**, trợ lí cũng hiện thẻ xác nhận trước khi làm.
+
+Lệnh quét cần **link nhóm** dạng `https://www.facebook.com/groups/...` và **UID acc** (dãy số). Quét xong, trong bong bóng có **Mã tác vụ** và nút <kbd>⏳ Xem tiến độ</kbd> (hoặc gõ `tiến độ <mã tác vụ>`).
+
+<Aside type="note">
+Các lệnh bật, tắt, gửi bài, quét chỉ áp dụng cho phần **nhóm Facebook** và bảng bài quét. Chúng không bật hay tắt lịch X. Muốn bật hoặc tắt trang đăng X, dùng nút trong mục **🐦 Auto đăng X**, xem [Mốc giờ và lịch đăng X](/auto-x/lich-gio-dang-x/).
+</Aside>
+
+<Aside type="caution">
+Thông báo hay gặp:
+- **Chỉ bật/tắt được lịch Auto đăng nhóm Facebook (lấy mã từ lay_lich_nhom).** Bạn gọi một lịch không phải lịch nhóm Facebook. Gõ `lịch` để xem danh sách lịch nhóm.
+- **Thiếu UID acc để quét. Ví dụ: quét https://www.facebook.com/groups/123 61500000000000** Lệnh quét chưa có UID acc.
+- **Xoá dòng nào? Gõ 'bảng bài' để xem id các dòng, rồi nói rõ id cần xoá.** Bạn nhờ xoá bài mà chưa nêu id dòng.
+- **Quét video từ đâu? Cho mình link kênh/playlist/video hoặc từ khoá.** Lệnh quét video thiếu nguồn.
+- **Cho mình biết lịch nào (tên hoặc mã như fb:3).** Lệnh chưa nói rõ lịch.
+</Aside>

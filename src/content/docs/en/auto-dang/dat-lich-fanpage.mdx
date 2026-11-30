@@ -1,0 +1,83 @@
+---
+title: Scheduled fanpage posts (time zone & days ahead)
+description: Schedule videos on Meta Business Suite in the fanpage's time zone, plan several days ahead, and understand the two time checks.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+A **Đặt lịch** (Scheduled) page differs from a Public page in that the tool **uploads the video to Business Suite and schedules the post for a future time**, in the fanpage's time zone (for example a US-market fanpage while you are in Vietnam). Facebook holds the post and publishes it at the scheduled time; your PC does not have to be on then.
+
+<TutorialVideo id="auto-dang-dat-lich-fanpage" />
+
+Each video has **two times**:
+
+| Time | Meaning |
+| --- | --- |
+| **Giờ tool chạy** (Tool run time; PC time) | When the tool starts working: opens the browser and uploads the video. |
+| **Giờ đặt lịch video** (Video schedule time; fanpage time zone) | The time Facebook will publish the post. The tool converts it to PC time so you can compare. |
+
+## Step by step
+
+<Steps>
+
+1. In **🎬 Auto đăng fanpage** click the **+** on the tab bar, choose **Loại tab** (Tab type) **🕒 Đặt lịch**, name it, click **Tạo tab**.
+
+2. In that tab click <kbd>➕ Thêm trang đặt lịch</kbd> (Add scheduled page), name it, click <kbd>Thêm</kbd>. The new page comes with **Bắt đầu chạy lúc** (Start running at) `09:00`, the run mode **Cách nhau N phút** (Every N minutes) = 30 minutes, and 8 schedule times `7:00, 9:00, 12:00, 15:00, 18:00, 19:00, 20:00, 21:00`.
+
+3. Choose the account (step **1**), fanpage (step **2**) and video folder (step **3**) like on a Public page. See [Auto post to a fanpage](/en/auto-dang/dang-fanpage/).
+
+4. Step **4. Lịch & tương tác**, section **🕒 Đặt lịch**: choose **Múi giờ quốc gia đăng bài** (Time zone of the posting country; required), for example **Mỹ – New York (miền Đông)**. The line beside it shows `bên đó bây giờ: …` (it is now … over there) so you can sanity-check.
+
+5. Fill in **Giờ đặt lịch video** (times in the chosen time zone), or pick a market in **Khung giờ theo thị trường** (Time ranges by market) so the tool prefills the time zone and peak hours.
+
+6. Choose **Giờ tool chạy (giờ máy)** (Tool run time, PC clock): **Theo danh sách giờ** (a list of PC times) or **Cách nhau N phút** (every N minutes the tool runs one item, taking the next schedule time).
+
+7. Read the **conversion table** right below: each row shows the time over there, the converted PC time, and **✅** (OK) or **❌** (skipped). It appears as you type, before saving, labelled **Xem trước (chưa lưu)** (Preview, unsaved).
+
+8. Click <kbd>💾 Lưu cấu hình</kbd>, then <kbd>▶ Bật tự động đăng</kbd>. A `ĐÃ ĐĂNG …` (POSTED) line in **5. Nhật ký** on the first run means success (for a scheduled page "posted" means Facebook accepted the schedule). Click **🌐 Mở Business** in step **2** to look at the scheduled post.
+
+</Steps>
+
+## Options in the Đặt lịch section
+
+| Field / button | What it does |
+| --- | --- |
+| **Bắt đầu chạy lúc** | Earliest PC time the page may run each day. Empty = no limit. Before that time the status shows `⏳ Chưa tới giờ bắt đầu 09:00 — còn N phút` (not yet start time) and every slot just **waits**, it is not counted as missed. |
+| **Độ trễ cho phép** (Allowed delay) | Default `5` minutes: if the PC is busy for a few minutes the slot can still run (door 1). |
+| **Khoảng an toàn** (Safety margin) | Default `30` minutes: from the moment the tool runs to the publish time there must be at least this many minutes (door 2). |
+| **Số ngày đặt lịch** (Days to schedule) | `1` to `30`. `1` schedules only today; `3` means every time slot books 3 posts for 3 consecutive days and then rests for those 3 days. A note reads `bạn đặt lịch đến ngày …` (you are scheduled up to …). |
+| <kbd>↺ Chạy lại từ đầu</kbd> (Start over) | Makes the page post again **from the first item**: clears the slots' marks, opens a new batch starting today, and moves the pointer back to item 1. **Items already posted are still remembered** so nothing is posted twice. The tool asks for confirmation. |
+| **Giờ tool chạy** (list mode) | Type PC times, for example `07:00, 10:00, 17:00` or with a date `25/09 07:00`. The i-th time is **paired with** the i-th schedule time, so both boxes must have **the same number of times**. |
+| **Múi giờ của acc đăng bài** (Account's time zone) | Default **Tự động (theo proxy của acc)** (Automatic, from the account's proxy). Business Suite reads the scheduled time from the **browser's** clock; an account on a US proxy has its browser on US time. The note beside it shows which zone the tool uses. Only pick manually if you know you need it. |
+| **Khung giờ theo thị trường** | Pick a country: the tool fills **Múi giờ quốc gia đăng bài** and that country's peak **Giờ đặt lịch video**. Edit freely afterwards. |
+| **Giờ đặt lịch video** | The publish times in the fanpage's time zone. Type `07:00, 15:00, 20:00` or with a date `25/09 07:00`. |
+
+A time typed **without a date** is read as the date on your PC, while the clock time is read in that country's time zone.
+
+## The two time checks ("doors")
+
+Every time slot must **pass both doors** before the tool runs it:
+
+1. **Door 1: is it time to run yet?** The tool continues once the run time (plus the allowed delay) arrives. If the run time is missed by more than the allowed delay, the slot is marked **Bỏ lỡ giờ chạy** (Missed run time).
+2. **Door 2: is there enough time left?** From now until the publish time there must be at least the **safety margin**. Otherwise the slot is **Bỏ qua – giờ đăng quá gần** (Skipped, publish time too close); if the publish time has already passed it is **Bỏ qua – giờ đăng đã qua** (Skipped, publish time already passed).
+
+Failing either door means **that slot is skipped, with no catch-up**, and the tool moves to the next slot. The video stays in the folder for a later slot. The tool does **one slot at a time**; when a slot finishes it records `đã đăng lúc …` (posted at …).
+
+Labels in the conversion table: **Chờ** (Waiting), **Chạy** (Run), **Bỏ lỡ giờ chạy**, **Bỏ qua – giờ đăng quá gần**, **Bỏ qua – giờ đăng đã qua**, **Đã đăng** (Posted).
+
+### Scheduling several days ahead
+
+When **Số ngày đặt lịch** is above 1, the tool books **all the times of day 1 first, then day 2**, and so on. The conversion table is split by `— ngày 2/3 —` (day 2 of 3). When the whole batch is booked, the log says `✅ Đã đặt lịch xong cả đợt N ngày — đến hết ngày … Chờ đến ngày … mới chạy đợt mới.` (the whole N-day batch is booked, up to the end of …; waiting until … to run a new batch) and the page rests until that date.
+
+<Aside type="caution">
+If **Giờ tool chạy** is in list mode and has a different number of times than **Giờ đặt lịch video**, saving shows `Có N giờ tool chạy nhưng M giờ đặt lịch — kiểu 'Theo danh sách giờ' ghép theo thứ tự nên hai ô phải cùng số giờ.` (N run times but M schedule times; list mode pairs them in order, so both boxes need the same count) and **does not save**. The **Cách nhau N phút** mode has no run-time box, so this error cannot happen there.
+</Aside>
+
+<Aside type="note">
+When several scheduled pages come due together the tool **spaces them out**: the **Cách nhau giữa các trang** box (default 3 minutes) in the tab toolbar says how long each page waits after the previous one. The status may show `đang chờ rào giữa các trang` (waiting for the gap between pages).
+</Aside>
+
+<Aside type="caution">
+If Business Suite's **Đặt lịch** (Schedule) mode cannot be switched on, the tool reports an error and **never posts immediately as a substitute**, because posting at the wrong time is worse than not posting. For other common errors see [Account errors & reopening accounts](/en/auto-dang/acc-loi/).
+</Aside>

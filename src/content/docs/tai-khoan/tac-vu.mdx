@@ -1,0 +1,80 @@
+---
+title: Thanh tác vụ và acc đang bận
+description: Theo dõi, dừng và xem kết quả từng acc của các việc chạy nền, và xử lý khi acc báo đang bận.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Những việc lâu như đăng nhập, check, lấy cookie, tạo profile… chạy **nền** trên nhiều acc cùng lúc. Bạn vẫn dùng tool bình thường và theo dõi chúng ở thanh **📋 Nhật ký tác vụ** nằm cuối trang.
+
+
+{/* ANH:BEGIN */}
+![Thanh Nhật ký tác vụ ở cuối trang sau khi chạy một lệnh](../../../assets/shots/tk-dang-nhap-cookie.png)
+
+![Hộp Nhật ký tác vụ liệt kê các việc đã chạy, kèm nút Kết quả và Bỏ](../../../assets/shots/tk-tac-vu-mo-rong.png)
+{/* ANH:END */}
+
+## Thanh tác vụ
+
+Thanh này chỉ hiện khi đã có ít nhất một tác vụ. Nó gồm:
+
+- Nút <kbd>📋 Nhật ký tác vụ (N tác vụ)</kbd>: mở danh sách đầy đủ.
+- Chữ **● N đang chạy** khi còn việc đang chạy.
+- Tác vụ mới nhất: nhãn trạng thái, tên tác vụ và dòng tóm tắt (đang chạy thì là dòng việc hiện tại).
+
+Nhãn trạng thái có các giá trị: **Đang chạy**, **Đang dừng…**, **Xong**, **Đã dừng**, **Lỗi**. Tác vụ xong mà có acc lỗi thì hiện **Có lỗi** màu đỏ.
+
+## Xem danh sách và kết quả từng acc
+
+<Steps>
+
+1. Bấm <kbd>📋 Nhật ký tác vụ (N tác vụ)</kbd>. Hộp **Nhật ký tác vụ (N)** liệt kê mọi tác vụ, mới nhất ở trên. Mỗi dòng ghi **số acc xong/tổng**, kèm **lỗi n** hoặc **bỏ qua m** nếu có.
+
+2. Bấm <kbd>Kết quả</kbd> ở dòng cần xem. Hộp **Kết quả · tên tác vụ** hiện bảng ba cột: **Acc**, **Kết quả** (**OK**, **Bỏ qua** hoặc **Lỗi**) và **Chi tiết** (lý do).
+
+3. Tích **Chỉ hiện dòng lỗi** để thu gọn. Bấm <kbd>Chép bảng</kbd> để chép cả bảng gửi cho người hỗ trợ. Bấm <kbd>← Quay lại trang</kbd> để đóng.
+
+</Steps>
+
+Ở chân hộp danh sách có <kbd>Xoá đã xong</kbd> để dọn các dòng đã xong, và mỗi dòng đã xong có nút <kbd>Bỏ</kbd> để xoá riêng dòng đó. Tool giữ lại tối đa 30 tác vụ đã xong.
+
+## Dừng tác vụ
+
+- Ở hàng nút thứ ba, khi có tác vụ chạy, nút <kbd>▶ Mở</kbd> tự đổi thành <kbd>⏹ Dừng N tác vụ</kbd>. Bấm vào là **dừng tất cả** tác vụ đang chạy. Thông báo: **Đã dừng N tác vụ.**
+- Muốn dừng riêng một việc, mở **Nhật ký tác vụ** và bấm <kbd>■ Dừng</kbd> ở dòng đó. Thông báo: **Đã dừng: tên tác vụ**.
+
+Tool dừng ngay sau bước đang làm, hoặc giữa các nhóm acc, không cắt ngang giữa chừng một thao tác. Acc chưa tới lượt được ghi **Bỏ qua** với lý do *"đã dừng trước khi tới lượt"*. Dừng một số lệnh (đăng nhập, bật chuyên nghiệp…) có thể làm Firefox của acc đang chạy bị đóng lại.
+
+<Aside type="caution">
+Bấm dừng khi không có gì chạy thì tool báo *"Không có tác vụ nào đang chạy để dừng."* hoặc *"Tác vụ đã kết thúc."* Không sao cả.
+</Aside>
+
+## Khi acc báo “đang bận”
+
+Một acc chỉ làm **một việc một lúc**, để hai việc không giẫm lên nhau (ví dụ vừa đăng nhập vừa lấy cookie). Acc đang làm việc có biểu tượng ⏳ cạnh ID, cột **Đang chạy** hoặc nút **Đang chạy…** ở cuối dòng, và nằm trong bộ lọc **Đang chạy luồng**. Rê chuột vào ⏳ để xem việc đang làm.
+
+Bấm lệnh mới lên acc đang bận thì:
+
+- Nếu chọn nhiều acc: tool **bỏ qua acc bận**, vẫn chạy trên các acc còn lại và báo *"N acc đang chạy tác vụ khác nên bỏ qua: …. Vẫn chạy trên K acc còn lại."*
+- Nếu tất cả acc đã chọn đều bận: hộp **Acc đang bận** hiện, ví dụ:
+
+  *Các acc này đang chạy tác vụ khác: • 615… — Đăng nhập web, từ 15:02 (12 phút). Chờ tác vụ đó xong rồi thao tác lại — acc không bận vẫn dùng được bình thường.*
+
+  Hãy chờ việc xong rồi bấm lại, hoặc chọn acc khác.
+
+### Acc bận quá lâu (từ 3 phút)
+
+Nếu một acc đã bận từ 3 phút trở lên, tool nghi tác vụ cũ bị treo và hỏi: *"Giải phóng acc rồi chạy lệnh vừa bấm luôn?"* kèm nhận định:
+
+- *"Trình duyệt của acc không mở — gần như chắc tác vụ cũ đã TREO."* Nên bấm **Đồng ý** để giải phóng.
+- *"Trình duyệt của acc này vẫn đang mở — nếu tác vụ cũ còn chạy thật, hai việc có thể giẫm lên nhau."* Chỉ giải phóng khi chắc việc cũ đã hỏng.
+
+Đồng ý thì tool báo **Đã giải phóng N acc bị tác vụ cũ giữ.** rồi chạy lệnh bạn vừa bấm.
+
+## Ô Luồng
+
+Ô **Luồng** ở hàng nút thứ hai (1 đến 8, mặc định 3) quyết định có bao nhiêu acc được xử lý **cùng lúc** trong một tác vụ. Máy yếu hoặc proxy chậm thì giảm xuống.  Mỗi acc đăng nhập Web mở một Firefox thật nên khá nặng, đừng đặt quá cao.
+
+<Aside type="tip">
+Gửi lỗi cho bên hỗ trợ? Mở **Kết quả** của tác vụ lỗi, bấm **Chép bảng** và dán, kèm ảnh chụp. Nhớ che ID, proxy nếu không muốn lộ.
+</Aside>

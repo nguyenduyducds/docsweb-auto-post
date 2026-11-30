@@ -1,0 +1,66 @@
+---
+title: Reports and schedule monitoring
+description: Use the báo cáo, cần chú ý and soi commands to learn how many posts went out today, which schedules failed, why, and how to fix them.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+This is what the AI assistant does best: it reads the posting log of **Facebook, X and YouTube** and summarizes it briefly. Every command in this article is **read-only** and changes nothing in the tool.
+
+<TutorialVideo id="tro-ly-ai-bao-cao" />
+
+## See the report for the day
+
+<Steps>
+
+1. Open **🤖 Trợ lí AI** and click <kbd>📊 Báo cáo</kbd> (or type `báo cáo`, `tình hình` or `tổng kết`).
+
+2. Read the first line: the date, the number of **✅ thành công** (*successful*) posts, the number of **❌ thất bại** (*failed*) posts and the success rate.
+
+3. Read the **Theo loại** (*By type*) line to see which kind the posts were (`fanpage`, `nhom`, `dat_lich`) and how many succeeded or failed per kind. X posts count as `fanpage` or `dat_lich` depending on the tab you use.
+
+4. Read the **Vì sao thất bại** (*Why they failed*) part. Each reason shows how many times, which schedule, which account, and the **↳ Sửa:** (*Fix:*) line is a hint on how to handle it.
+
+5. Read the **Cần chú ý** (*Needs attention*) part (if any): schedules that are on but have a problem.
+
+6. If some schedules have many errors, up to three **🔎 Soi ...** (*Inspect*) buttons appear under the report. Click one to see that schedule in detail.
+
+</Steps>
+
+## Monitoring commands
+
+| Command | What it does |
+| --- | --- |
+| `báo cáo` | Today's report. |
+| `báo cáo hôm qua` | Yesterday's report. The tool only keeps the log of **today and yesterday**. |
+| `báo cáo cuối ngày` | Like the normal report and also **saves a `.txt` file** per day. A **💾 Đã lưu:** (*Saved:*) line with the file path closes the report. |
+| `cần chú ý` | Lists only schedules that are **on** and have a problem: missing settings, checkpointed or logged-out accounts, dropped accounts, consecutive errors. If none, it answers **✅ Mọi lịch đang bật đều ổn.** (*All active schedules are fine.*) |
+| `soi <tên lịch>` or `soi <mã lịch>` | The latest failures of one schedule: when, which account, which post, the reason and how to fix it. |
+
+Schedule codes look like `fb:3`, `x:2`, `yt:1` (the letters are the platform, the number is the schedule). You can also type **part of the schedule name**, accents not needed. If the name matches several schedules the tool lists them so you can type more precisely.
+
+## Fix hints the tool gives
+
+The **↳ Sửa:** line is guessed from the error text, for example:
+
+| When the error contains | Hint |
+| --- | --- |
+| checkpoint, xác minh (verify) | Open the profile and verify or log in by hand. |
+| đăng xuất (logged out), cookie | The account session expired, log in again or reload the cookie. For X accounts see [Log in X accounts](/en/auto-x/dang-nhap-cookie-x/). |
+| chặn (blocked), giới hạn (limit) | The platform limits posting, let the account rest a few days and post less often. |
+| proxy, timeout, kết nối (connection) | Network or proxy problem, check the account's proxy. |
+| hết bài (out of posts), thư mục (folder) | Out of posts or wrong folder, add posts and check the folder. |
+
+<Aside type="caution">
+Common messages:
+- **Không có lượt đăng nào trong ngày này (tool chỉ giữ nhật ký hôm nay + hôm qua).** (no posts that day; the tool only keeps today's and yesterday's log) That day had no posts, or is too old.
+- **Chưa nói rõ lịch nào.** (which schedule?) You typed `soi` without a schedule name.
+- **Không thấy lịch nào tên '...'. Gõ 'lịch' để xem danh sách.** (no schedule with that name) Wrong name. Note that the `lịch` command only lists Facebook group schedules; for X schedules use a code like `x:2` taken from the report or `cần chú ý`.
+- **Có nhiều lịch khớp: ... — gõ rõ hơn hoặc dùng mã.** (several schedules match, be more specific or use the code) Type more until exactly one schedule matches.
+- **Lịch ... chưa có lần lỗi nào trong nhật ký.** (this schedule has no failures in the log) The schedule runs fine.
+</Aside>
+
+<Aside type="tip">
+At the end of each day click <kbd>🧾 Báo cáo cuối ngày</kbd> to keep a file. The next morning click <kbd>⚠ Cần chú ý</kbd> before letting the tool run all day.
+</Aside>

@@ -1,0 +1,59 @@
+---
+title: NordVPN for X accounts
+description: Install the NordVPN addon into X account profiles, log in, pick a country and region so accounts always reach X from their own IP.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+If you have a NordVPN account, the **🛡 NordVPN** button installs the NordVPN addon into the profiles of the selected X accounts, logs in, connects to the location you choose and turns on **Spoofing** + **Kill switch**. After that, every time the tool posts or interacts it **checks the VPN is connected** before opening x.com.
+
+<TutorialVideo id="auto-x-nordvpn" />
+
+## Step by step
+
+<Steps>
+
+1. Go to **📋 Quản lý acc**, click the **🐦 X.com** sub-tab and tick the accounts to set up.
+
+2. Click <kbd>🛡 NordVPN</kbd>. The **🛡 Cài NordVPN + đăng nhập · N acc** (*Install NordVPN + log in*) box opens; the country list takes a few seconds to load.
+
+3. Fill **User NordVPN (email)** and **Pass NordVPN**. Tick **Hiện** (*Show*) to see the password as you type.
+
+4. Pick the **Quốc gia** (*Country*). Optionally pick a **Bang / Khu vực** (*State / Region*); leave **(Mặc định NordVPN)** (*NordVPN default*) and NordVPN chooses a location inside that country.
+
+5. Click <kbd>OK</kbd>. The work runs in the **Tác vụ** bar, with one result line per account.
+
+6. When done the summary reads **Đã cài NordVPN cho a/N acc** (*Installed on a of N accounts*) and **Đã nối VPN + bật Spoofing + Kill switch: b/N acc. Vị trí: ...** (*Connected, Spoofing and Kill switch on, location*).
+
+</Steps>
+
+## Options
+
+| Field | What it does |
+| --- | --- |
+| **User NordVPN (email)**, **Pass NordVPN** | One NordVPN account shared by all selected accounts. The tool remembers it for next time. |
+| **Quốc gia** | The country to connect to. If the list cannot be loaded, the field says only the default is available. |
+| **Bang / Khu vực** | Shown only when the country has regions. Changing the country resets it to **(Mặc định NordVPN)**. |
+| **Chỉ cài addon, không đăng nhập** (*Only install the addon, do not log in*) | Installs the addon only, no User or Pass needed. Use it when you want to log in by hand. |
+| **Luồng** (in the account manager button row) | How many accounts are set up at once. |
+
+The addon is downloaded from addons.mozilla.org (the signed version), so the computer needs internet.
+
+## Changing the country
+
+To change location, click <kbd>🛡 NordVPN</kbd> again, pick another country or region and click <kbd>OK</kbd>. The previously saved values are pre-filled in the box.
+
+<Aside type="caution">
+Common messages:
+- **Cần nhập cả User và Pass NordVPN (hoặc tích “Chỉ cài addon”).** (enter both User and Pass, or tick "Only install the addon") Fill both fields or tick **Chỉ cài addon**.
+- **Không tải được thông tin NordVPN.** (could not load NordVPN info) The country list failed to load, check the internet and reopen the box.
+- **Không lấy được thông tin addon NordVPN từ AMO** or **AMO không trả về link .xpi của NordVPN.** The addon could not be downloaded, check the internet and retry.
+- **VPN CHƯA NỐI** (*VPN not connected*) when posting or interacting: the VPN did not connect within 150 seconds, so the tool **does not open X with your real IP**. Run <kbd>🛡 NordVPN</kbd> again to pick another location and check your NordVPN account.
+- Per-account results **sai user/pass NordVPN** (wrong NordVPN user/pass) or **addon NordVPN chưa đăng nhập** (addon not logged in): enter the NordVPN account again.
+- **Acc đang chạy việc khác — đợi xong rồi chạy lại: ...** (account busy) Wait for the other task to finish.
+</Aside>
+
+<Aside type="note">
+An account **without the NordVPN addon** opens x.com normally and no VPN check is done. An account **with** the addon whose VPN is not connected will **not post**, to avoid exposing your real IP.
+</Aside>

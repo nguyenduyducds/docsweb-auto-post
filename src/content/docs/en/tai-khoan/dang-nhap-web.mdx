@@ -1,0 +1,72 @@
+---
+title: Web sign-in (ID, password, 2FA)
+description: Let the tool sign in to Facebook by itself with the ID, password and 2FA code when the account has no cookie or the cookie is dead.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+**Đăng nhập Web** (*Web sign-in*) opens the account's Firefox and fills in the ID, the password, and then the 2FA code (the tool generates the code from the 2FA key you saved). Use it when the account has **no cookie** or the cookie is dead. After signing in, the tool saves the new cookie in place of the old one.
+
+{/* ANH:BEGIN */}
+![The Đăng nhập Web button in the first button row](../../../../assets/shots/tk-nut-dang-nhap.png)
+{/* ANH:END */}
+
+## Before you start
+
+The account needs:
+
+- **ID acc** and **Mật khẩu FB** (required).
+- The **2FA key** (**Mã 2FA (Secret TOTP)**) if the account has two-step verification on.
+- A **Mail khôi phục** (recovery mail) if you have one (the tool uses it when Facebook goes into a recovery flow).
+- Ideally a **proxy**.
+
+## Step by step
+
+<Steps>
+
+1. Tick the accounts to sign in.
+
+2. Click <kbd>Đăng nhập Web</kbd> (or right-click, **🌐 Đăng nhập web (id\|pass\|2fa)**). It runs straight away without asking again.
+
+3. Wait for the message **Đang chạy Đăng nhập web trên N acc — xem ở thanh Tác vụ.** (*Running web sign-in on N accounts, see the job bar*) Each account's Firefox opens, goes to Facebook and fills in the details by itself. **Do not close this window.**
+
+4. If Facebook shows a security question ("I'm not a robot", pick pictures…), **do it by hand in the Firefox window**. The tool does not tick that box itself. When the page moves on to the two-step code box, the tool fills in the code and continues.
+
+5. Wait for the job to finish. When the account gets in, its **Trạng thái** column says **✅ Live**, the **Cookie** column holds a new cookie, and Firefox closes by itself.
+
+</Steps>
+
+An account with no profile gets one created first. An account already signed in inside its profile with a living session: the tool says *"đã đăng nhập sẵn — phiên còn sống, không cần đăng nhập lại"* (already signed in, session alive, no need to sign in again) without opening the form.
+
+Many accounts run in parallel, at most the **Luồng** box value (max 8). Each account is a real Firefox window, so it is heavy on the computer.
+
+## Result per account
+
+See the job's **Kết quả** table (see [The job bar](/en/tai-khoan/tac-vu/)). The **Trạng thái** column of the account table updates too.
+
+| Result the tool writes | Meaning and what to do |
+| --- | --- |
+| **đăng nhập thành công** (*sign-in succeeded*) | Done. |
+| **sai mật khẩu** (*wrong password*) | The password in the table is wrong. Fix it and retry. |
+| **acc bị checkpoint — cần xác minh tay** (*account in checkpoint, verify by hand*) | Facebook demands verification. Click **▶ Mở**, verify by hand, then run again. The **Trạng thái** column says **⛔ Checkpoint**. |
+| **điền 2FA nhưng không vào được (mã sai / thêm bước)** (*2FA entered but could not get in, wrong code or an extra step*) | Check the 2FA key. A wrong key produces wrong codes. |
+| **đã bấm đăng nhập nhưng chưa vào được** (*clicked sign-in but did not get in*) | Cause unclear. Open the account by hand and see what Facebook shows. |
+| **trang 2FA 'Invalid request' — quay lại/nhập mật khẩu 3 lần vẫn lỗi** (*2FA page says Invalid request even after going back and re-entering the password 3 times*) | Facebook is blocking for now. Wait a while and retry, or sign in by hand. |
+| **trình duyệt bị đóng giữa chừng — đã dừng đăng nhập** (*browser closed midway, sign-in stopped*) | You (or the computer) closed Firefox during sign-in. Run again and leave the window alone. |
+| **đã dừng theo yêu cầu** (*stopped on request*) | You clicked **Dừng** (*Stop*). |
+| **không rõ kết quả (hết giờ)** (*result unclear, timed out*) | The wait ran out. Retry, and check the network and proxy. |
+
+<Aside type="caution" title="Two long messages you may meet">
+- *"Facebook qua được kiểm tra bảo mật nhưng cứ đẩy về màn đăng nhập — RẤT CÓ THỂ SAI MẬT KHẨU, hoặc acc bị chặn. Kiểm tra lại mật khẩu, hoặc đăng nhập TAY một lần rồi thử lại"* (Facebook passed the security check but keeps sending back to the sign-in screen, very likely a wrong password or a blocked account). Do as it says: re-check the password, or click **▶ Mở** and sign in by hand once.
+- *"Facebook báo 'Trang này hiện không hiển thị' (lỗi kỹ thuật của Facebook) — đã đóng trình duyệt và thử lại 2 lần vẫn lỗi; đợi một lúc rồi đăng nhập lại"* (Facebook says "This page isn't available", a technical error on Facebook's side; the tool closed the browser and retried 2 times). It is Facebook's problem and the tool already retried. Wait a few minutes and run again.
+</Aside>
+
+<Aside type="caution">
+- **Các acc đã chọn chưa có mật khẩu.** (The selected accounts have no password.) None has a password. Fill in passwords and retry.
+- **Bỏ qua N acc thiếu mật khẩu.** (Skipping N accounts without password.) Some accounts lack a password; the tool still runs on the rest.
+- **Acc chưa có mật khẩu.** The error line of an account without a password in the Kết quả table.
+</Aside>
+
+<Aside type="tip">
+Signing in a lot of accounts in a burst can make Facebook suspicious. Set the **Luồng** box low (2 to 3) for important accounts, and give each account its own proxy.
+</Aside>

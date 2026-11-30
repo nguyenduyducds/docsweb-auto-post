@@ -1,0 +1,42 @@
+---
+title: Bắt đầu nhanh
+description: Lộ trình từ lúc mở tool lần đầu đến bài đăng tự động đầu tiên lên fanpage.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Trang này nối các bước chính theo đúng thứ tự: cài tool, thêm tài khoản, đăng nhập acc bằng cookie, rồi bật tự động đăng lên một fanpage. Mỗi bước có bài chi tiết để bạn bấm vào đọc khi cần.
+
+<TutorialVideo id="bat-dau-nhanh" />
+
+## Làm từng bước
+
+<Steps>
+
+1. **Cài tool và đăng nhập bản quyền.** Giải nén gói, mở `LVC Auto Post.exe`, đăng nhập tài khoản LVC rồi nhập key. Xem [Cài đặt tool](/bat-dau/cai-dat/) và [Đăng nhập bản quyền](/bat-dau/dang-nhap/).
+
+2. **Thêm acc.** Ở tab **📋 Quản lý acc**, bấm nút vàng **Tạo profile** để thêm từng acc, hoặc bấm <kbd>Nhập hàng loạt</kbd> để dán cả danh sách. Xem [Tạo profile](/tai-khoan/tao-profile/) và [Thêm acc hàng loạt](/tai-khoan/nhap-hang-loat/).
+
+3. **Gán proxy cho acc.** Nên gán proxy trước khi mở acc để tránh dùng IP của máy. Xem [Gán và đổi proxy](/tai-khoan/proxy/).
+
+4. **Đăng nhập acc bằng cookie.** Tích acc, bấm <kbd>Đăng nhập cookie</kbd>, chờ cột **Trạng thái** ghi **✅ Live**. Xem [Đăng nhập bằng cookie](/tai-khoan/dang-nhap-cookie/).
+
+5. **Tạo trang đăng.** Ở thanh bên trái bấm **🎬 Auto đăng fanpage**, bấm <kbd>➕ Thêm fanpage</kbd>, đặt tên rồi bấm <kbd>Thêm</kbd>. Bảng cấu hình của trang tự mở. Xem [Tổng quan & tạo trang](/auto-dang/tong-quan/).
+
+6. **Điền bảng cấu hình.** Chọn acc đăng bài, dán ID hoặc link fanpage rồi bấm <kbd>🔍 Nhận diện</kbd>, chọn thư mục video, đặt các mốc giờ. Xem [Đăng fanpage](/auto-dang/dang-fanpage/) và [Mốc giờ](/auto-dang/moc-gio/).
+
+7. **Thử rồi bật.** Bấm <kbd>💾 Lưu cấu hình</kbd>, bấm <kbd>▶ Đăng thử 1 bài</kbd> và chờ dòng `ĐÃ ĐĂNG …` trong phần **Nhật ký** của trang. Đạt thì bấm <kbd>▶ Bật tự động đăng</kbd>.
+
+</Steps>
+
+<Aside type="caution" title="Tool phải đang mở thì mới đăng">
+Lịch tự đăng chỉ chạy khi tool đang mở. Đóng tool, hoặc cập nhật tool, thì lịch tự đăng dừng. Mở lại và bật lại trang nếu cần.
+</Aside>
+
+## Làm tiếp gì?
+
+- Muốn tiêu đề hay hơn tên file: xem [Tiêu đề & caption (có AI)](/auto-dang/tieu-de/).
+- Muốn đăng lên nhóm Facebook: xem [Đăng nhóm Facebook](/auto-dang/dang-nhom/).
+- Muốn đăng lên X: xem [Tổng quan Auto đăng X](/auto-x/tong-quan/).
+- Gặp thông báo lạ: xem [Lỗi thường gặp](/ho-tro/loi-thuong-gap/).

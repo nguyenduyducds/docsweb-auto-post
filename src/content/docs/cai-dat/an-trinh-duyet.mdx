@@ -1,0 +1,51 @@
+---
+title: Ẩn trình duyệt
+description: Đẩy các cửa sổ Firefox do tool tự mở ra khỏi tầm nhìn để bạn làm việc khác trong lúc tool chạy, bật hoặc tắt riêng cho từng tab.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Khi tool tự đăng bài hoặc tương tác, nó mở cửa sổ Firefox của từng acc ngay trên màn hình. Thẻ **🙈 Ẩn trình duyệt theo tab** giúp các cửa sổ đó **tránh ra bên trái màn hình**, không che việc bạn đang làm.
+
+<TutorialVideo id="cai-dat-an-trinh-duyet" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Bấm **⚙ Cài đặt**, chọn nhóm **🎨 Giao diện & hiệu năng**, kéo xuống thẻ **🙈 Ẩn trình duyệt theo tab**.
+
+2. Gạt công tắc của tab bạn muốn ẩn trình duyệt sang **bật** (công tắc chuyển xanh).
+
+3. Thông báo nổi ghi **Ẩn trình duyệt (tên tab): BẬT — trình duyệt của tab này sẽ bị dời sang trái, chừa 1 cm** là đã áp dụng. Không cần bấm lưu.
+
+4. Muốn hiện lại, gạt công tắc sang **tắt**. Thông báo ghi **TẮT — trả trình duyệt về chỗ cũ**.
+
+</Steps>
+
+## Các công tắc
+
+Mỗi công tắc chỉ ảnh hưởng đến trình duyệt do **đúng tab đó** mở ra. Tất cả mặc định **tắt**.
+
+| Công tắc | Ẩn trình duyệt của |
+| --- | --- |
+| **Auto đăng fanpage** | Các cửa sổ tool mở khi tự đăng lên fanpage. |
+| **Auto đăng nhóm** | Các cửa sổ tool mở khi tự đăng vào nhóm và quét bài. |
+| **Auto đăng X** | Các cửa sổ tool mở khi tự đăng lên X.com. |
+| **Tương tác** | Các cửa sổ tool mở khi chạy tab Tương tác. |
+
+## "Ẩn" nghĩa là gì
+
+- Cửa sổ **giữ nguyên kích thước**, được dời sang trái, chỉ chừa lại một dải khoảng **1 cm** ở mép trái màn hình chính, nằm ở nửa dưới.
+- Cửa sổ **không bị thu nhỏ xuống thanh tác vụ**, vì Firefox bị thu nhỏ sẽ chạy chậm và dễ treo.
+- Tắt công tắc, cửa sổ quay về **đúng vị trí cũ**.
+- Tool kiểm tra và áp dụng khoảng vài giây một lần. Nhật ký ghi dòng *"Dời N cửa sổ, trả lại M cửa sổ"*.
+
+<Aside type="tip" title="Muốn thấy lại một cửa sổ đang ẩn">
+Tìm dải nhỏ ở mép trái màn hình, hoặc tắt công tắc của tab đó. Đóng tool cũng trả các cửa sổ về chỗ cũ.
+</Aside>
+
+<Aside type="note">
+Profile bạn tự mở bằng tay (nút **Mở** ở trang Quản lý acc) **không** bị ẩn, vì đó là cửa sổ bạn muốn xem.
+</Aside>

@@ -1,0 +1,68 @@
+---
+title: Quản lý nhóm
+description: Tạo nhóm để gom acc theo mục đích, chuyển acc vào nhóm, đổi tên và xoá nhóm mà không mất acc.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Nhóm là nhãn để gom các acc cùng mục đích, ví dụ **Marketing** hay **Nuôi via**. Có nhóm rồi, bạn lọc bảng theo nhóm chỉ bằng một cú bấm.
+
+{/* ANH:BEGIN */}
+![Tab con Quản lý Nhóm: danh sách nhóm, ô thêm nhóm và các nút Sửa, Xoá](../../../assets/shots/tk-tab-nhom.png)
+{/* ANH:END */}
+
+## Tạo nhóm mới
+
+<Steps>
+
+1. Ở tab **📋 Quản lý acc**, bấm tab con **📁 Quản lý Nhóm**.
+
+2. Gõ tên vào ô **Tên nhóm mới (VD: Marketing, Fanpage BM, Nuôi via…)**.
+
+3. Bấm <kbd>+ Thêm nhóm</kbd>. Nhóm mới hiện thêm một dòng trong bảng bên dưới.
+
+</Steps>
+
+Gõ tên đã có (không phân biệt chữ hoa, chữ thường) thì tool báo *"Nhóm '…' đã có rồi."*, để trống thì báo *"Tên nhóm không được để trống."*
+
+## Chuyển acc vào nhóm
+
+Có ba cách:
+
+- **Khi thêm acc:** chọn hoặc gõ nhóm ở ô **Nhóm** của hộp [Tạo profile](/tai-khoan/tao-profile/), hoặc ở ô **Đưa vào nhóm** của [Nhập hàng loạt](/tai-khoan/nhap-hang-loat/).
+- **Menu chuột phải:** tích các acc, chuột phải, chọn **🗂 Chuyển vào nhóm**. Trong menu con có **➕ Nhóm mới...** (hỏi tên nhóm rồi chuyển luôn), **✖ Bỏ khỏi nhóm**, và danh sách nhóm hiện có. Nhóm hiện tại của acc đang chọn được đánh dấu **●**.
+- **Sửa nhiều trường:** xem [Sửa thông tin acc](/tai-khoan/sua-acc/).
+
+Xong, thông báo hiện ở đầu màn hình: **Đã chuyển N acc vào nhóm “…”.** hoặc **Đã bỏ N acc khỏi nhóm.** Nếu các acc đã ở sẵn nhóm đó: **Các acc đã chọn vốn đã ở nhóm “…”.**
+
+## Bảng nhóm
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| Ô tích đầu dòng | Chọn nhóm để sửa hoặc xoá hàng loạt. |
+| **Tên nhóm** | Tên nhóm, kèm chấm màu. |
+| **Profile** | Số acc trong nhóm. |
+| **Đang mở** | Số acc trong nhóm đang mở Firefox. |
+| **Proxy sống / chết** | Hai số: acc có proxy chưa chết / acc có proxy đã chết. |
+| **Lịch chạy gắn** | Hiện chữ **Tự động đồng bộ**. Cột này chỉ để xem. |
+| **Thao tác** | Ba nút: **→ Xem profile**, **✏️ Sửa**, **🗑 Xoá**. |
+
+- <kbd>→ Xem profile</kbd> nhảy sang tab **🌐 Tất cả** và lọc sẵn theo nhóm này.
+- <kbd>✏️ Sửa</kbd> đổi tên nhóm. Hộp **Đổi tên nhóm** hỏi **Tên mới cho nhóm “…”:**. Gõ tên, bấm **OK**. Mọi acc trong nhóm tự đổi theo. Báo thành công: **Đã đổi tên. N acc được cập nhật.**
+- <kbd>🗑 Xoá</kbd> mở hộp xác nhận. Bấm **🗑 Xoá nhóm** để xoá, hoặc **← Quay lại** để thôi.
+
+### Sửa hoặc xoá nhiều nhóm một lượt
+
+Tích ô đầu dòng của các nhóm. Nút <kbd>✏️ Sửa</kbd> phía trên bảng chỉ dùng được khi tích **đúng một** nhóm. Nút <kbd>🗑 Xoá N nhóm</kbd> dùng được khi tích một hoặc nhiều nhóm. Ô ở dòng tiêu đề chọn tất cả.
+
+<Aside type="note" title="Xoá nhóm không xoá acc">
+Hộp xác nhận ghi rõ **Acc KHÔNG bị xoá.** Các acc đang ở nhóm bị xoá chỉ trở thành **không nhóm**, hộp cho biết có bao nhiêu acc bị ảnh hưởng.
+</Aside>
+
+<Aside type="caution">
+Đổi tên sang một tên đã tồn tại sẽ báo *"Nhóm '…' đã có rồi."* và không đổi. Chọn tên khác.
+</Aside>
+
+<Aside type="tip">
+Nhóm dùng chung cho cả acc Facebook và acc X. Số acc trong bảng nhóm tính trên tất cả nền tảng.
+</Aside>

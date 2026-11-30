@@ -1,0 +1,87 @@
+---
+title: Post queue (Bài chờ đăng)
+description: Add posts (photos, text, links, conversation starters) to a group page's queue, rewrite captions with AI, reload content and manage rows.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Each **group page** has a **📋 Bài chờ đăng** (Posts waiting) queue: the place where you line up posts (photos with captions, text posts, shared links...) for the tool to post gradually on schedule. After posting, the post **leaves the table by itself** and its files are deleted from the queue folder.
+
+<TutorialVideo id="auto-dang-hang-doi-bai" />
+
+The queue sits in the group page's settings panel, step **3. Nội dung**, when **Cách thêm nội dung** is **🖼 Ảnh có tiêu đề** or **✨ AI viết content**. The block title carries the counts `N chờ · N đã đăng · N lỗi · N đã xào` (N waiting, N posted, N errors, N rewritten); click the title to collapse / expand.
+
+## Step by step: add one photo post
+
+<Steps>
+
+1. Open the group page, step **3. Nội dung**, choose **🖼 Ảnh có tiêu đề** (Photo with caption).
+
+2. In the **🖼 Đăng bằng ảnh có tiêu đề (hoặc chỉ văn bản)** (Post with a captioned photo, or text only) box, type the text into **Nhập tiêu đề / nội dung văn bản bài viết...** (Enter the title / post text...).
+
+3. Click <kbd>📁 Chọn ảnh...</kbd> (Choose photos). **No photo** means a text-only post. **Several photos** become **one post each** (same caption).
+
+4. Click <kbd>➕ Thêm N ảnh gốc</kbd> (Add N original photos), or <kbd>➕ Thêm bài thường</kbd> (Add a plain post) for text. A new row appears in the table with the status **⏳ Chờ** (Waiting) and the type **Ảnh** (Photo) or **Text**.
+
+5. Turn the page on (<kbd>▶ Bật tự động đăng</kbd>). At each slot the tool takes posts in file-name order from the queue folder and posts them.
+
+</Steps>
+
+<Aside type="note">
+This box also has <kbd>🎨✨ AI tạo lại ảnh + viết content</kbd> (AI redraws photo + writes content): AI looks at your photos and script, draws a new photo and writes the post, then adds it to the queue. It needs Gemini Cookie, see [AI content creation](/en/auto-dang/ai-sang-tao-noi-dung/).
+</Aside>
+
+## Ways to add posts
+
+| Button | What it does |
+| --- | --- |
+| <kbd>➕ Thêm bài viết</kbd> (Add post) → **✍ Nhập tay** (Type by hand) | Type the **Nội dung bài (caption)**, choose the **Thể loại** (Type: **Ảnh** (Photo) or **Chỉ chữ (text)** (Text only)), choose photos, click **Lưu vào bảng** (Save to the table). A text post must have content. |
+| <kbd>➕ Thêm bài viết</kbd> → **📥 Nhập hàng loạt (file / thư mục)** (Bulk import) | See below. |
+| <kbd>🔗 Thêm link hàng loạt</kbd> (Add links in bulk) | Paste a list of Facebook post / video links, **one per line**. Each link becomes a **shared** post in the group (Facebook builds the preview itself). The **Câu mở đầu thêm trước mỗi link** (Opening sentence before each link) box is optional. Only lines containing `http` count; duplicate links are merged. |
+| **Khác ▾** (More) → **🖼 Quét ảnh trong thư mục...** (Scan photos in a folder) | Choose a folder: **every photo becomes a post, with the photo's name as the caption**. |
+| **Khác ▾** → **💬 Câu khơi chuyện...** (Conversation starters) | Choose engagement questions from the library (tick them), plus your own sentences (one per line). Each sentence is a **spin template** `{a\|b}` so each post comes out different. Used to get members to comment. |
+| **Khác ▾** → **✨ Mở chức năng AI Sáng tạo Content (Gemini Cookie)** | Jumps to the AI feature. |
+
+### Bulk import
+
+- **Way 1, one `.txt` file with many posts**: separate posts with a line containing only `---` (or `===`). To attach photos click <kbd>🖼 Ghép ảnh</kbd> (Pair photos) and choose **exactly as many photos as posts**; photos pair by file-name order (`01.jpg` goes with post 1). A count mismatch gives `File có N bài nhưng chọn M ảnh — số ảnh phải bằng số bài …` (the file has N posts but you chose M photos; the counts must match).
+- **Way 2, a prepared folder**: each post is a same-name pair `01.jpg` + `01.txt` (caption). A photo without a `.txt` is a photo post with no text; a `.txt` without a photo is a text post.
+- The tool shows a **preview list** (drop a post with its **✕**); click <kbd>Lưu N bài vào bảng</kbd> (Save N posts to the table) to add them.
+
+## Rewriting captions with AI
+
+Two checkboxes on the **Thêm bài** (Add posts) row:
+
+| Box | What it does |
+| --- | --- |
+| **Tự xào AI** (Auto rewrite with AI) | Whenever a post is added to the queue, the tool rewrites the caption with AI (the original caption is kept; **photos and videos stay unchanged**). |
+| **Chỉ đăng bài đã xào** (Only post rewritten posts) | When posting, **skip** posts that are not rewritten yet or whose rewrite failed. |
+
+Set up the AI (provider, key, prompt templates) once in **Setup AI**, see [AI setup](/en/auto-dang/cau-hinh-ai/). The **Xào AI** column shows **⏳ Chờ xào** (waiting), **… Đang xào** (rewriting), **✔ Đã xào** (done), **✖ Xào lỗi** (failed; hover for the reason). If you pick Gemini without a key (or Gemini Cookie is not connected), the row shows **✖ Xào lỗi** with a reason and the tool tells you to go to **Setup AI** to choose a provider and enter a key.
+
+## Actions on the selected rows
+
+Click a row to select it (several allowed; hold the mouse button and drag to select many; <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all; <kbd>Delete</kbd> deletes). Double-click a row to open the folder holding its photo / video. Right-click for a quick menu.
+
+| Button | What it does |
+| --- | --- |
+| <kbd>🔄 Tải lại nội dung</kbd> (Reload content) | Re-downloads photos / videos marked **✖ Tải lỗi** (download failed) for the selected rows (none selected = every failed row), using the cookie and proxy of the first account. Only **Video / Photo posts with a source link** can be reloaded. Facebook blob / stories / groups links cannot be downloaded: it says `link không tải được — mở bài thủ công` (link cannot be downloaded, open the post manually). |
+| <kbd>🤖 Xử lý AI ▾</kbd> (AI actions) | **🤖 Xào lại caption bằng AI** (Rewrite caption with AI), **🎨 AI tạo lại ảnh** (AI redraws the photo), **🎨✨ AI tạo lại ảnh + viết content**, **🔗 Xoá link trong bài** (Remove links in the post). Applies to selected rows, or to the waiting posts when none is selected. |
+| <kbd>📂 Mở / chép ▾</kbd> (Open / copy) | **📂 Mở nơi lưu ảnh/video** (Open the photo / video location), **🌐 Mở link gốc** (Open the source link; up to 10 links), **📋 Chép link gốc** (Copy the source link). |
+| <kbd>🗑 Xoá ▾</kbd> (Delete) | **🗑 Xoá dòng đang chọn** (Delete selected rows), **🗑 Xoá bài đã đăng** (Delete posted posts), **🗑 Xoá hết hàng đợi** (Delete the whole queue). Deleting a row also deletes its downloaded photo / video. |
+| **Thư mục bài chờ đăng** (Queue folder) | Where the queue's files live (deleted after posting). Empty means the tool uses a private folder for the page. <kbd>📁 Chọn...</kbd> changes it, <kbd>📂 Mở</kbd> opens it. |
+
+Table columns: **Nguồn (link gốc)** (Source link), **Trạng thái** (Status: **⏳ Chờ**, **… Đang đăng**, **✔ Đã đăng**, **✖ Lỗi**), **Xào AI**, **Caption**, **Nơi lưu ảnh/video** (Storage location), **Kiểu** (Type: **Ảnh**, **Text**, **Video**, **🔗 Link**), **Tải về** (Download: **✔ Đã tải**, **⏳ Chờ tải**, **✖ Tải lỗi**).
+
+<Aside type="caution">
+**🗑 Xoá hết hàng đợi** deletes the photos / videos / captions of every post. If the queue folder is the tool's own private folder, the tool also cleans out any leftover files in it so the page will not pick them up. If you chose a different folder yourself, the tool **only deletes the files of the rows in the table**. Never point **Thư mục bài chờ đăng** at a folder holding your only copy, because posted items are deleted from it.
+</Aside>
+
+<Aside type="tip">
+**🔗 Xoá link trong bài** removes every link (`http` / `www`) from the caption: a link-share post keeps only its opening sentence (a post that is only a link is left as is). With no row selected it applies to **all** posts, and the tool asks for confirmation first.
+</Aside>
+
+<Aside type="note">
+The queue also receives posts sent by **🔎 Quét bài**, see [Scan posts](/en/auto-dang/quet-bai/). Besides the queue, a group page also takes posts from its **Thư mục video**, see [Auto post to groups](/en/auto-dang/dang-nhom/).
+</Aside>

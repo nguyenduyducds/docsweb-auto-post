@@ -1,0 +1,54 @@
+---
+title: Giới thiệu LVC Auto Post
+description: Hướng dẫn sử dụng LVC Auto Post — quản lý nhiều tài khoản Facebook và tự động đăng video lên fanpage, nhóm, X theo lịch, kèm AI hỗ trợ.
+hero:
+  title: LVC Auto Post
+  tagline: Quản lý nhiều tài khoản bằng profile riêng và tự động đăng video lên fanpage, nhóm, X theo lịch giờ — có AI hỗ trợ viết tiêu đề.
+  image:
+    file: ../../assets/logo.png
+  actions:
+    - text: Bắt đầu
+      link: /bat-dau/cai-dat/
+      icon: right-arrow
+    - text: Tổng quan tài khoản
+      link: /tai-khoan/tong-quan/
+      icon: list-format
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import TutorialVideo from '../../components/TutorialVideo.astro';
+
+<TutorialVideo id="intro" />
+
+## Tool làm được gì
+
+<CardGrid>
+	<Card title="Quản lý nhiều tài khoản" icon="list-format">
+		Mỗi tài khoản chạy trong một profile Firefox riêng, có proxy riêng. Thêm hàng loạt, nhóm lại, lọc và theo dõi trạng thái ngay trên một bảng.
+	</Card>
+	<Card title="Đăng fanpage và nhóm tự động" icon="seti:video">
+		Chọn thư mục video, đặt các mốc giờ trong ngày hoặc đặt lịch trước. Tool tự mở trình duyệt, tải video lên và đăng đúng giờ.
+	</Card>
+	<Card title="Đăng lên X" icon="seti:twitter">
+		Đăng nhập bằng cookie, đặt lịch đăng và chạy kịch bản tương tác cho tài khoản X.
+	</Card>
+	<Card title="Tiêu đề hay bằng AI" icon="pencil">
+		Biến tên file video thành tiêu đề đăng bài: giữ nguyên, làm sạch hoặc nhờ AI viết lại bằng ngôn ngữ bạn chọn.
+	</Card>
+	<Card title="Tương tác mẫu" icon="heart">
+		Cho các tài khoản xem video, thích và bình luận theo các mẫu thời gian có sẵn, ví dụ 1 phút, 3 phút hoặc 5 phút mỗi lượt.
+	</Card>
+	<Card title="Chuyển sang máy mới" icon="laptop">
+		Đóng gói tài khoản, profile và các trang auto đăng thành một file `.zip`, rồi gộp vào máy khác.
+	</Card>
+</CardGrid>
+
+## Bắt đầu từ đâu?
+
+<CardGrid>
+	<LinkCard title="Cài đặt tool" description="Giải nén, mở lần đầu và đăng nhập bản quyền." href="/bat-dau/cai-dat/" />
+	<LinkCard title="Thêm tài khoản" description="Bảng quản lý acc, thêm acc và tạo profile." href="/tai-khoan/tong-quan/" />
+	<LinkCard title="Gặp lỗi?" description="Các lỗi thường gặp và cách xử lý." href="/ho-tro/loi-thuong-gap/" />
+	<LinkCard title="Liên hệ hỗ trợ" description="Nhóm Zalo hỗ trợ và fanpage LVC Media." href="/ho-tro/lien-he/" />
+</CardGrid>

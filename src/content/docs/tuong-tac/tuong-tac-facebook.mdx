@@ -1,0 +1,70 @@
+---
+title: Tương tác Facebook
+description: Cho acc Facebook vào Reel xem video và thả like theo số lượng và thời gian bạn đặt, chạy lặp từng lượt tới khi bấm Dừng.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Tab **🤝 Tương tác** giúp acc "hoạt động như người thật" để acc khoẻ hơn. Với Facebook, tool mở profile acc, về trang cá nhân rồi vào **Reel** xem video, thả like (và đọc thông báo nếu bạn muốn). Mỗi lần xem được ghi lại thành lịch sử từng bài.
+
+<TutorialVideo id="tuong-tac-facebook" />
+
+Tab có hai mục con: **📘 Facebook** (bài này) và **𝕏 X.com** (xem [Kịch bản X](/auto-x/kich-ban-x-mau-node/)).
+
+## Làm từng bước
+
+<Steps>
+
+1. Ở thanh bên trái bấm **🤝 Tương tác**. Mục con **📘 Facebook** hiện sẵn.
+
+2. Bấm <kbd>👤 Chọn acc</kbd>. Hộp **Chọn acc tương tác** mở ra, tích các acc Facebook muốn chạy rồi bấm <kbd>✔ Chọn N acc</kbd> (N là số acc đã tích).
+
+3. Điền các ô số ở khung trên (xem bảng bên dưới). Mỗi ô **tự lưu** sau khi bạn gõ xong.
+
+4. Hoặc chọn nhanh ở ô **Mẫu tương tác** rồi bấm <kbd>✓ Áp dụng</kbd>. Xem [Mẫu tương tác](/tuong-tac/mau-tuong-tac/).
+
+5. Bấm <kbd>▶ Bắt đầu</kbd>. Hộp hỏi nhắc lại: số acc, số video, số like, giới hạn giây mỗi acc, và việc chạy lặp **tới khi bấm Dừng**. Bấm xác nhận.
+
+6. Theo dõi bảng acc: cột **Trạng thái** đổi từ **chờ chạy** sang **đang chạy**, rồi **xong: xem N, like M**. Phía trên hiện chip **Đang chạy**.
+
+7. Muốn dừng, bấm <kbd>⏹ Dừng</kbd>.
+
+</Steps>
+
+## Các ô số
+
+| Ô | Ý nghĩa |
+| --- | --- |
+| **Số video muốn xem** | Số video Reel mỗi acc xem trong một lượt. |
+| **Số like** | Số video được thả like. |
+| **Số thông báo đọc** | Số thông báo acc mở ra đọc. Để 0 là không đọc. |
+| **Luồng** | Số acc chạy cùng lúc. Mỗi acc một Firefox riêng. |
+| **Delay 1 lượt (phút)** | Hết một lượt cho cả bảng thì chờ bấy nhiêu phút rồi chạy lượt kế. |
+| **Giới hạn tương tác 1 acc: từ ... đến ... giây** | **Tổng thời gian** mỗi acc được tương tác. Tool chọn ngẫu nhiên một số trong khoảng này cho từng acc, hết số giây đó acc dừng. |
+
+Ô để trống thì dùng giá trị mặc định (10 video, 5 like, delay 600 phút, 1 luồng, giới hạn 60 đến 180 giây).
+
+Giới hạn là **tổng giây mỗi acc**, không phải giây mỗi bài. Đặt 60 giây mà **Số video muốn xem** là 10 thì acc sẽ dừng khi hết giờ dù chưa xem đủ.
+
+## Bảng acc
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| **UID acc**, **Tên**, **Nhóm** | Thông tin acc. **(mất)** nghĩa là acc đã bị xoá khỏi Quản lý acc. |
+| **Đã xem**, **Đã like**, **TB đọc** | Kết quả lượt gần nhất. |
+| **Trạng thái** | **chờ chạy**, **đang chạy**, **xong: ...**, hoặc **lỗi: ...**. |
+| **Lịch sử xem / like** | <kbd>📜 Xem bài (N)</kbd> mở lịch sử bài của riêng acc đó, xem [Lịch sử tương tác](/tuong-tac/lich-su-tuong-tac/). |
+
+Dưới thanh nút còn có đồng hồ **⏳ Lượt kế sau m:ss** khi tool đang chờ giữa hai lượt. Nút <kbd>🗑 Xoá acc đã chọn</kbd> bỏ các acc đã tích khỏi bảng này (acc vẫn còn trong Quản lý acc).
+
+<Aside type="note">
+Acc bị đăng xuất giữa chừng thì tool tự đăng nhập lại rồi chạy lại một lần. Acc đang bận việc khác (ví dụ đang đăng bài) bị **bỏ qua lượt đó**, tool không chạy chồng lên cùng một profile.
+</Aside>
+
+<Aside type="caution">
+- **Chọn ít nhất một acc.** Bảng chưa có acc, bấm <kbd>👤 Chọn acc</kbd>.
+- **Tương tác đang chạy — bấm Dừng trước.** Đang có một lượt chạy.
+- **Ô “...” phải là số nguyên ≥ 0.** Một ô số nhập chữ hoặc dấu, sửa lại thành số.
+- **Chọn dòng trong bảng rồi bấm Xoá acc đã chọn.** Bạn chưa tích dòng nào.
+</Aside>

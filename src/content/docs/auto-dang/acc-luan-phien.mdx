@@ -1,0 +1,89 @@
+---
+title: Acc đăng bài & luân phiên
+description: Chọn acc đăng cho từng trang, cho nhiều acc đăng luân phiên, bỏ acc, và tạo nhanh nhiều trang cho nhiều acc cùng lúc.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mỗi trang đăng bài dùng một hoặc nhiều **acc Facebook** đã thêm ở tab **Quản lý acc** (acc phải có profile trình duyệt). Dùng nhiều acc thì tool cho các acc **thay phiên** nhau đăng, và acc nào gặp sự cố được tách ra, các acc còn lại vẫn đăng bình thường.
+
+<TutorialVideo id="auto-dang-acc-luan-phien" />
+
+## Chọn acc cho một trang
+
+<Steps>
+
+1. Mở bảng cấu hình của trang (bấm dòng trong danh sách), chọn bước **1. Tài khoản đăng**.
+
+2. Bấm <kbd>👤 Quản lý acc</kbd>. Hộp **Quản lý acc — tên trang (Facebook) (N acc)** mở ra.
+
+3. Bấm <kbd>➕ Thêm acc</kbd>, tích các acc muốn dùng. **Acc đầu danh sách là acc chính**; có nhiều acc thì đăng luân phiên.
+
+4. Bấm <kbd>Lưu danh sách acc (N tk)</kbd>. Hộp quay về bảng và acc xuất hiện trong danh sách. Dòng tóm tắt ở bước 1 đổi thành `N acc`.
+
+5. Nếu có từ 2 acc, ô **Kịch bản** hiện ra. Chọn **Luân phiên mỗi bài** hoặc **Mỗi acc đăng 1 ngày** (xem bên dưới).
+
+</Steps>
+
+| Nút trong hộp **Quản lý acc** | Làm gì |
+| --- | --- |
+| <kbd>🗑 Bỏ acc đã chọn</kbd> | Bỏ acc **khỏi trang này**. Acc vẫn còn trong **Quản lý acc**. |
+| <kbd>↺ Mở lại acc bị dừng</kbd> | Cho acc bị dừng đăng tiếp (xem [Acc lỗi & Mở lại acc](/auto-dang/acc-loi/)). Tích acc nào thì chỉ mở lại acc đó. |
+| <kbd>📋 Mở ở tab Quản lý acc</kbd> | Chuyển sang tab **Quản lý acc** với các acc đang chọn. |
+| <kbd>🔄 Làm mới</kbd> | Tải lại bảng. |
+
+Bảng trong hộp gồm các cột **STT**, **UID acc**, **Name acc**, **Ghi chú**, **Proxy**, **Nhóm**, **Tình trạng acc**. Ở chân hộp có dòng tóm tắt và chữ `bỏ acc sau 2 lần lỗi` (Facebook).
+
+## Hai kiểu luân phiên
+
+| Kịch bản | Cách chạy |
+| --- | --- |
+| **Luân phiên mỗi bài** | Đăng xong **một bài** thì lượt sau sang acc kế tiếp (acc 1 đăng mốc này, acc 2 đăng mốc sau...). |
+| **Mỗi acc đăng 1 ngày** | Cả ngày dùng một acc, sang ngày mới đổi acc khác. |
+
+Chỉ tính các acc **còn dùng được**. Nếu acc đang lượt bị lỗi, tool **chuyển ngay sang acc kế tiếp đăng lại đúng bài đó**.
+
+<Aside type="note">
+Hai trang dùng chung một acc thì tool **xếp hàng**, không cho chạy chồng (hai trình duyệt không được cùng mở một acc).
+</Aside>
+
+## Acc nào bị tách ra, khi nào
+
+| Tình huống | Tool làm gì |
+| --- | --- |
+| Acc lỗi thường **2 lượt (mốc giờ) liên tiếp** | **Bỏ qua** acc đó (chip **⛔ bỏ (lỗi 2 lần)**), chỉ đăng bằng acc còn lại. |
+| Acc bị **checkpoint** hoặc **đăng xuất** | **Dừng riêng acc đó**, các acc khác vẫn đăng. |
+| Acc bị chặn vì **spam** (đăng nhóm) | Tạm nghỉ N ngày rồi tự đăng lại. |
+
+Cách xử lý từng trường hợp ở bài [Acc lỗi & Mở lại acc](/auto-dang/acc-loi/).
+
+## Tạo nhanh nhiều trang cho nhiều acc
+
+Dùng khi bạn có nhiều acc và muốn mỗi acc một trang, hoặc gộp nhiều acc vào một trang luân phiên.
+
+<Steps>
+
+1. Ở thanh công cụ của tab, bấm <kbd>👤 Acc đăng bài</kbd>. Hộp hiện **mọi acc Facebook** kèm cột **Đang nằm trong lịch** (acc nào đã thuộc trang nào).
+
+2. Lọc nếu cần: **Tất cả**, **Đã trong lịch**, **Chưa có lịch**, ô **Mọi nhóm acc**, ô **Tìm UID / tên / ghi chú…**. Tích các acc cần dùng (nút <kbd>Chọn tất cả</kbd> chọn cả kết quả đang lọc).
+
+3. Bấm <kbd>➕ Tạo lịch cho acc đã chọn (N tk)</kbd>. Chọn **Cách tạo**:
+   - **Mỗi acc 1 lịch riêng**: mỗi acc một trang, tên trang lấy theo tên acc.
+   - **Gộp thành 1 lịch đăng luân phiên**: một trang chung, phải gõ **Tên lịch gộp**.
+
+4. (Tuỳ chọn) chọn **Cho vào nhóm**, chọn **Sao chép cấu hình từ lịch mẫu** (copy giờ đăng, kiểu chạy, thư mục video, tiêu đề, mẫu tương tác… nhưng **không** copy acc, đích đăng và hàng đợi bài). Ở mục nhóm có ô **Link nhóm Facebook đích** để điền sẵn cho mọi trang.
+
+5. Bấm <kbd>Tạo N lịch</kbd> (hoặc <kbd>Tạo 1 lịch gộp</kbd>). Tool báo `Đã tạo N lịch cho M acc`.
+
+</Steps>
+
+Muốn thêm acc vào **trang đã có**: tích acc, bấm <kbd>📥 Thêm vào lịch có sẵn (N tk)</kbd>, chọn trang, bấm <kbd>Thêm vào lịch</kbd>. Acc mới đăng luân phiên cùng các acc cũ. Muốn bỏ acc khỏi một trang, bấm **✕** trên chip tên trang trong cột **Đang nằm trong lịch**.
+
+<Aside type="caution">
+Các trang tạo nhanh đều **đang TẮT**. Phải chọn nhóm đích / thư mục video, kiểm tra giờ rồi mới bấm **▶ Bật**. Nếu acc đã chọn đang nằm trong trang khác, hộp cảnh báo `acc đã chọn đang nằm trong lịch khác — tạo lịch mới thì acc sẽ nằm ở nhiều lịch cùng lúc`: một acc nằm ở nhiều trang vẫn được, nhưng các trang sẽ phải xếp hàng chờ nhau.
+</Aside>
+
+<Aside type="tip">
+Thêm acc, nhập proxy, cookie và tạo profile làm ở tab **Quản lý acc**, không làm ở đây. Acc không còn trong bảng sẽ bị báo `acc không còn trong bảng` khi bật trang.
+</Aside>

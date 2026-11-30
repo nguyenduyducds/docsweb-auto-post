@@ -1,0 +1,103 @@
+---
+title: Bulk add accounts
+description: Paste a whole list of accounts (ID, password, mail, 2FA, proxy…) to add them in one go, or bulk-edit existing accounts.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+If you already have a list of accounts from elsewhere (one per line), paste it once into the **Nhập hàng loạt** (*Bulk import*) window instead of creating them one by one. The tool guesses what each column is and you only check it.
+
+{/* ANH:BEGIN */}
+![The Bulk import dialog: the pasted account list, column format and preview table](../../../../assets/shots/tk-nhap-hang-loat.png)
+{/* ANH:END */}
+
+## Step by step
+
+<Steps>
+
+1. On the **📋 Quản lý acc** tab, click <kbd>Nhập hàng loạt</kbd>. On the **📘 Facebook** sub-tab the window imports Facebook accounts, on **🐦 X.com** it imports X accounts. On **🌐 Tất cả** the window also has a **Nền tảng** (*Platform*) selector.
+
+2. Paste the list into the big box. One account per line, parts separated by `|` (or comma, semicolon, Tab, space). The most familiar form:
+
+   ```text
+   61500000000000|password|email@example.com|2FASECRET|ip:port:user:pass
+   ```
+
+   Blank lines and lines starting with `#` are ignored. The line above the box will read **đã nhận N dòng** (*N lines received*).
+
+3. Look at the row of selectors under **Định dạng cột (trái → phải)** (*Column format, left to right*). The tool has filled them in (for example **Uid**, **Pass**, **Email khôi phục**, **2FA**, **Proxy / ProxySsh**). Fix any wrong column by choosing again in that box. When it is unsure the tool leaves **(bỏ qua)** (*skip*) so you can pick. Click <kbd>🔍 Tự đề xuất</kbd> (*Auto-suggest*) to make it guess again from scratch.
+
+4. Check **Dấu phân cách** (*Separator*). If the tool guessed wrong, choose again here (**Dấu gạch đứng ( | )**, **Dấu phẩy ( , )**, **Chấm phẩy ( ; )**, **Tab (Excel)**, **Khoảng trắng**).
+
+5. To put all accounts into one group, type or pick a name in **Đưa vào nhóm** (*Add to group*). Typing a new name creates the group.
+
+6. Look at the **Xem trước** (*Preview*) table underneath: the columns and the first few rows must match the data you pasted.
+
+7. Click <kbd>Nhập N acc</kbd> (*Import N accounts*). Wait for the green box **Đã thêm N acc…** (*N accounts added*) at the bottom of the window.
+
+</Steps>
+
+## Options in the window
+
+| Box / button | What it does |
+| --- | --- |
+| **Nền tảng** (*Platform*) | Only on the **Tất cả** sub-tab. Choose **Facebook** or **X.com**. |
+| **Dấu phân cách** | The character that separates columns. The tool guesses from your data. |
+| **Đưa vào nhóm** | Put every account just imported into this group. Empty means no group. |
+| **Gán User Agent (mỗi acc 1 UA ngẫu nhiên)** (*Assign User Agent, one random UA per account*) | Tick a UA type (for example **TV**); each new account gets a random UA of that type. A row that already has a UserAgent column keeps its own UA. If you see *"Chưa có file User Agent trong thư mục useragent/."* there is no UA type to choose yet. |
+| <kbd>Nhập N acc</kbd> | Run it. Greyed out while there are no lines. |
+
+## Columns you can choose (Facebook accounts)
+
+**(bỏ qua)**, **Uid**, **Pass**, **Cookie**, **Token**, **Proxy / ProxySsh**, **2FA**, **Email khôi phục**, **Pass email khôi phục**, **Phone**, **UserAgent**, **Facebook Name**, **Ngày sinh** (*Date of birth*), **Giới tính** (*Gender*), **Friends**, **Groups (FB)**, **Ghi chú** (*Notes*), **Email khôi phục của email KP**, **Nhóm (trong tool)** (*Group in the tool*).
+
+One **Uid** column is required. If it is missing the tool says *"Phải có ít nhất một cột là “ID acc”."* (There must be at least one column set to “ID acc”.)
+
+## Result and skipped lines
+
+The result box under the table changes colour: green when everything was added, yellow when some lines were skipped, red when nothing could be done. It lists at most the first 15 problem lines, followed by *"… và N dòng nữa."* (… and N more lines) if there are more.
+
+<Aside type="caution" title="Common per-line errors">
+- **Dòng N: ID '…' đã tồn tại trong danh sách.** (Line N: ID already exists.) This account is already in the table. That line is skipped, the others are still added.
+- **Dòng N: thiếu ID acc.** (Line N: account ID missing.) The line has no value in the **Uid** column. Re-check the separator or the column order.
+- **Dòng N: Sai định dạng proxy. Ví dụ: 1.2.3.4:8080:user:pass.** (Wrong proxy format.) That line's proxy is mistyped. The whole line is skipped. Fix the proxy and paste only that line again.
+- **Dòng N: Cổng proxy không hợp lệ: '…'.** (Invalid proxy port.) The port part is not a number.
+</Aside>
+
+## Adding X accounts
+
+When the platform is X, the window is titled **Nhập hàng loạt acc X** and has different columns: **User X**, **Pass X**, **Gmail**, **Pass Gmail**, **Mail KP Gmail** (*Gmail recovery mail*), **2FA Gmail**, **Cookie X**. The default form:
+
+```text
+user_x|pass_x|email@example.com|gmail_password|2FASECRET
+```
+
+Or just a user and a cookie: `user_x|auth_token=…; ct0=…`. The X **Xem trước** table has an extra **Lỗi** (*Error*) column, and the last line reads **N hợp lệ · M lỗi** (*N valid · M errors*). A **User X** column is required; without it you get *"Phải có ít nhất một cột là “User X”."*
+
+Per-line X errors: *"trường đầu phải là user X"* (first field must be the X user), *"thiếu pass X"* (a line with neither password nor cookie), *"đã có trong danh sách"* (already in the list). Details: [X.com accounts](/en/tai-khoan/acc-x/).
+
+## Bulk edit from a list (Facebook accounts)
+
+To change the password, 2FA, proxy… of many **existing** accounts, each with its own value:
+
+<Steps>
+
+1. Right-click a Facebook account, choose **✏️ Sửa** (*Edit*), then **Sửa custom (hàng loạt)...**. The **Sửa hàng loạt (custom)** window opens.
+
+2. Paste the list, one account per line, **with a Uid column** so the tool knows which account to edit. For example, to change only the password:
+
+   ```text
+   61500000000000|newpassword
+   ```
+
+3. Choose the column for each part, as in the import window. A column you do not choose, or an empty cell, **keeps** the old value.
+
+4. Click <kbd>Cập nhật N dòng</kbd> (*Update N rows*). Wait for **Đã cập nhật N acc.** (*N accounts updated*).
+
+</Steps>
+
+Per-line errors: *"Dòng N: không có acc … trong bảng"* (no such account in the table), *"Dòng N: thiếu Uid"*. If you forgot the Uid column: *"Định dạng phải có một cột Uid để biết sửa acc nào."* This window is for Facebook accounts only.
+
+<Aside type="tip">
+To set the **same value** (same group, same status, same note…) on many accounts, use **Sửa nhiều trường cùng lúc** (*Edit several fields at once*), see [Editing account details](/en/tai-khoan/sua-acc/).
+</Aside>

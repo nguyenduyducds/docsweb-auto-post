@@ -1,0 +1,77 @@
+---
+title: Bảng điều khiển một trang
+description: Cách mở và điền bảng cấu hình của một trang đăng bài, đọc thanh Sẵn sàng đăng, lưu, đăng thử và bật tự động đăng.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Bảng điều khiển là cửa sổ cấu hình của **một** trang. Mọi thứ bạn cần điền (acc, nơi đăng, nội dung, giờ, tương tác) nằm ở đây, chia thành 5 bước, và thanh phía trên cho biết còn thiếu gì trước khi đăng được.
+
+<TutorialVideo id="auto-dang-bang-dieu-khien" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Trong bảng danh sách trang, **bấm một dòng** (không bấm vào nút). Bảng cấu hình mở thành cửa sổ, tiêu đề dạng **⚙ Cấu hình: tên trang**.
+
+2. Nhìn thanh **Sẵn sàng đăng** ở đầu. Nếu thanh màu vàng, dòng chữ cho biết **Còn N việc cần xử lý trước khi đăng**, kèm các chip **!** theo từng bước. Bấm chip để nhảy tới bước đó.
+
+3. Đi lần lượt các bước ở cột trái: **1. Tài khoản đăng**, **2. Nơi đăng**, **3. Nội dung**, **4. Lịch & tương tác**, **5. Nhật ký**. Bước xong hiện dấu **✓**, bước còn thiếu hiện dấu **!** kèm dòng tóm tắt bên dưới.
+
+4. Bấm <kbd>💾 Lưu cấu hình</kbd> ở thanh dưới cùng. Dòng bên trái đổi từ **● Có thay đổi chưa lưu** sang **Mọi thay đổi đã được lưu.**
+
+5. Bấm <kbd>▶ Đăng thử 1 bài</kbd> để thử đăng thật một bài (tool hỏi xác nhận, nếu bật **Đăng xong xoá video** sẽ nhắc video bị xoá).
+
+6. Khi thanh **Sẵn sàng đăng** chuyển xanh, bấm <kbd>▶ Bật tự động đăng</kbd>. Nút đổi thành <kbd>■ Tắt tự động đăng</kbd> và thanh báo **Đang chạy tự động**.
+
+</Steps>
+
+<Aside type="note">
+Bấm <kbd>← Quay lại trang</kbd> ở góc trên: nếu còn thay đổi chưa lưu, tool **tự lưu rồi mới đóng**. Nếu lưu lỗi (ví dụ gõ sai giờ) thì cửa sổ ở lại để bạn sửa.
+</Aside>
+
+## Năm bước trong bảng
+
+| Bước | Làm gì | Xem chi tiết |
+| --- | --- | --- |
+| **1. Tài khoản đăng** | Chọn acc đăng, kịch bản luân phiên, mở lại acc bị dừng. | [Acc đăng bài & luân phiên](/auto-dang/acc-luan-phien/) |
+| **2. Nơi đăng** | Fanpage hoặc nhóm Facebook sẽ nhận bài. | [Đăng fanpage](/auto-dang/dang-fanpage/), [Đăng nhóm](/auto-dang/dang-nhom/) |
+| **3. Nội dung** | Video / ảnh / bài chữ lấy từ đâu. Ô **Cách thêm nội dung** chọn kiểu làm việc. | [Đăng fanpage](/auto-dang/dang-fanpage/), [Đăng nhóm](/auto-dang/dang-nhom/), [Hàng đợi bài](/auto-dang/hang-doi-bai/) |
+| **4. Lịch & tương tác** | Giờ đăng, cách đăng, tương tác trước khi đăng, xoá video sau khi đăng. | [Mốc giờ](/auto-dang/moc-gio/), [Đặt lịch fanpage](/auto-dang/dat-lich-fanpage/) |
+| **5. Nhật ký** | Kết quả các lần đăng gần nhất của trang. | [Thống kê, lịch sử, nhật ký](/auto-dang/thong-ke-lich-su/) |
+
+## Các nút và ô chung
+
+| Ô / nút | Làm gì |
+| --- | --- |
+| **Trạng thái** | Chip trạng thái của trang, kèm đồng hồ đếm ngược `mm:ss` khi trang chạy kiểu **Cách nhau N phút**. |
+| **Tên gợi nhớ** | Tên trang trong danh sách. Sửa rồi bấm **Lưu cấu hình**. |
+| <kbd>💾 Lưu cấu hình</kbd> | Lưu mọi thay đổi. Tool kiểm tra hết rồi mới ghi: gõ sai giờ thì **không đổi gì cả** và báo lỗi. |
+| <kbd>▶ Đăng thử 1 bài</kbd> | Đăng ngay một bài kế tiếp trong thư mục lên đích đã cài. Tự lưu nếu có thay đổi. Nút mờ khi trang đang đăng. |
+| <kbd>▶ Bật tự động đăng</kbd> / <kbd>■ Tắt tự động đăng</kbd> | Công tắc chính. Bật mà còn thiếu việc thì tool **không bật** và báo thiếu gì. |
+| **🤝 Tương tác trước khi đăng** | Chọn một mẫu tương tác; mặc định **Tắt (không tương tác)**. Xem bên dưới. |
+| **Đăng xong xoá video** | Đăng thành công thì xoá file video (và file `.txt` đi kèm) khỏi thư mục. Có ở bước **4** của trang fanpage; ở trang nhóm nó nằm trong bước **3** khi chọn cách **🎬 Đăng video** (ghi là **Đăng xong xoá video khỏi thư mục**). |
+
+### Tương tác trước khi đăng
+
+Danh sách **Mẫu tương tác** lấy từ tab **🤝 Tương tác** của tool. Khi trang có gắn một mẫu, **trước mỗi lần đăng** acc sẽ xem Reel và thả like theo mẫu (để acc hoạt động tự nhiên hơn), rồi mới đăng. Tương tác lỗi thì tool **bỏ qua lỗi và vẫn đăng**. Dòng tóm tắt bước **4** hiện `tương tác: <tên mẫu>` hoặc `không tương tác`. Cách tạo mẫu xem ở tab **🤝 Tương tác**.
+
+## Khi bật báo còn thiếu
+
+Bấm bật mà tool từ chối sẽ báo dạng `tên trang còn thiếu: …`. Các mục có thể gặp:
+
+- `thư mục video (chưa chọn hoặc không tồn tại)`.
+- `giờ đăng (chưa đặt mốc nào)`, `số phút giãn cách`, `khung giờ đặt lịch (chưa thêm khung nào)`, `múi giờ page`.
+- Fanpage: `ID fanpage`, `acc đăng (cần phiên đăng nhập để vào Business Suite)`, `token của fanpage (cách đăng Graph API cần token)`.
+- Nhóm: `link nhóm`, `acc đăng`.
+- `acc không còn trong bảng: …` nếu acc đã bị xoá ở tab **Quản lý acc**.
+
+<Aside type="tip">
+Trang đang đăng dở thì chưa nên sửa thư mục hay acc. Muốn tạm ngưng, bấm <kbd>■ Tắt tự động đăng</kbd> trước, sửa xong rồi bật lại.
+</Aside>
+
+<Aside type="caution">
+Dòng **Mọi thay đổi đã được lưu.** chỉ đúng với các ô đã bấm **Lưu**. Một số ô (kiểu tiêu đề AI, ngôn ngữ tiêu đề, **Cách thêm nội dung**, mẫu tương tác, kịch bản luân phiên) **lưu ngay** khi bạn chọn, không cần bấm lưu.
+</Aside>

@@ -1,0 +1,57 @@
+---
+title: Kết nối Gemini Cookie
+description: Nối Gemini Cookie để Trợ lí AI hiểu câu tự do, bằng cách lấy cookie qua Chrome hoặc dán cookie vào khung chat.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Với lệnh có sẵn (`báo cáo`, `cần chú ý`...) bạn không cần kết nối gì cả. Nhưng nếu muốn gõ **câu tự do**, ví dụ "hôm nay lịch nào đang lỗi nhiều nhất?", trợ lí cần nhờ **Gemini** hiểu câu đó. Tool dùng **Gemini Cookie**, tức phiên đăng nhập Google của bạn, nên **không cần API key**.
+
+<TutorialVideo id="tro-ly-ai-gemini-cookie" />
+
+Cách hoạt động: tool gửi câu của bạn cho Gemini **một lần duy nhất**, nhờ chọn đúng một lệnh trong danh sách. Kết quả do tool tự định dạng, không hỏi AI lần hai, nên mỗi câu chỉ tốn đúng một lượt. Nếu thiếu thông tin (ví dụ chưa nói rõ link nhóm), Gemini sẽ hỏi lại bạn thay vì đoán.
+
+## Cách 1: lấy cookie bằng Chrome
+
+<Steps>
+
+1. Ở khung chat gõ `lấy cookie chrome` hoặc bấm nút <kbd>🌐 Lấy cookie bằng Chrome</kbd> (nút này tự hiện khi bạn gõ `kết nối` mà chưa nối được).
+
+2. Trợ lí hiện thẻ xác nhận **Mở Chrome để lấy cookie Gemini (bạn đăng nhập Google tại trang Gemini, chờ tối đa 4 phút)**. Bấm <kbd>▶ Chạy</kbd>.
+
+3. Chrome mở trang Gemini. **Đăng nhập tài khoản Google** của bạn tại đó.
+
+4. Chờ tool tự lấy cookie (tối đa 4 phút). Khi xong, bong bóng ghi **✅** kèm danh sách luồng, mỗi luồng có dấu **✓ live**.
+
+</Steps>
+
+## Cách 2: dán cookie
+
+<Steps>
+
+1. Lấy cookie Gemini của bạn dưới dạng JSON (từ tiện ích Cookie-Editor) hoặc chuỗi `name=value; ...`.
+
+2. Ở khung chat gõ chữ `cookie`, một dấu cách, rồi dán toàn bộ cookie vào sau đó. Bấm <kbd>Gửi</kbd>.
+
+3. Tin của bạn hiện dạng **cookie ••••• (đã dán N ký tự)**, cookie thật **không hiện** trong khung chat. Tool tự nối riêng luồng vừa dán.
+
+</Steps>
+
+Tool xếp cookie vào luồng đang hỏng trước, rồi luồng còn trống, nếu không có thì tạo luồng mới tên dạng **Luồng #N — Acc Cookie N**.
+
+## Kiểm tra và nối lại
+
+Gõ `kết nối` (hoặc bấm <kbd>🔌 Kết nối</kbd>) để nối lại các cookie đã lưu. Kết quả liệt kê từng luồng: **✓ live** là dùng được, **✖ ...** kèm lý do là hỏng.
+
+<Aside type="caution">
+Thông báo hay gặp:
+- **🍪 Chưa có cookie Gemini nào.** Làm theo cách 1 hoặc cách 2 ở trên.
+- **Cookie quá ngắn — dán nguyên cookie (JSON từ Cookie-Editor hoặc chuỗi name=value; …).** Cookie bạn dán chưa đủ, copy lại toàn bộ.
+- **Cookie có thể đã hết hạn / chưa đăng nhập. Gõ lấy cookie chrome để lấy cookie mới.** Cookie cũ không còn hiệu lực.
+- **Không hiểu lệnh này và chưa nhờ được Gemini (...)** Chưa kết nối hoặc cookie hết hạn.
+</Aside>
+
+<Aside type="danger">
+Cookie Gemini giống như mật khẩu đăng nhập Google của bạn. Không gửi cho người lạ, không chụp màn hình lộ cookie.
+</Aside>

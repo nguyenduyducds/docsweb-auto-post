@@ -1,0 +1,94 @@
+---
+title: Menu chuột phải
+description: Danh sách đầy đủ các mục trong menu chuột phải của bảng acc và mỗi mục dẫn tới bài hướng dẫn nào.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Hầu hết việc trên acc đều có trong menu chuột phải. Bài này là bản tra cứu: mục nào làm gì và xem chi tiết ở đâu.
+
+
+{/* ANH:BEGIN */}
+![Menu chuột phải trên một dòng acc](../../../assets/shots/tk-menu-chuot-phai.png)
+{/* ANH:END */}
+
+## Cách mở menu
+
+<Steps>
+
+1. Tích các acc cần làm việc.
+
+2. Bấm chuột phải vào một trong các dòng đã tích. Hoặc bấm nút **Khác ▾** ở cuối dòng. Hoặc bấm chuột phải vào một thẻ trong chế độ **Lưới**.
+
+3. Rê chuột lên mục có dấu mũi tên để mở menu con, rồi bấm mục muốn dùng. Bấm ra ngoài hoặc nhấn <kbd>Esc</kbd> để đóng menu.
+
+</Steps>
+
+Bấm chuột phải vào dòng **chưa được chọn** thì tool chọn đúng dòng đó rồi mở menu. Các mục không hợp với acc đã chọn thì **bị ẩn** (ví dụ mục chỉ cho Facebook không hiện khi bạn chọn acc X). Chọn lẫn acc Facebook và acc X thì các mục riêng của từng nền tảng đều ẩn.
+
+## Các mục trong menu
+
+### Mở, đăng nhập
+
+| Mục | Làm gì | Xem bài |
+| --- | --- | --- |
+| **▶ Mở profile** | Mở Firefox các acc chưa mở. | [Mở, đóng và xoá](/tai-khoan/mo-dong-xoa/) |
+| **🔑 Đăng nhập với cookie** | Facebook: đăng nhập bằng cookie đã lưu. Acc X: xác minh bằng cookie X. | [Đăng nhập bằng cookie](/tai-khoan/dang-nhap-cookie/) |
+| **🌐 Đăng nhập web (id\|pass\|2fa)** | Đăng nhập bằng ID, mật khẩu, 2FA. Chỉ Facebook. | [Đăng nhập Web](/tai-khoan/dang-nhap-web/) |
+| **⏹ Đóng profile** | Đóng Firefox của acc đã chọn. | [Mở, đóng và xoá](/tai-khoan/mo-dong-xoa/) |
+| **🧩 Tạo profile** | Tạo sẵn thư mục Firefox cho acc chưa có. | [Mở, đóng và xoá](/tai-khoan/mo-dong-xoa/) |
+| **💼 Bật chế độ chuyên nghiệp** | Chỉ Facebook. | [Lấy thông tin và Token](/tai-khoan/lay-thong-tin-token/) |
+| **🕶 Đổi user agent** | Menu con: từng loại UA, và **Xoá User Agent (dùng mặc định)**. | [User Agent, múi giờ](/tai-khoan/user-agent/) |
+
+Ba mục sau chỉ hiện khi chọn acc X: **🍪 Dán & Đăng nhập Cookie X...**, **🔑 Nạp cookie & mở x.com/home**, **🟢 Đăng nhập Google (lấy cookie X)**. Xem [Acc X.com](/tai-khoan/acc-x/).
+
+### Nhóm, sửa, proxy, kiểm tra
+
+| Mục | Làm gì | Xem bài |
+| --- | --- | --- |
+| **🗂 Chuyển vào nhóm** | **➕ Nhóm mới...**, **✖ Bỏ khỏi nhóm** và danh sách nhóm. | [Quản lý nhóm](/tai-khoan/nhom/) |
+| **🗂 Quản lý nhóm...** | Chuyển sang tab con **📁 Quản lý Nhóm**. | [Quản lý nhóm](/tai-khoan/nhom/) |
+| **✏️ Sửa** | Sửa tất cả, sửa nhiều trường, sửa từng trường, ngôn ngữ Facebook, xoá cookie đã lưu. | [Sửa thông tin acc](/tai-khoan/sua-acc/) |
+| **🌐 Đổi proxy...** | Gán hoặc đổi proxy. | [Gán và đổi proxy](/tai-khoan/proxy/) |
+| **🔍 Check** | **Check proxy**, **Check cookie**, **Check Tài Khoản (live/die)**. | [Kiểm tra proxy](/tai-khoan/kiem-tra-proxy/), [Check tài khoản](/tai-khoan/check-trang-thai/) |
+| **🕒 Múi giờ theo proxy** | **Khớp múi giờ + ngôn ngữ theo proxy**, **Bỏ khớp (về múi giờ của máy)**. | [User Agent, múi giờ](/tai-khoan/user-agent/) |
+
+### Copy
+
+| Mục | Làm gì | Xem bài |
+| --- | --- | --- |
+| **📋 Copy** | **📊 Xem dữ liệu chi tiết (tabs)...**, copy ID, mật khẩu, mail khôi phục, mã 2FA, cookie, ghi chú, và **Tuỳ chọn định dạng...** | [Copy dữ liệu acc](/tai-khoan/copy-du-lieu/) |
+
+### Công cụ và dọn dẹp
+
+| Mục | Làm gì |
+| --- | --- |
+| **Mở thư mục profile** | Mở thư mục profile trong Windows. Chỉ một acc mỗi lần. |
+| **🧩 Cài extension vào Firefox...** | Cài một extension (file `.xpi`) đã được Mozilla ký vào các acc đã chọn. Lần đầu tool hỏi chọn file. Acc đang mở được đóng trước. |
+| **🧩 Gỡ extension** | Gỡ các extension đã cài khỏi acc đã chọn. |
+| **🧽 Xoá cache trình duyệt** | Xoá file tạm, giữ đăng nhập. |
+| **🧹 Xoá file cài đặt thừa** | Xoá bản sao file cài Firefox còn sót. |
+
+### Lấy dữ liệu từ profile
+
+| Mục | Làm gì | Xem bài |
+| --- | --- | --- |
+| **🍪 Lấy lại cookie mới (từ profile)** | Đọc cookie đang sống trong Firefox ghi lại vào bảng. | [Đăng nhập bằng cookie](/tai-khoan/dang-nhap-cookie/) |
+| **🪪 Lấy tên + ngày sinh** | Chỉ Facebook. | [Lấy thông tin và Token](/tai-khoan/lay-thong-tin-token/) |
+| **🔑 Lấy token (business_locations)** | Chỉ Facebook. | [Lấy thông tin và Token](/tai-khoan/lay-thong-tin-token/) |
+| **Xuất cookie từ profile** | Lưu cookie của một acc ra file `.json`. | [Đăng nhập bằng cookie](/tai-khoan/dang-nhap-cookie/) |
+
+### Xoá
+
+**Xoá acc** (chữ đỏ) nằm cuối cùng. Xem [Mở, đóng và xoá acc](/tai-khoan/mo-dong-xoa/).
+
+<Aside type="caution" title="Những câu báo thường gặp từ menu">
+- **Chưa chọn acc nào — hãy tích chọn acc trong bảng rồi chạy lại.** Chưa tích acc nào.
+- **… chỉ dùng cho acc Facebook — hãy bỏ chọn: …** Bạn đã chọn lẫn acc X khi chạy lệnh chỉ dành cho Facebook. Bỏ chọn acc X đi.
+- **Chức năng này chỉ áp dụng cho một acc.** Mục đó chỉ chạy được khi chọn đúng một acc.
+- **Acc đang bận**: acc đang làm một tác vụ khác. Xem [Thanh tác vụ](/tai-khoan/tac-vu/).
+</Aside>
+
+<Aside type="tip">
+Nhiều lệnh chạy lâu, tool sẽ hỏi lại trước khi chạy (ví dụ **Tạo profile cho N acc …?**). Bấm **Đồng ý** để chạy, **Huỷ bỏ** để thôi. Tiến độ xem ở thanh **📋 Nhật ký tác vụ** cuối trang.
+</Aside>

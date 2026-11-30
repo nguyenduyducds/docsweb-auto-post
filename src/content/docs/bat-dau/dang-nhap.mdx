@@ -1,0 +1,108 @@
+---
+title: Đăng nhập bản quyền
+description: Đăng nhập tài khoản LVC, nhập key để kích hoạt, tự đăng nhập từ lần sau, xem hạn dùng và đăng xuất.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mỗi lần mở, tool hiện cổng **Cổng đăng nhập bản quyền** gồm hai bước: đăng nhập **tài khoản LVC**, rồi nhập **key tool** để kích hoạt cho máy này. Làm xong một lần, các lần sau tool tự vào.
+
+<TutorialVideo id="bat-dau-dang-nhap" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Mở tool. Cửa sổ ghi **Bước 1/2 · Cổng đăng nhập bản quyền**, tiêu đề **Đăng nhập tài khoản**.
+
+2. Gõ **Tên đăng nhập** và **Mật khẩu** do LVC Media cấp. Muốn xem mật khẩu đang gõ, tích ô **Hiện**.
+
+3. Để nguyên dấu tích **Ghi nhớ thông tin đăng nhập**, rồi bấm <kbd>Đăng nhập</kbd>. Dòng **⟳ Đang xác thực tài khoản...** hiện lên trong lúc chờ.
+
+4. Thành công thì tool tự chuyển sang **Bước 2/2**, tiêu đề **Kích hoạt key tool**. Dòng phụ ghi **Đang đăng nhập:** tên tài khoản và **Mã máy**.
+
+5. Dán key vào ô **Key tool**. Để nguyên dấu tích **Ghi nhớ key tool và giữ đăng nhập lần sau**.
+
+6. Bấm <kbd>Kích hoạt</kbd>. Dòng **⟳ Đang kiểm tra key tool...** hiện lên. Kích hoạt xong, cổng đăng nhập biến mất và cửa sổ chính mở ra. Đó là dấu hiệu đã xong.
+
+</Steps>
+
+<Aside type="caution" title="Cần mạng để vào tool">
+Mỗi lần mở, tool hỏi máy chủ bản quyền xem tài khoản và key còn hợp lệ không. Không có mạng, hoặc VPN, proxy, phần mềm diệt virus chặn đường tới máy chủ thì tool không cho vào.
+</Aside>
+
+## Các ô và nút
+
+### Bước 1/2: Đăng nhập tài khoản
+
+| Ô / nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **Tên đăng nhập** | Tên tài khoản LVC do LVC Media cấp. | Đây **không phải** tài khoản Facebook. Ô trống thì trình duyệt nhắc điền. |
+| **Mật khẩu** | Mật khẩu tài khoản LVC. | Tích **Hiện** để xem chữ thay vì dấu chấm. |
+| **Ghi nhớ thông tin đăng nhập** | Lưu tên và mật khẩu trên máy (đã mã hoá) để lần sau tự đăng nhập. | Mặc định tích. Bỏ tích thì tool **xoá** thông tin đã lưu, mỗi lần mở phải gõ lại. Máy dùng chung nên bỏ tích. |
+| <kbd>Đăng nhập</kbd> | Gửi tên và mật khẩu lên máy chủ. | Trong lúc chờ nút đổi thành **Đang xác thực…**. |
+| <kbd>Thoát</kbd> | Đóng tool. | Dấu **×** ở góc trên phải cổng cũng đóng tool. |
+
+### Bước 2/2: Kích hoạt key tool
+
+| Ô / nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **Mã máy** | Mã nhận dạng máy tính này, hiện ở dòng phụ. | Chỉ để xem. Gửi cho LVC Media khi cần hỗ trợ về số máy dùng key. Không đăng công khai. |
+| **Key tool** | Ô dán key do LVC Media cấp. | Dán bằng <kbd>Ctrl</kbd>+<kbd>V</kbd>. Đã ghi nhớ key thì ô tự điền sẵn. |
+| **Ghi nhớ key tool và giữ đăng nhập lần sau** | Lưu key và phiên đăng nhập để lần sau tự vào. | Mặc định tích. Bỏ tích thì tool xoá key và phiên đã lưu. |
+| <kbd>← Quay lại</kbd> | Về Bước 1 để đổi tài khoản. | |
+| <kbd>Kích hoạt</kbd> | Gửi key lên máy chủ kiểm tra cho đúng máy này. | Trong lúc chờ nút đổi thành **Đang kiểm tra key tool…**. |
+
+Dòng **Key gắn với máy này. Đổi máy thì cần kích hoạt lại.** nhắc rằng key được kiểm tra theo mã máy.
+
+{/* CẦN XÁC NHẬN: số máy tối đa mỗi key và câu thông báo khi key hết lượt máy hoặc hết hạn (do máy chủ trả về, không có trong code tool). */}
+
+## Từ lần sau: tool tự đăng nhập
+
+Nếu bạn để nguyên hai dấu tích ghi nhớ, mỗi lần mở tool sẽ:
+
+1. Hiện cổng đăng nhập với dòng **⟳ Đang đăng nhập lại bằng phiên đã lưu (tên tài khoản)...**
+2. Đăng nhập lại bằng tên và mật khẩu đã nhớ, rồi kiểm tra lại key đã nhớ.
+3. Hợp lệ thì vào thẳng cửa sổ chính, không hỏi gì.
+
+**Mất mạng lúc mở tool** (ví dụ tool tự mở cùng Windows khi mạng chưa lên): tool **giữ phiên đã lưu** và tự thử lại sau **30 giây**, dòng trạng thái ghi *"… Tự thử lại sau 30 giây..."*. Bạn không cần bấm gì, mạng lên là tool tự vào.
+
+Nếu máy chủ từ chối (đổi mật khẩu, key hết hạn hoặc bị thu hồi…), tool dừng ở cổng đăng nhập với dòng đỏ bắt đầu bằng **Cần đăng nhập lại:** hoặc **Cần kích hoạt lại:**. Làm lại hai bước ở trên.
+
+## Xem tài khoản, hạn dùng, mã thiết bị
+
+Vào **Cài đặt** → **Cập nhật & giấy phép**, thẻ **Giấy phép** hiện **Tài khoản**, **Hạn sử dụng** (dạng `dd/mm/yyyy (còn N ngày)`, hoặc **Không giới hạn** với key vĩnh viễn) và **Mã thiết bị**. Xem thêm [Cập nhật & giấy phép](/cai-dat/cap-nhat-giay-phep/).
+
+## Đăng xuất
+
+Bấm **↪ Đăng xuất** ở cuối thanh bên trái. Hộp xác nhận hỏi *"Xoá tài khoản và key tool đã lưu trên máy này? Bạn sẽ quay lại màn hình đăng nhập."* Bấm <kbd>Đồng ý xoá / thực hiện</kbd> để đăng xuất, <kbd>Huỷ bỏ</kbd> để giữ nguyên.
+
+<Aside type="caution" title="Chuẩn bị sẵn tài khoản và key trước khi đăng xuất">
+Đăng xuất xoá tên, mật khẩu, key và phiên đã lưu trên máy này, nên lần sau phải gõ lại tên, mật khẩu và dán lại key. Đăng xuất **không** xoá acc, profile hay lịch đăng của bạn.
+</Aside>
+
+## Thông tin đăng nhập được lưu ở đâu
+
+Tên, mật khẩu, key và phiên được lưu **ngoài thư mục tool** (trong hồ sơ người dùng Windows, thư mục `LVC Auto Post`) và được mã hoá theo tài khoản Windows đang dùng. Vì vậy:
+
+- Cập nhật tool hay đổi chỗ thư mục tool **không làm mất** đăng nhập.
+- Chép tool sang máy khác, hoặc đăng nhập bằng tài khoản Windows khác, thì phải đăng nhập và kích hoạt lại.
+
+## Lỗi hay gặp
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Nhập đủ tên đăng nhập và mật khẩu. | Còn trống ô tên hoặc mật khẩu. | Điền đủ hai ô. |
+| Sai tài khoản hoặc mật khẩu. (mã 401) | Máy chủ từ chối tên hoặc mật khẩu. Số **mã** sau cùng là mã trả về của máy chủ. | Gõ lại, chú ý chữ hoa và dấu cách. Tích **Hiện** để kiểm tra. Vẫn lỗi: liên hệ LVC Media. |
+| Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại. (…) | Mất mạng, hoặc VPN, proxy, diệt virus chặn kết nối. | Kiểm tra Internet, tắt VPN và proxy, cho phép tool trong phần mềm diệt virus. |
+| Lỗi kết nối máy chủ: … | Lỗi không rõ khi gọi máy chủ lúc đăng nhập. | Thử lại sau ít phút. Vẫn lỗi thì gửi nguyên câu cho [bên hỗ trợ](/ho-tro/lien-he/). |
+| Nhập key tool. | Ô **Key tool** còn trống. | Dán key. |
+| Key tool không hợp lệ cho máy này. | Máy chủ báo key không dùng được trên máy này. | Kiểm tra key có thừa hay thiếu ký tự không. Vẫn lỗi: liên hệ LVC Media. |
+| Kích hoạt thất bại. (mã …) | Máy chủ từ chối kích hoạt. | Đọc kỹ phần lý do đi kèm, gửi cho hỗ trợ nếu chưa rõ. |
+| Chưa đăng nhập tài khoản. | Bước 2 chạy khi chưa đăng nhập tài khoản. | Bấm <kbd>← Quay lại</kbd>, đăng nhập lại rồi kích hoạt. |
+| Máy chủ trả về dữ liệu không có chữ ký. / Chữ ký của máy chủ không hợp lệ. | Dữ liệu từ máy chủ bị sửa dọc đường, thường do phần mềm lạ chặn mạng. | Tắt VPN, proxy, phần mềm can thiệp mạng rồi thử lại. |
+| Chưa kết nối được lõi ứng dụng — đợi vài giây rồi thử lại. | Tool chưa khởi động xong. | Chờ vài giây rồi bấm lại. |
+| Cần đăng nhập lại: … / Cần kích hoạt lại: … | Tự đăng nhập bị máy chủ từ chối. | Đăng nhập và kích hoạt lại bằng tay. |
+| Lỗi kết nối (…). | Tự đăng nhập gặp lỗi lạ. | Đăng nhập bằng tay. |
+| Chưa đăng nhập / kích hoạt key tool. | Một chức năng bị gọi khi chưa qua cổng đăng nhập. | Hoàn tất hai bước đăng nhập. |

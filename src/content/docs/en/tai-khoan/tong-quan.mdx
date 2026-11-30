@@ -1,0 +1,117 @@
+---
+title: Account management overview
+description: Get to know the Quản lý acc tab, where you add, open, sign in to and check all your Facebook and X accounts.
+---
+
+import { Steps, Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Every account (acc) in the tool has **its own Firefox profile** tied to its own proxy, so accounts never mix. The **📋 Quản lý acc** (Account manager) tab is where you manage all of them before the tool posts anything.
+
+<TutorialVideo id="tai-khoan-tong-quan" />
+
+{/* ANH:BEGIN */}
+![The Quản lý acc tab: sub-tabs, three button rows and the account table](../../../../assets/shots/tk-tong-quan.png)
+{/* ANH:END */}
+
+
+
+## Quick start
+
+<Steps>
+
+1. In the left sidebar, click **📋 Quản lý acc**. The number on the right is the total count of accounts.
+
+2. Click the yellow **Tạo profile** (*Create profile*) button, also in the left sidebar, to add one account, or click <kbd>Nhập hàng loạt</kbd> (*Bulk import*) to paste a whole list.
+
+3. Tick the box at the start of the row of the account you just added.
+
+4. Click <kbd>▶ Mở 1 tk</kbd> (*Open 1 account*). A separate Firefox window for that account appears.
+
+</Steps>
+
+Every row must be **ticked** before you press an action button. If nothing is ticked the tool says *"Chưa chọn acc nào — hãy tích chọn acc trong bảng rồi chạy lại."* (No account selected, tick some in the table and run again) and does nothing. It never runs on all accounts by itself.
+
+## The five sub-tabs
+
+Right under the **Quản lý acc** title there is a strip of five buttons:
+
+| Sub-tab | Use it for |
+| --- | --- |
+| **📘 Facebook (N tk)** | Facebook accounts only. This one is open by default. |
+| **🐦 X.com (N tk)** | X accounts only. See [X.com accounts](/en/tai-khoan/acc-x/). |
+| **🌐 Tất cả (N tk)** (*All*) | Every platform together. |
+| **📁 Quản lý Nhóm (N nhóm)** (*Group manager*) | Create, rename, delete groups. See [Managing groups](/en/tai-khoan/nhom/). |
+| **🛡 Kiểm tra Proxy** (*Proxy check*) | A separate table for proxies. See [Checking proxies](/en/tai-khoan/kiem-tra-proxy/). |
+
+Switching sub-tab clears the ticked rows so an account on another tab is never run by mistake.
+
+## The three button rows above the table
+
+{/* ANH:BEGIN */}
+![The three button rows and filters above the account table](../../../../assets/shots/tk-thanh-cong-cu.png)
+{/* ANH:END */}
+
+
+**Row 1: jobs on the ticked accounts.**
+
+| Button | What it does | Read |
+| --- | --- | --- |
+| <kbd>Nhập hàng loạt</kbd> | Paste a list to add many accounts at once. | [Bulk add](/en/tai-khoan/nhap-hang-loat/) |
+| <kbd>Đăng nhập cookie</kbd> (*Sign in with cookie*) | Sign in to Facebook with the saved cookie. | [Signing in with a cookie](/en/tai-khoan/dang-nhap-cookie/) |
+| <kbd>Đăng nhập Web</kbd> (*Web sign-in*) | Sign in with ID, password and 2FA. | [Web sign-in](/en/tai-khoan/dang-nhap-web/) |
+| <kbd>Check Tài Khoản</kbd> (*Check account*) | Check whether an account is alive or dead. | [Account check](/en/tai-khoan/check-trang-thai/) |
+| <kbd>Lấy thông tin</kbd> (*Get info*) | Fetch name and date of birth. | [Info and token](/en/tai-khoan/lay-thong-tin-token/) |
+| <kbd>Lấy Cookie</kbd> (*Get cookie*) | Read the fresh cookie from the profile into the table. | [Signing in with a cookie](/en/tai-khoan/dang-nhap-cookie/) |
+| <kbd>Lấy Token</kbd> (*Get token*) | Fetch the account token. | [Info and token](/en/tai-khoan/lay-thong-tin-token/) |
+| <kbd>Bật chuyên nghiệp</kbd> (*Turn on professional mode*) | Turn on Facebook professional mode. | [Info and token](/en/tai-khoan/lay-thong-tin-token/) |
+| <kbd>Khớp múi giờ</kbd> (*Match time zone*) | Set time zone and language to match the proxy. | [User Agent, time zone](/en/tai-khoan/user-agent/) |
+| <kbd>Xoá cache</kbd> (*Clear cache*) | Delete the browser's temporary files, keep the login. | [Open, close and delete](/en/tai-khoan/mo-dong-xoa/) |
+| <kbd>Đổi UA ▾</kbd> (*Change UA*) | Change the User Agent. | [User Agent, time zone](/en/tai-khoan/user-agent/) |
+
+<Aside type="note">
+On the **🐦 X.com** sub-tab, the Facebook-only buttons (from **Đăng nhập cookie** to **Bật chuyên nghiệp**) are hidden, and X's own buttons are added. See [X.com accounts](/en/tai-khoan/acc-x/).
+</Aside>
+
+**Row 2: proxy, folder scan and display.**
+
+| Button | What it does |
+| --- | --- |
+| <kbd>🌐 Đổi proxy</kbd> (*Change proxy*) | Assign or change the proxy of the ticked accounts. |
+| **Luồng** (*Threads*) | How many accounts run at the same time, 1 to 8 (default 3). Used by cookie sign-in, web sign-in, professional mode, account check, create profile… |
+| <kbd>Xoá N tk</kbd> (*Delete N accounts*) | Only visible when accounts are ticked. Deletes them. |
+| <kbd>🔄 Quét thư mục</kbd> (*Scan folder*) | Adds to the table any profile folders on disk that the table does not know yet. |
+| <kbd>🛑 Tắt hết Firefox</kbd> (*Close all Firefox*) | Closes every Firefox the tool opened, no selection needed. |
+| <kbd>⟳ Làm mới</kbd> (*Refresh*) | Reload the list. |
+| **Hiện mật khẩu** (*Show passwords*) | Tick box, on by default. Untick to hide passwords and proxies behind dots. |
+| <kbd>🧱 Cột hiển thị</kbd> (*Visible columns*) | Choose which columns show, and their order. |
+
+**Row 3: open, close, check, copy, edit, filter.**
+
+| Button | What it does |
+| --- | --- |
+| <kbd>▶ Mở</kbd> (*Open*) | Open Firefox for the ticked accounts. While a job is running the button becomes <kbd>⏹ Dừng N tác vụ</kbd> (*Stop N jobs*). |
+| <kbd>■ Đóng</kbd> (*Close*) | Close Firefox of the ticked accounts. |
+| <kbd>🔍 Check ▾</kbd> | Pick Check proxy, Check cookie or Check Tài Khoản (live/die). |
+| <kbd>📊 Dữ liệu</kbd> (*Data*) | Show the ticked accounts' data as a table to copy. |
+| <kbd>📋 Copy ▾</kbd> | Quick copy of ID, password, 2FA, cookie, proxy… |
+| <kbd>Sửa</kbd> (*Edit*) | One account: opens the edit window. Several: opens bulk edit. |
+| The two drop-downs **Tất cả nhóm** (*All groups*), **Tất cả trạng thái** (*All statuses*) and the search box | Filter the table. See [Search, filter and select](/en/tai-khoan/tim-loc-chon/). |
+| **Bảng** / **Lưới** (*Table* / *Grid*) | Switch how the list is shown. |
+
+<Aside type="caution" title="Firefox Portable not installed">
+If you see the yellow bar **⚠ Chưa chọn bộ cài Firefox Portable** (`FirefoxPortable_*.paf.exe`), accounts without a profile cannot be created, opened or signed in. Follow the hint in the bar: put the `.paf.exe` file into the tool's `extension` folder, or open **⚙ Cài đặt** (*Settings*) in the left sidebar and pick the installer file.
+</Aside>
+
+## Where next
+
+<CardGrid>
+	<LinkCard title="Tạo profile" description="Add one account with the yellow button on the left." href="/en/tai-khoan/tao-profile/" />
+	<LinkCard title="Account table and columns" description="What each column in the table means." href="/en/tai-khoan/bang-acc-cot/" />
+	<LinkCard title="Signing in with a cookie" description="The fastest way to bring an account in." href="/en/tai-khoan/dang-nhap-cookie/" />
+	<LinkCard title="Assigning and changing proxies" description="One IP per account for safety." href="/en/tai-khoan/proxy/" />
+</CardGrid>
+
+<Aside type="tip">
+Every long job (sign-in, check, get cookie…) runs in the background and shows in the **📋 Nhật ký tác vụ** (*Job log*) bar at the bottom of the page. See [The job bar](/en/tai-khoan/tac-vu/).
+</Aside>

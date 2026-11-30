@@ -1,0 +1,84 @@
+---
+title: Check tài khoản và trạng thái
+description: Kiểm tra acc Facebook còn sống hay đã chết mà không mở trình duyệt, và hiểu từng trạng thái, từng màu trong cột Trạng thái.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+**Check Tài Khoản** cho bạn biết acc còn dùng được (Live), bị checkpoint hay đã chết (Die) mà **không cần mở Firefox**. Rất hợp để lọc nhanh hàng trăm acc trước khi cho tool đăng bài.
+
+
+{/* ANH:BEGIN */}
+![Thanh kết quả sau khi chạy Check Tài Khoản](../../../assets/shots/tk-check-ket-qua.png)
+
+![Bảng Kết quả Check Tài Khoản với Live, Die và Checkpoint](../../../assets/shots/tk-check-bang.png)
+{/* ANH:END */}
+
+## Làm từng bước
+
+<Steps>
+
+1. Tích các acc Facebook cần kiểm tra.
+
+2. Bấm <kbd>Check Tài Khoản</kbd> ở hàng nút thứ nhất. Cũng có thể bấm <kbd>🔍 Check ▾</kbd> rồi **Check Tài Khoản (live/die)**, hoặc chuột phải, **🔍 Check**, **Check Tài Khoản (live/die)**. Việc chạy luôn, không hỏi lại.
+
+3. Chờ tác vụ xong (xem [Thanh tác vụ](/tai-khoan/tac-vu/)). Tool dùng cookie của từng acc (ưu tiên cookie mới trong profile) và proxy của acc đó để hỏi Facebook, nhiều acc cùng lúc theo ô **Luồng**.
+
+4. Khi xong, một dải thông báo hiện ra phía trên bảng: **🧱 Check Tài Khoản xong: Live 3 · Die 1**. Bấm <kbd>Xem bảng live/die</kbd> để xem chi tiết, hoặc <kbd>Ẩn</kbd> để tắt dải này.
+
+</Steps>
+
+Nhìn lại cột **Trạng thái** của từng acc, và cột **Tên acc** (tool điền luôn tên khi acc còn sống).
+
+<Aside type="note">
+Check Tài Khoản chỉ dành cho acc Facebook. Nó đọc phiên đăng nhập qua cookie nên acc **phải có cookie**. Acc không có cookie đăng nhập (`c_user`) bị xếp **Cookie chết** với lý do *"chưa đăng nhập / cookie mất c_user"*.
+</Aside>
+
+## Bảng kết quả Live / Die
+
+Hộp **Kết quả Check Tài Khoản (Live / Die)** có:
+
+- Hàng nút lọc: **Tất cả (N)**, rồi từng loại kèm số lượng, ví dụ **Live: 3**, **Die: 1**.
+- Bảng bốn cột: **Acc**, **Tên**, **Live / Die** (tô màu) và **Chi tiết**.
+- <kbd>Chọn các acc này trong bảng</kbd>: tích sẵn các acc đang hiện trong hộp (đang lọc loại nào thì chọn loại đó). Rất tiện để chọn hết acc **Die** rồi xoá.
+- <kbd>Chép UID</kbd>: copy danh sách UID đang hiện, mỗi UID một dòng.
+
+Các kết quả và câu **Chi tiết** thường gặp:
+
+| Kết quả | Chi tiết | Nghĩa là |
+| --- | --- | --- |
+| **Live** | còn phiên đăng nhập — (tên acc) | Acc còn dùng được. |
+| **Checkpoint** | bị đưa tới trang xác minh (checkpoint) | Facebook đòi xác minh. Xử lý bằng tay. |
+| **Die** | phiên đã bị Facebook huỷ (bị đá về đăng nhập) | Cookie hết hiệu lực. Thử [Đăng nhập Web](/tai-khoan/dang-nhap-web/). |
+| **Die** | Facebook từ chối phiên (HTTP 400/401/403), hoặc trang trả về màn đăng nhập | Phiên hỏng hoặc acc bị khoá. |
+| **Cookie chết** | chưa đăng nhập / cookie mất c_user | Acc không có cookie đăng nhập. |
+| **Chưa rõ** | HTTP 200 nhưng không đọc được tên, lỗi mạng: …, hoặc mã HTTP lạ | Chưa kết luận được. Kiểm tra mạng, proxy rồi check lại. |
+
+## Cột Trạng thái nói gì
+
+Cột **Trạng thái** hiện **việc gần nhất** tool biết về acc, kèm **thời điểm** ("vừa xong", "5 phút trước", "hôm qua 14:05"). Rê chuột vào để đọc câu chi tiết: nhãn, việc nào ghi nhận (đăng nhập cookie, check tường, check proxy…) và lời nền tảng báo. Màu chữ cho biết mức độ:
+
+| Nhãn | Màu | Ý nghĩa |
+| --- | --- | --- |
+| **✅ Live** | Xanh | Acc sống, dùng bình thường. |
+| **⏳ Live · hạn chế đăng bài** | Vàng | Acc còn sống nhưng nền tảng đang chặn đăng (giới hạn hoặc nghi spam). Nghỉ một thời gian. |
+| **⛔ Checkpoint** | Vàng | Phải xác minh tay. |
+| **🚪 Đã đăng xuất** | Vàng | Phiên hết hạn, cần đăng nhập lại. |
+| **🛡 VPN chưa nối** | Vàng | Acc có NordVPN nhưng chưa nối nên chưa làm được gì. |
+| **❌ Die** | Đỏ | Acc chết hoặc bị vô hiệu hoá. |
+| **🍪 Cookie chết** | Đỏ | Cookie đã lưu không dùng được nữa. |
+| **🌐 Lỗi proxy** | Đỏ | Proxy của acc không ra được mạng. Nhãn này tự mất khi proxy sống lại hoặc bạn đổi proxy. |
+| **⚠ Lỗi** | Đỏ | Lỗi khác, rê chuột để đọc chi tiết. |
+| **Chưa rõ** | Xám | Chưa có thông tin. |
+
+Tool ghi trạng thái khi bạn chạy **Check Tài Khoản**, **Đăng nhập cookie**, **Đăng nhập Web**, **Lấy Cookie**, **Check proxy**, khi mở acc mà proxy hỏng, và khi các tính năng đăng bài gặp giới hạn.
+
+Bộ lọc **Tất cả trạng thái** ở hàng nút thứ ba lọc theo **Chưa rõ**, **Live**, **Checkpoint**, **Die**. Nhãn **hạn chế đăng bài** vẫn tính là **Live** khi lọc. Xem [Tìm, lọc và chọn acc](/tai-khoan/tim-loc-chon/).
+
+<Aside type="tip">
+Muốn tự đánh dấu một acc (ví dụ bạn biết nó đã Die), chuột phải, **✏️ Sửa**, **Sửa trạng thái**, chọn **Chưa rõ**, **Live**, **Checkpoint** hoặc **Die**. Xem [Sửa thông tin acc](/tai-khoan/sua-acc/).
+</Aside>
+
+<Aside type="caution">
+**Live** ở đây chỉ nghĩa là phiên đăng nhập còn sống lúc check. Không bảo đảm acc đăng được bài, vì Facebook có thể vẫn hạn chế đăng.
+</Aside>

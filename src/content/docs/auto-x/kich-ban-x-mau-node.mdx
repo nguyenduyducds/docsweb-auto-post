@@ -1,0 +1,101 @@
+---
+title: Kịch bản X, mẫu và node
+description: Tạo mẫu kịch bản nuôi acc X gồm các bước (node) lướt newfeed, follow kênh, đăng lại trích dẫn và nghỉ, rồi chỉnh từng thông số.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+**Kịch bản X** giúp acc X hoạt động tự nhiên như người dùng thật: lướt newfeed, thả tim, follow thêm kênh, đăng lại (trích dẫn) bài của kênh khác. Một **mẫu kịch bản** là một **chuỗi node** chạy lần lượt từ trên xuống. Mỗi acc được gán một mẫu riêng.
+
+<TutorialVideo id="auto-x-kich-ban-mau-node" />
+
+Màn Kịch bản X nằm trong tab **🤝 Tương tác**, mục con **𝕏 X.com**. Trên đầu màn ghi: "Kịch bản X: chuỗi bước gán cho từng acc."
+
+## Tạo một mẫu mới
+
+<Steps>
+
+1. Ở thanh bên trái bấm **🤝 Tương tác**, rồi bấm mục con **𝕏 X.com**.
+
+2. Ở khung **MẪU KỊCH BẢN** bên trái bấm <kbd>➕ Mới</kbd>. Hộp **Mẫu kịch bản mới** mở ra.
+
+3. Gõ **Tên mẫu** (ví dụ `Nuôi acc sáng`).
+
+4. Tích các node muốn dùng, **theo thứ tự muốn chạy**. Dòng **Chuỗi:** phía dưới hiện thứ tự, ví dụ **① 📜 Lướt newfeed → ② ➕ Follow kênh**. Mặc định tích sẵn ba node đầu.
+
+5. Bấm <kbd>➕ Tạo mẫu</kbd>. Mẫu mới hiện trong danh sách, đang được mở.
+
+</Steps>
+
+Các nút còn lại của khung **MẪU KỊCH BẢN**:
+
+| Nút / thao tác | Làm gì |
+| --- | --- |
+| Bấm tên mẫu | Mở mẫu đó. Mẫu đang mở có dấu `●`, kèm `(N acc)` nếu có acc đang gán. |
+| Bấm đúp tên mẫu, hoặc <kbd>✏️ Đổi tên</kbd> | Đổi tên mẫu. |
+| <kbd>📄 Nhân bản</kbd> | Sao chép mẫu đang mở thành mẫu mới (tên gợi ý có thêm `(2)`). |
+| <kbd>🗑 Xoá</kbd> | Xoá mẫu. Acc đang gán mẫu đó chuyển sang mẫu đang mở. Phải còn ít nhất một mẫu. |
+
+## Chỉnh chuỗi node
+
+Khung giữa tên **CHUỖI NODE — mẫu "..."**. **Sửa là tự lưu**: tool lưu sau chưa đầy một giây, dòng nhỏ phía dưới danh sách mẫu hiện **✓ đã lưu** kèm giờ.
+
+| Thao tác | Làm gì |
+| --- | --- |
+| Ô **+ Thêm node** | Chọn một loại node để thêm vào cuối chuỗi. |
+| Ô tích ở đầu node | Bật hoặc tắt node. Node tắt bị bỏ qua khi chạy. |
+| **▾** / **▸** | Thu gọn hoặc mở rộng node. Node thu gọn hiện tóm tắt một dòng. |
+| <kbd>Lên</kbd>, <kbd>Xuống</kbd> | Đổi thứ tự node. |
+| <kbd>Xoá</kbd> | Xoá node, có hỏi lại. |
+
+Nếu bạn nhập số bất hợp lý, tool tự sửa và hiện cảnh báo vàng ngay trên node, ví dụ "bị ngược — đã đổi chỗ" hoặc "Số like ... > số bài tương tác ... — đã giảm".
+
+## Bốn loại node
+
+### 📜 Lướt newfeed
+
+| Ô | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| **Thời gian lướt** (từ – đến, giây) | Tool chọn ngẫu nhiên trong khoảng này cho mỗi lần chạy. Từ 10 tới 7200 giây. | 60 – 180 |
+| **Dừng mỗi bài** (từ – đến, giây) | Dừng đọc mỗi bài bao lâu. | 5 – 10 |
+| **Số bài tương tác** | Tổng số bài sẽ tương tác. | 8 |
+| **├ Like**, **├ Comment**, **├ Xem video** | Số bài thả tim, số bài vào lấy bình luận đầu tiên đăng lại kèm vài icon, số video bấm xem. Mỗi số không được vượt **Số bài tương tác**. | 5, 2, 3 |
+
+### ➕ Follow kênh
+
+| Ô | Ý nghĩa |
+| --- | --- |
+| **Tối đa mỗi lượt** | Số kênh follow tối đa trong một lượt, cộng cả ba nguồn dưới đây. Mặc định 5. |
+| **Theo list kênh RIÊNG của acc** | Follow các kênh trong list riêng của acc. Follow xong hoặc đã follow sẵn thì kênh **tự bị xoá** khỏi list. |
+| **Theo từ khoá RIÊNG của acc** + **mỗi từ khoá mở ... bài** | Tìm từ khoá, mở số bài đó rồi follow tác giả. Từ khoá đặt ở <kbd>📝 List kênh riêng</kbd>. |
+| **Trang gợi ý của X (Who to follow)** | Follow từ trang gợi ý của X. |
+
+### 🔁 Đăng lại trích dẫn
+
+| Ô | Ý nghĩa |
+| --- | --- |
+| **Nguồn** | **📺 List kênh** (lấy bài từ list kênh trích dẫn riêng của từng acc) hoặc **🎲 Newfeed** (chọn ngẫu nhiên trên newfeed). |
+| **Số bài** | Số bài trích dẫn mỗi lượt (mặc định 3). |
+| **Nghỉ giữa 2 bài** (từ – đến, giây) | Mặc định 20 – 60. |
+| **Không cho 2 acc trích dẫn cùng 1 bài** | Mặc định bật, tránh nhiều acc cùng trích một bài. |
+
+Nội dung trích dẫn là **bình luận đầu tiên của bài** (không có thì lấy chú thích bài) kèm 3 đến 5 icon. Tool **không bao giờ trích dẫn lại bài cũ**. Nguồn **List kênh** mà acc chưa có list thì node bị bỏ qua.
+
+### ⏸ Nghỉ
+
+| Ô | Ý nghĩa |
+| --- | --- |
+| **Nghỉ từ ... đến ... giây** | Nghỉ một lúc rồi sang node kế. Mặc định 30 – 90 giây. |
+
+<Aside type="tip">
+Thử một mẫu ngắn trước: bật vài node, đặt **Thời gian lướt** thấp, rồi dùng **Chạy thử** ở bài [Chạy kịch bản X](/auto-x/kich-ban-x-chay/) để xem tool làm gì mà chưa đăng thật.
+</Aside>
+
+<Aside type="caution">
+- **Nhập tên mẫu.**: bạn chưa gõ tên mẫu.
+- **Đã có mẫu "..."**: tên bị trùng (không phân biệt hoa thường).
+- **Chọn ít nhất một node.**: mẫu mới cần có ít nhất một node.
+- **Phải còn ít nhất một mẫu.**: không xoá được mẫu cuối cùng.
+- **Không lưu được chuỗi node.** hoặc **Không còn mẫu "..." — không lưu được.**: mẫu vừa bị xoá hoặc đổi tên, mở lại danh sách mẫu.
+</Aside>

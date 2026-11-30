@@ -1,0 +1,82 @@
+---
+title: Auto posting overview & creating pages
+description: How Auto posting to fanpages and groups is organized (tabs, pages, page groups) and how to create your first posting page.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The two sections **🎬 Auto đăng fanpage** (Auto post to fanpage) and **👥 Auto đăng nhóm** (Auto post to groups) in the left sidebar post videos (plus photos and text posts in the group section) to Facebook **automatically on the schedule you set**, using the accounts managed in the tool. Each posting job is called a **page** (or a **schedule**): one page = one destination + the accounts that post + a video folder + posting times.
+
+<TutorialVideo id="auto-dang-tong-quan" />
+
+## Layout: tabs, pages, page groups
+
+| Concept | What it is |
+| --- | --- |
+| **Tab** | The Notepad-style tab bar right under the section title. Each tab has its own list of pages, so you can separate clients, channels, and so on. |
+| **Page** (schedule) | One posting setup: destination (fanpage / group), accounts, video folder, times. Each page is one row in the table. |
+| **Page group** | A folder that groups several pages inside the same tab to keep the list tidy. It does not change how posting works. |
+
+In **🎬 Auto đăng fanpage** there are two kinds of tab:
+
+- **🌐 Công khai** (Public): at each time slot the tool posts to the fanpage right away. See [Auto post to a fanpage](/en/auto-dang/dang-fanpage/).
+- **🕒 Đặt lịch** (Scheduled): the tool uploads the video to Meta Business Suite and **schedules the post** for a future time in the fanpage's time zone. See [Scheduled fanpage posts](/en/auto-dang/dat-lich-fanpage/).
+
+**👥 Auto đăng nhóm** has only the **Nhóm** (Group) tab type, plus a **🔎 Quét bài** (Scan posts) button. See [Auto post to groups](/en/auto-dang/dang-nhom/) and [Scan posts](/en/auto-dang/quet-bai/).
+
+## Step by step
+
+<Steps>
+
+1. In the left sidebar click **🎬 Auto đăng fanpage** (or **👥 Auto đăng nhóm**).
+
+2. If you want a tab of your own (optional): click the **+** at the end of the tab bar. In the **Thêm tab** (Add tab) box pick the **Loại tab** (Tab type), either **🌐 Công khai** or **🕒 Đặt lịch**, type a **Tên tab** (Tab name) and click **Tạo tab** (Create tab). The new tab is **empty** and is labelled `<name> - Công khai` or `<name> - Đặt lịch`.
+
+3. Inside the tab you want, click <kbd>➕ Thêm fanpage</kbd> (Add fanpage). In a scheduled tab the button is <kbd>➕ Thêm trang đặt lịch</kbd> (Add scheduled page); in the group section it is <kbd>➕ Thêm nhóm</kbd> (Add group).
+
+4. Type a name in the **Tên fanpage** (Fanpage name) field (just a label for you). Leave **Thêm vào nhóm** (Add to group) on **— Chưa phân nhóm —** (Ungrouped), or pick an existing page group, or **➕ Nhóm mới...** (New group...).
+
+5. Click <kbd>Thêm</kbd> (Add). The new row appears in the table and **the page's settings panel opens by itself**. The page status is **Đang tắt** (Off), so the tool posts nothing until you turn it on.
+
+</Steps>
+
+Next, fill in the settings panel: see [The control panel of one page](/en/auto-dang/bang-dieu-khien/).
+
+## The page table
+
+| Column | Meaning |
+| --- | --- |
+| **Tên lịch** (Schedule name) | The name you gave it. A green `●` means on, an empty `○` means off. Drag the `⋮⋮` handle onto a group header to move the page to that group. |
+| **Tài khoản** (Account) | The first account. Shows `+N acc luân phiên` (N rotating accounts) if the page uses several. |
+| **Điều khiển** (Controls) | <kbd>▶ Bật</kbd> (On) / <kbd>■ Tắt</kbd> (Off), <kbd>⚡ Đăng ngay</kbd> (Post now), quick-open buttons (<kbd>🔗 Fanpage</kbd>, <kbd>💼 Business</kbd> or <kbd>👥 Mở nhóm</kbd>), <kbd>Xoá</kbd> (Delete). |
+| **Fanpage / Đích** (or **Nhóm đích**) | The detected fanpage / group name. |
+| **Thư mục video/bài** | The folder the tool takes videos from. |
+| **Khung giờ** (Time slots) | The time slots, or `Mỗi N phút` (every N minutes), or `N khung đặt lịch` (N schedule slots). |
+| **Trạng thái** (Status) | For example **Đang tắt**, **Đang đăng…** (Posting…), **Tới giờ — đang chờ lượt** (Due, waiting for its turn), with `Đã đăng N · lỗi N` (posted N, errors N) and a countdown when relevant. |
+
+## The tab toolbar
+
+| Button / field | What it does |
+| --- | --- |
+| <kbd>➕ Thêm …</kbd> | Adds a new page (steps above). |
+| <kbd>👤 Acc đăng bài</kbd> (Posting accounts) | See which account sits in which page, and bulk-create pages for many accounts. See [Posting accounts & rotation](/en/auto-dang/acc-luan-phien/). |
+| <kbd>🗑 Xoá</kbd> (Delete) | Deletes the selected pages. The tool asks first; the page's settings, schedule and log are lost, **but the videos in the folder stay untouched**. |
+| <kbd>🕒 Tạo giờ đăng bài</kbd> (Generate posting times) | Builds times that drift apart so several accounts do not post at the same minute. See [Time slots](/en/auto-dang/moc-gio/). |
+| <kbd>📊 Thống kê tab này</kbd>, <kbd>📜 Lịch sử acc tab này</kbd>, <kbd>🤝 Lịch sử tương tác tab này</kbd> | Stats and history. See [Stats, history & logs](/en/auto-dang/thong-ke-lich-su/). |
+| <kbd>🗂 Nhóm mới</kbd> (New group) | Creates a page group. Right-click a page → **Chuyển vào nhóm** (Move to group), or drag it onto a group header. Real groups have **✏️ Sửa** (Rename) and **🗑 Xoá** (Delete) buttons (deleting a group sends its pages back to **Chưa phân nhóm**; the pages are not deleted). |
+| **🔎 Tìm tên lịch / acc / trang / thư mục…** (Search) | Quick filter. Separate several keywords with commas. |
+| **Chạy cùng lúc** (Run at the same time) | How many pages may post at once (1 to 30, default 3). Each page opens a browser, so keep it low on a weak PC. Pages that share one account always **queue up** and never overlap. |
+| **Cách nhau giữa các trang** (Gap between pages; scheduled tabs only) | Minutes of spacing between two scheduled pages (default 3, enter `0` to turn it off). Stops a whole batch of accounts from opening browsers at the same moment. |
+
+<Aside type="tip">
+Select several pages with the checkboxes, or hold **Ctrl** / **Shift** and click rows, or hold the mouse button and drag across rows. Once two or more are selected, the buttons <kbd>▶ Bật N lịch</kbd> and <kbd>■ Tắt N lịch</kbd> (turn N schedules on / off) appear. Right-click a row for a menu: move to group, move to tab, turn on / off, **⚡ Đăng ngay 1 bài** (post 1 now), rename, delete.
+</Aside>
+
+<Aside type="note">
+Double-click a tab name to **rename** it; click the **×** on a tab to delete it. The two default tabs (**Mặc định - Công khai**, **Mặc định - Nhóm**) cannot be renamed or deleted. Deleting a tab moves its pages to the default tab with their settings intact. Too many tabs are collected into a **▾ Tab ẩn bớt** (hidden tabs) menu.
+</Aside>
+
+<Aside type="caution">
+The **Thêm vào nhóm** box in the add-page dialog is a group of **pages** that you use to keep the list tidy. It is not a **Facebook group**. The Facebook group to post to is entered in the page's **Nơi đăng** (Where to post) step. See [Auto post to groups](/en/auto-dang/dang-nhom/).
+</Aside>

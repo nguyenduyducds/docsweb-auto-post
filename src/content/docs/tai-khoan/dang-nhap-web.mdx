@@ -1,0 +1,72 @@
+---
+title: Đăng nhập Web (id, mật khẩu, 2FA)
+description: Để tool tự đăng nhập Facebook bằng ID, mật khẩu và mã 2FA khi acc chưa có cookie hoặc cookie đã chết.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+**Đăng nhập Web** mở Firefox của acc và tự điền ID, mật khẩu, rồi mã 2FA (tool tự sinh mã từ khoá 2FA bạn lưu). Dùng khi acc **chưa có cookie** hoặc cookie đã chết. Đăng nhập xong, tool lưu lại cookie mới thay cho cookie cũ.
+
+{/* ANH:BEGIN */}
+![Nút Đăng nhập Web nằm ở hàng nút đầu tiên](../../../assets/shots/tk-nut-dang-nhap.png)
+{/* ANH:END */}
+
+## Chuẩn bị
+
+Acc cần có:
+
+- **ID acc** và **Mật khẩu FB** (bắt buộc).
+- **Khoá 2FA** (**Mã 2FA (Secret TOTP)**) nếu acc bật xác minh hai bước.
+- **Mail khôi phục** nếu có (tool dùng khi Facebook chuyển sang luồng khôi phục).
+- Nên có **proxy**.
+
+## Làm từng bước
+
+<Steps>
+
+1. Tích các acc cần đăng nhập.
+
+2. Bấm <kbd>Đăng nhập Web</kbd> (hoặc chuột phải, **🌐 Đăng nhập web (id|pass|2fa)**). Việc chạy luôn, không hỏi lại.
+
+3. Chờ thông báo **Đang chạy Đăng nhập web trên N acc — xem ở thanh Tác vụ.** Firefox của từng acc mở ra, vào Facebook và tự điền thông tin. **Đừng đóng cửa sổ này.**
+
+4. Nếu Facebook hiện câu hỏi bảo mật ("tôi không phải người máy", chọn ảnh…), **tự làm tay trên cửa sổ Firefox**. Tool không tự tích ô này. Khi trang chuyển sang ô nhập mã 2 bước, tool tự điền mã và đi tiếp.
+
+5. Chờ tác vụ xong. Acc vào được thì cột **Trạng thái** ghi **✅ Live**, cột **Cookie** có cookie mới, và Firefox tự đóng.
+
+</Steps>
+
+Acc chưa có profile thì tool tự tạo trước. Acc đã đăng nhập sẵn trong profile và còn phiên thì tool báo *"đã đăng nhập sẵn — phiên còn sống, không cần đăng nhập lại"* mà không mở form.
+
+Nhiều acc chạy song song, tối đa theo ô **Luồng** (cao nhất 8), mỗi acc một cửa sổ Firefox thật nên khá nặng máy.
+
+## Kết quả từng acc
+
+Xem ở bảng **Kết quả** của tác vụ (xem [Thanh tác vụ](/tai-khoan/tac-vu/)). Cột **Trạng thái** của bảng acc cũng cập nhật.
+
+| Kết quả tool ghi | Ý nghĩa và cách xử lý |
+| --- | --- |
+| **đăng nhập thành công** | Xong. |
+| **sai mật khẩu** | Mật khẩu trong bảng sai. Sửa mật khẩu rồi thử lại. |
+| **acc bị checkpoint — cần xác minh tay** | Facebook đòi xác minh. Bấm **▶ Mở**, xác minh bằng tay, rồi chạy lại. Cột **Trạng thái** ghi **⛔ Checkpoint**. |
+| **điền 2FA nhưng không vào được (mã sai / thêm bước)** | Kiểm tra khoá 2FA. Khoá sai thì mã sinh ra sẽ sai. |
+| **đã bấm đăng nhập nhưng chưa vào được** | Chưa rõ nguyên nhân. Mở acc bằng tay xem Facebook đang hiện gì. |
+| **trang 2FA 'Invalid request' — quay lại/nhập mật khẩu 3 lần vẫn lỗi** | Facebook chặn tạm. Chờ một lúc rồi thử lại, hoặc đăng nhập tay. |
+| **trình duyệt bị đóng giữa chừng — đã dừng đăng nhập** | Bạn (hoặc máy) đã đóng Firefox khi đang đăng nhập. Chạy lại và để yên cửa sổ. |
+| **đã dừng theo yêu cầu** | Bạn bấm **Dừng**. |
+| **không rõ kết quả (hết giờ)** | Quá thời gian chờ. Thử lại, kiểm tra mạng và proxy. |
+
+<Aside type="caution" title="Hai câu báo dài hay gặp">
+- *"Facebook qua được kiểm tra bảo mật nhưng cứ đẩy về màn đăng nhập — RẤT CÓ THỂ SAI MẬT KHẨU, hoặc acc bị chặn. Kiểm tra lại mật khẩu, hoặc đăng nhập TAY một lần rồi thử lại"*. Làm đúng theo lời nhắc: xem lại mật khẩu, hoặc bấm **▶ Mở** rồi đăng nhập tay một lần.
+- *"Facebook báo 'Trang này hiện không hiển thị' (lỗi kỹ thuật của Facebook) — đã đóng trình duyệt và thử lại 2 lần vẫn lỗi; đợi một lúc rồi đăng nhập lại"*. Lỗi phía Facebook, tool đã tự thử lại. Đợi vài phút rồi chạy lại.
+</Aside>
+
+<Aside type="caution">
+- **Các acc đã chọn chưa có mật khẩu.** Không acc nào có mật khẩu. Điền mật khẩu rồi thử lại.
+- **Bỏ qua N acc thiếu mật khẩu.** Một phần acc thiếu mật khẩu, tool vẫn chạy trên các acc còn lại.
+- **Acc chưa có mật khẩu.** Dòng báo lỗi của acc thiếu mật khẩu trong bảng Kết quả.
+</Aside>
+
+<Aside type="tip">
+Đăng nhập dồn dập hàng loạt dễ làm Facebook nghi ngờ. Đặt ô **Luồng** thấp (2 đến 3) cho nhóm acc quan trọng, và gán proxy riêng cho từng acc.
+</Aside>

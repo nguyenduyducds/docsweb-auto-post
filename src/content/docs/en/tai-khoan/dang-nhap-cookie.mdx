@@ -1,0 +1,112 @@
+---
+title: Signing in with a cookie
+description: Bring a Facebook account into the tool with a cookie you already have, get a fresh cookie from the profile, check cookies and export them to a file.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+A cookie is the "login key" Facebook stores in the browser. With a cookie the tool gets into the account **without typing a password or 2FA code**. It is the fastest way if you already have the account's cookie.
+
+{/* ANH:BEGIN */}
+![The button row with Đăng nhập cookie, Đăng nhập Web, Lấy thông tin, Lấy Cookie and Lấy Token](../../../../assets/shots/tk-nut-dang-nhap.png)
+
+![The running notice and task bar after clicking Đăng nhập cookie](../../../../assets/shots/tk-dang-nhap-cookie.png)
+{/* ANH:END */}
+
+## Step by step
+
+<Steps>
+
+1. Make sure the account has a cookie. There are three places to paste one: the **Cookie** column when doing a [Bulk import](/en/tai-khoan/nhap-hang-loat/), the **Cookie & 2FA** tab when you [Create a profile](/en/tai-khoan/tao-profile/), or right-click, **✏️ Sửa**, **Sửa cookie...**. The table's **Cookie** column shows how many cookies are saved.
+
+2. Ideally assign a proxy to the account first, see [Assigning and changing proxies](/en/tai-khoan/proxy/).
+
+3. Tick the accounts and click <kbd>Đăng nhập cookie</kbd> (or right-click, **🔑 Đăng nhập với cookie**). This runs straight away without asking again.
+
+4. Wait for the message **Đang chạy Đăng nhập với cookie trên N acc — xem ở thanh Tác vụ.** (*Running cookie sign-in on N accounts, see the job bar*) Each account's Firefox opens Facebook in turn to test.
+
+5. Wait for the job to finish. When an account gets in, its **Trạng thái** column says **✅ Live**, the tool saves the **fresh cookie** and closes Firefox. To use the account, click <kbd>▶ Mở</kbd>.
+
+</Steps>
+
+You can paste a cookie in any of these forms and the tool recognises it:
+
+- A short string: `c_user=…; xs=…; …`
+- JSON exported from the Cookie-Editor or EditThisCookie extension.
+- A Netscape file (`cookies.txt`).
+
+How many accounts run at once follows the **Luồng** box. An account without a profile gets one created first.
+
+## What the tool does behind the scenes
+
+- Loads the saved cookie into the profile, opens Facebook and **verifies with a real session** whether it got in.
+- If the profile already holds a **newer** session than the saved cookie, the tool uses that session and does not overwrite it (overwriting would kill a living session).
+- If the profile's session is dead, the tool retries with the saved cookie.
+- If the cookie is dead, the account has a password and is not in checkpoint, the tool **switches to Web sign-in by itself** (see [Web sign-in](/en/tai-khoan/dang-nhap-web/)).
+
+<Aside type="caution" title="When the cookie is unusable">
+The **Trạng thái** column says **🍪 Cookie chết** (*Cookie dead*) and the job gives its reason in the **Kết quả** table. Common reasons (shown in Vietnamese by the tool):
+- *"acc bị CHECKPOINT (Facebook đòi xác minh) — cookie không dùng được; gỡ checkpoint bằng tay rồi Đăng nhập web (id|pass|2fa)"*: the account is in CHECKPOINT (Facebook demands verification); clear it by hand, then use Web sign-in.
+- *"Facebook đòi mã 2 bước — dùng Đăng nhập web (id|pass|2fa) để tool tự điền TOTP"*: Facebook asks for a 2-step code; use Web sign-in so the tool fills in the TOTP itself.
+- *"Facebook chuyển sang trang khôi phục acc — acc bị khoá/hạn chế, cookie vô dụng"*: Facebook sent it to the account recovery page; the account is locked or restricted and the cookie is useless.
+- *"Facebook đã huỷ phiên này (đổi mật khẩu / đăng xuất mọi thiết bị / IP đổi) — cần Đăng nhập web"*: Facebook cancelled this session (password changed, signed out of all devices, or IP changed); use Web sign-in.
+- *"Facebook không nhận cookie này (đã bị thu hồi) — cần Đăng nhập web (id|pass|2fa)"*: Facebook does not accept this cookie (it was revoked); use Web sign-in.
+- *"… (acc chưa có mật khẩu nên không tự đăng nhập web được)"*: the account has no password so it cannot switch to web sign-in; add the password and try again.
+
+The general fix the tool suggests: *"Cách sửa: chuột phải acc → 🌐 Đăng nhập web (id|pass|2fa)."* (Fix: right-click the account, Web sign-in.)
+</Aside>
+
+<Aside type="caution">
+- **Các acc đã chọn chưa lưu cookie.** (The selected accounts have no saved cookie.) No account has a cookie. Paste cookies and try again.
+- In the Kết quả table, a row **chưa có profile hoặc chưa lưu cookie** (no profile or no saved cookie): that account was skipped. The job name also says *"bỏ qua N acc chưa lưu cookie"* (N accounts without cookie skipped).
+</Aside>
+
+<Aside type="tip">
+A cookie taken on another network and opened with this computer's IP is very often cancelled by Facebook on the first try. Assign the right proxy (in the same region as where the cookie was taken, if possible) before signing in.
+</Aside>
+
+## Check saved cookies
+
+Click <kbd>🔍 Check ▾</kbd> then **Check cookie** (or right-click, **🔍 Check**, **Check cookie**). The tool **does not go online**, it only looks for a login cookie (`c_user`). The **Check cookie** window reports **Có cookie đăng nhập: N acc. Thiếu cookie: M acc.** (*N accounts have a login cookie, M are missing one*), with a list of the missing accounts. At the end it reminds you that an existing cookie may not be alive; use **Check Tài Khoản** to be sure, see [Account check](/en/tai-khoan/check-trang-thai/).
+
+## Get a fresh cookie from the profile
+
+Use this when you **signed in by hand** in the account's Firefox (or used Web sign-in) and the cookie saved in the table is still the old one.
+
+<Steps>
+
+1. Tick the accounts and click <kbd>Lấy Cookie</kbd> (or right-click, **🍪 Lấy lại cookie mới (từ profile)**).
+
+2. If some accounts are open, the tool asks: *"N acc đang mở trình duyệt. Tool sẽ ĐÓNG trình duyệt của các acc đó để lấy cookie đầy đủ. Tiếp tục?"* (N accounts have an open browser. The tool will CLOSE their browsers to get the full cookie. Continue?) Click **Đồng ý**.
+
+3. Wait for the job to finish. The result reads, for example, **lấy lại cookie 3/4 acc — 1 acc chưa đăng nhập trong profile** (*got cookies for 3 of 4, 1 account not signed in in its profile*). The **Cookie** column updates.
+
+</Steps>
+
+An account not signed in inside its profile (no `c_user` found) is reported with *"chưa đăng nhập (không thấy c_user trong profile)"* and **keeps its old cookie**, it is never overwritten with an empty value. An account with no profile says *"chưa có profile"*.
+
+## Export a cookie to a file
+
+<Steps>
+
+1. Right-click **one** account and choose **Xuất cookie từ profile** (*Export cookie from profile*).
+
+2. The Windows **Lưu thành** (*Save as*) box opens with a suggested name like `<account folder>_cookies.json`. Choose where to save.
+
+3. Wait for **Đã xuất N cookie ra …** (*N cookies exported to …*). The file is Cookie-Editor style JSON, usable in other tools.
+
+</Steps>
+
+Errors you may see: *"Acc này chưa có profile."* (This account has no profile.), *"Profile chưa có cookie nào."* (The profile has no cookie.), *"Không ghi được file: …"* (Cannot write the file.) The item is greyed out when several accounts are selected.
+
+<Aside type="danger">
+An exported cookie file **lets anyone into the account without a password**. Keep it private and never send it to strangers.
+</Aside>
+
+## Delete the saved cookie
+
+Right-click, **✏️ Sửa**, **Xoá cookie đã lưu**. This only deletes the cookie in the table; the login in the profile on disk stays. See [Editing account details](/en/tai-khoan/sua-acc/).
+
+<Aside type="note">
+In **⚙ Cài đặt** (*Settings*), section **Cách mở profile**, the box **Tự nạp cookie để đăng nhập khi mở (nếu profile chưa đăng nhập)** (*Auto-load cookie to sign in on open, if the profile is not signed in*) lets the tool load the saved cookie by itself whenever you click **▶ Mở** on a profile that is not signed in.
+</Aside>

@@ -1,0 +1,74 @@
+---
+title: Pick accounts and personal channel lists for the X Scenario
+description: Choose the X accounts that run the scenario, assign a template to each and enter each account's own follow channels, keywords and quote channels.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+A template only says **what to do**. **Which account does it**, and **whom to follow or quote**, belongs to each account. Every account has an assigned template and three personal lists: channels to follow, follow keywords, channels to quote.
+
+<TutorialVideo id="auto-x-kich-ban-acc-list" />
+
+This screen is in the **🤝 Tương tác** tab, **𝕏 X.com** sub-tab. To create templates see [X Scenario, templates and nodes](/en/auto-x/kich-ban-x-mau-node/).
+
+## Pick accounts and assign a template
+
+<Steps>
+
+1. Click <kbd>👤 Chọn acc</kbd> (*Choose accounts*). The **Chọn acc X chạy kịch bản** (*Choose X accounts to run the scenario*) box opens, listing X accounts only.
+
+2. Tick the accounts to run (there is a search box, a group filter, **Chọn tất cả** (*Select all*) and **Bỏ hết** (*Clear all*)). Click <kbd>Lưu (N)</kbd> (*Save*). The accounts show in the table below.
+
+3. In the **MẪU KỊCH BẢN** panel click the template you want to assign so it opens.
+
+4. In the account table tick the accounts that should use that template, then click <kbd>🎯 Gán mẫu đang mở</kbd> (*Assign the open template*). The tool reports **Gán mẫu "..." cho N acc.** (*Assigned template to N accounts*).
+
+</Steps>
+
+An account with **no assigned template** runs the **open template** at the moment you click run, and the **Mẫu** (*Template*) column adds **(đang mở)** (*open*). An account deleted from the account manager shows **(mất)** (*missing*) in the **UID acc** column.
+
+Other actions on accounts in the table:
+
+| Button | What it does |
+| --- | --- |
+| <kbd>🗑 Bỏ acc</kbd> (*Remove accounts*) | Removes the ticked accounts from the table (they stay in the account manager). |
+| <kbd>▶ Mở profile</kbd> (*Open profile*) | Opens the X profile for manual work, straight to x.com/home. |
+| <kbd>📋 Copy ID</kbd> | Copies the UIDs of the ticked accounts. |
+| Right-click a row | The menu **▶ Mở profile**, **📋 Copy ID acc**, **📝 List kênh riêng**, **🎯 Gán mẫu "..."**, **🗑 Bỏ khỏi bảng**. |
+
+Hold the mouse and drag over several rows to tick them quickly, or press <kbd>Ctrl</kbd> + <kbd>A</kbd> while inside the table.
+
+## Enter personal channel lists
+
+<Steps>
+
+1. Tick one or more accounts in the table, click <kbd>📝 List kênh riêng</kbd> (*Personal channel list*) or double-click an account row. The **List kênh riêng — ...** box opens.
+
+2. Fill the three boxes, one entry per line:
+   - **➕ Kênh cần FOLLOW (follow xong tự xoá)** (channels to FOLLOW, removed once followed)
+   - **🔎 Từ khoá FOLLOW (node Follow · Theo từ khoá)** (follow keywords)
+   - **🔁 Kênh để TRÍCH DẪN (trống = bỏ qua node)** (channels to QUOTE, empty = the node is skipped)
+
+3. Click <kbd>💾 Lưu</kbd> (*Save*). The tool reports **Đã lưu list kênh riêng cho N acc.** (*Saved personal lists for N accounts*). The **Kênh follow còn**, **Từ khoá** and **Kênh trích dẫn** columns update their counts.
+
+</Steps>
+
+How to write them:
+
+| List | How to write |
+| --- | --- |
+| Channels | One channel per line, as `@name`, `name` or `x.com/name`. |
+| Keywords | One keyword per line, or separated by commas. |
+
+**One account**: an empty box means **clear that list**. **Several accounts at once**: an empty box means **keep** each account's old list, while a box with text overwrites it for all selected accounts.
+
+<Aside type="tip">
+Give each account a different channel list so accounts do not all follow and quote exactly the same things. Followed channels are **removed automatically** from the list; watch the **Kênh follow còn** (*channels left to follow*) column to see how many remain.
+</Aside>
+
+<Aside type="caution">
+- **Chọn acc X trong bảng...**, **Chọn acc trong bảng rồi bấm ...** (select accounts in the table first): you ticked no account.
+- **Bỏ qua (không phải acc X): ...** (skipped, not X accounts) when saving the account list: that account is not in the X.com section so it was not added.
+- **Chưa có acc nào — bấm 👤 Chọn acc.** (no accounts yet) The table is empty.
+</Aside>

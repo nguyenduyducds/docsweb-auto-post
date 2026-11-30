@@ -1,0 +1,59 @@
+---
+title: NordVPN cho acc X
+description: Cài addon NordVPN vào profile acc X, đăng nhập, chọn quốc gia và bang để acc luôn vào X bằng IP riêng.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Nếu bạn có tài khoản NordVPN, nút **🛡 NordVPN** cài addon NordVPN vào profile của các acc X đã chọn, đăng nhập, nối vị trí bạn chọn và bật **Spoofing** + **Kill switch**. Sau đó mỗi lần đăng bài hay tương tác, tool **kiểm tra VPN đã nối** rồi mới vào x.com.
+
+<TutorialVideo id="auto-x-nordvpn" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Vào **📋 Quản lý acc**, bấm mục con **🐦 X.com**, tích chọn các acc cần cài.
+
+2. Bấm <kbd>🛡 NordVPN</kbd>. Hộp **🛡 Cài NordVPN + đăng nhập · N acc** mở ra, danh sách quốc gia tải mất vài giây.
+
+3. Điền **User NordVPN (email)** và **Pass NordVPN**. Tích **Hiện** nếu muốn xem mật khẩu đang gõ.
+
+4. Chọn **Quốc gia**. Chọn thêm **Bang / Khu vực** nếu muốn, để **(Mặc định NordVPN)** thì NordVPN tự chọn vị trí trong nước đó.
+
+5. Bấm <kbd>OK</kbd>. Việc chạy ở thanh **Tác vụ**, mỗi acc một dòng kết quả.
+
+6. Xong thì tóm tắt ghi dạng **Đã cài NordVPN cho a/N acc**, **Đã nối VPN + bật Spoofing + Kill switch: b/N acc. Vị trí: ...**
+
+</Steps>
+
+## Tuỳ chọn
+
+| Ô | Làm gì |
+| --- | --- |
+| **User NordVPN (email)**, **Pass NordVPN** | Một tài khoản NordVPN dùng chung cho mọi acc đã chọn. Tool nhớ lại cho lần sau. |
+| **Quốc gia** | Nước muốn nối. Nếu không tải được danh sách, ô hiện thông báo "chỉ có mặc định". |
+| **Bang / Khu vực** | Chỉ hiện khi nước đó có bang. Đổi nước thì ô này về **(Mặc định NordVPN)**. |
+| **Chỉ cài addon, không đăng nhập** | Chỉ cài addon vào profile, không cần User và Pass. Dùng khi bạn muốn tự đăng nhập tay. |
+| **Luồng** (ở hàng nút Quản lý acc) | Số acc cài cùng lúc. |
+
+Addon được tải từ addons.mozilla.org (bản đã ký), nên máy cần có mạng.
+
+## Đổi quốc gia cho acc
+
+Muốn đổi vị trí, bấm lại <kbd>🛡 NordVPN</kbd>, chọn quốc gia hoặc bang khác rồi <kbd>OK</kbd>. Bản đã nhớ trước đó được điền sẵn trong hộp.
+
+<Aside type="caution">
+Các thông báo hay gặp:
+- **Cần nhập cả User và Pass NordVPN (hoặc tích “Chỉ cài addon”).** Điền đủ hai ô, hoặc tích **Chỉ cài addon**.
+- **Không tải được thông tin NordVPN.** Không lấy được danh sách quốc gia, kiểm tra mạng rồi mở lại hộp.
+- **Không lấy được thông tin addon NordVPN từ AMO** hoặc **AMO không trả về link .xpi của NordVPN.** Không tải được addon, kiểm tra mạng rồi thử lại.
+- **VPN CHƯA NỐI** khi đăng bài hoặc tương tác: VPN chưa nối sau 150 giây nên tool **không vào X bằng IP thật**. Chạy lại <kbd>🛡 NordVPN</kbd> để chọn vị trí khác và kiểm tra tài khoản NordVPN.
+- Kết quả từng acc **sai user/pass NordVPN** hoặc **addon NordVPN chưa đăng nhập**: nhập lại tài khoản NordVPN.
+- **Acc đang chạy việc khác — đợi xong rồi chạy lại: ...** Chờ tác vụ kia xong.
+</Aside>
+
+<Aside type="note">
+Acc **không cài addon NordVPN** thì tool vào x.com bình thường, không kiểm tra VPN. Acc đã cài addon mà VPN chưa nối thì bài sẽ **không được đăng**, để tránh lộ IP thật.
+</Aside>

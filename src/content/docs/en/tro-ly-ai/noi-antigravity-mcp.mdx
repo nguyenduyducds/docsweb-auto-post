@@ -1,0 +1,69 @@
+---
+title: Connect Antigravity through the MCP port
+description: Let Antigravity control the tool remotely through an MCP port reachable only from this computer; one-click connect, change the token and know what it can do.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Besides the chat box inside the tool, you can let **Antigravity** (an AI assistant installed on your computer) control the tool through the **MCP port** (*Cổng MCP*). Antigravity calls the tool's functions: view reports, scan posts, send posts into group schedules, turn schedules on or off. It does **not** open profiles, does **not** post right away and does **not** delete schedules.
+
+<TutorialVideo id="tro-ly-ai-antigravity-mcp" />
+
+The MCP port is **OFF** by default, reachable only from **this computer**, and always needs a **token** (the port's password). The settings are in the **⚙ Cài đặt** (*Settings*) tab, in the **🤖 Cổng MCP (Antigravity điều khiển Quét bài)** card.
+
+## One-click connect
+
+<Steps>
+
+1. In the left sidebar click **⚙ Cài đặt**, and find the **🤖 Cổng MCP (Antigravity điều khiển Quét bài)** card.
+
+2. Click <kbd>🔗 Kết nối Antigravity (1 chạm)</kbd> (*Connect Antigravity, one touch*). The tool turns the port on and writes the configuration into Antigravity, keeping your other MCPs and backing up the old file (extension `.lvc-bak`).
+
+3. When done, the status line shows **● Đã ghi cấu hình — mở lại / làm mới MCP trong Antigravity** (*Configuration written, reopen or refresh MCP in Antigravity*). The tool also shows the configuration file path below.
+
+4. Reopen or refresh MCP in Antigravity. Fully quit Antigravity and open it again if it has not picked it up.
+
+5. Go back to the card and check that the **Cổng MCP đang bật** (*MCP port is on*) switch is on and the **● Đang chạy tại ...** (*Running at ...*) line is green.
+
+</Steps>
+
+You can also type `kết nối antigravity` in the **🤖 Trợ lí AI** chat (with a confirmation card); the tool does the same thing.
+
+## The buttons in the card
+
+| Button / field | What it does |
+| --- | --- |
+| <kbd>🔗 Kết nối lại Antigravity</kbd> (*Reconnect Antigravity*) | Shown instead of the button above once connected. Use it when Antigravity's configuration is reported as **outdated**. |
+| <kbd>Gỡ khỏi Antigravity</kbd> (*Remove from Antigravity*) | Removes the `lvc-auto-post` entry from Antigravity's configuration, leaving other MCPs. It asks for confirmation. |
+| **Cổng MCP đang bật** switch | Turn it off and Antigravity can no longer control the tool (the configuration inside Antigravity is kept). |
+| **Cấu hình thủ công / đổi token** (*Manual configuration / change token*) | Expandable while the port is on. It has **Cách 1 — qua địa chỉ (HTTP)** (way 1, by address) and **Cách 2 — qua lệnh (cần Python trên máy)** (way 2, by command, needs Python), with <kbd>📋 Chép cấu hình cách 1</kbd> and <kbd>📋 Chép cấu hình cách 2</kbd> (*copy configuration*). Use it when one-click cannot write, or you use another MCP app. |
+| <kbd>🔑 Đổi token</kbd> (*Change token*) | Creates a new token and the old one stops working. If you connected with one click, the tool writes the new token into Antigravity by itself. A hand-pasted configuration must be pasted again. |
+
+## What Antigravity can do
+
+| Task | Note |
+| --- | --- |
+| Daily report, schedules needing attention, error details | Same as the commands in the chat box, see [Reports and schedule monitoring](/en/tro-ly-ai/bao-cao-giam-sat/). |
+| View Facebook accounts, group schedules, the post table, task progress | Read only. |
+| Scan Facebook group posts, scan videos with yt-dlp | Runs in the background and returns a task code. |
+| Send posts into group schedules, delete rows from the post table | Changes data. |
+| Turn group schedules on or off, start or stop Facebook interaction | Controls schedules. |
+
+The tool also sends Antigravity default instructions: only **monitor and report**, do not turn schedules on or off, send posts, scan posts or delete posts unless you ask, and answer briefly to save tokens.
+
+<Aside type="tip">
+Antigravity **does not run by itself at fixed times**. You type commands to it, or use Antigravity's own timer feature if your version has one.
+</Aside>
+
+<Aside type="caution">
+Common messages:
+- **Không bật được cổng MCP.** (could not turn on the MCP port) The port is held by another program or an error occurred; the **● Chưa chạy:** (*Not running:*) line gives the reason.
+- **Không ghi được: ...** (could not write) The Antigravity configuration file could not be written, for example because it has comments and is not valid JSON. The tool **will not overwrite it**, so use **Cấu hình thủ công**.
+- **● Cấu hình bên Antigravity đã cũ — bấm Kết nối lại.** (Antigravity's configuration is outdated, click Reconnect) The token or port changed.
+- **Antigravity chưa có mục lvc-auto-post để gỡ.** (Antigravity has no lvc-auto-post entry to remove) It was never connected.
+</Aside>
+
+<Aside type="danger">
+The token is the port's password. Do not send it to anyone and do not screenshot the **Cấu hình thủ công** part, because the address contains the token.
+</Aside>

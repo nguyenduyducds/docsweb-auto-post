@@ -1,0 +1,84 @@
+---
+title: Auto đăng nhóm Facebook
+description: Đăng video, ảnh có tiêu đề hoặc bài chữ vào nhóm Facebook theo giờ, nhận diện nhóm, chọn cách thêm nội dung và xử lý khi bị chặn spam.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Trang nhóm đăng **video, ảnh hoặc bài chỉ có chữ** vào một nhóm Facebook theo giờ bạn hẹn. Tool đăng thẳng trên trang của nhóm (không qua Business Suite) bằng acc **đã tham gia nhóm**.
+
+<TutorialVideo id="auto-dang-nhom" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Vào **👥 Auto đăng nhóm**, ở tab **Mặc định - Nhóm** bấm <kbd>➕ Thêm nhóm</kbd>, đặt tên, bấm <kbd>Thêm</kbd>. Bảng cấu hình mở ra ở bước **3. Nội dung**.
+
+2. Bước **1. Tài khoản đăng**: bấm <kbd>👤 Quản lý acc</kbd> → <kbd>➕ Thêm acc</kbd>, tích acc **đã tham gia nhóm**, bấm <kbd>Lưu danh sách acc</kbd>. Chi tiết ở bài [Acc đăng bài & luân phiên](/auto-dang/acc-luan-phien/).
+
+3. Bước **2. Nơi đăng: nhóm**: dán link nhóm vào ô **Đăng lên nhóm** (ví dụ `https://www.facebook.com/groups/ten-nhom`).
+
+4. Bấm <kbd>🔍 Nhận diện</kbd>. Chờ ô **Tên nhóm** hiện tên nhóm. Muốn kiểm tra bằng mắt thì bấm <kbd>🌐 Mở nhóm</kbd> (mở nhóm bằng acc của trang).
+
+5. Bước **3. Nội dung**: chọn **Cách thêm nội dung** và thêm bài (xem bảng dưới).
+
+6. Bước **4. Lịch & tương tác**: đặt giờ đăng ở dòng **Đặt lịch**. Xem [Mốc giờ](/auto-dang/moc-gio/).
+
+7. Bấm <kbd>💾 Lưu cấu hình</kbd>, rồi <kbd>▶ Đăng thử 1 bài</kbd>. Dòng `ĐÃ ĐĂNG …` trong **5. Nhật ký** là đạt.
+
+8. Bấm <kbd>▶ Bật tự động đăng</kbd>.
+
+</Steps>
+
+## Ba cách thêm nội dung
+
+Ô **Cách thêm nội dung** ở bước **3** (mặc định **🖼 Ảnh có tiêu đề**). Đổi cách không làm mất các bài đã thêm.
+
+| Cách | Mô tả |
+| --- | --- |
+| **🎬 Đăng video** | Video kèm tiêu đề riêng, hoặc quét tự động cả thư mục video. |
+| **🖼 Ảnh có tiêu đề** | Bài ảnh hoặc chỉ văn bản. Có **hàng đợi Bài chờ đăng** để thêm, xào AI, tạo lại ảnh. Xem [Hàng đợi bài chờ đăng](/auto-dang/hang-doi-bai/). |
+| **✨ AI viết content (Gemini Cookie)** | Gửi ảnh và kịch bản, Gemini viết bài rồi đưa vào hàng đợi. Xem [AI Sáng tạo Content](/auto-dang/ai-sang-tao-noi-dung/). |
+
+### Cách 🎬 Đăng video
+
+- **Thêm lẻ**: gõ tiêu đề vào ô **Nhập tiêu đề / nội dung bài viết kèm theo video...**, bấm <kbd>📁 Chọn video...</kbd> (chọn được nhiều), rồi bấm <kbd>➕ Thêm video có tiêu đề</kbd> để đưa vào hàng đợi, hoặc <kbd>⚡ Đăng ngay 1 video</kbd> để đăng ngay video đầu tiên đã chọn.
+- **Quét thư mục**: điền **Thư mục video** (hoặc <kbd>📁 Chọn…</kbd>, <kbd>📂 Mở</kbd>). Đến giờ tool lấy lần lượt từng file trong thư mục.
+
+Các ô thêm của cách này:
+
+| Ô | Làm gì |
+| --- | --- |
+| **Tiêu đề video** | Nội dung chung cho video trong thư mục. Hỗ trợ mẫu xoay `{a\|b}`. |
+| **Lấy tên file làm tiêu đề** | Không tích thì video không có `.txt` riêng sẽ đăng **không có chữ**. Tích thì lấy tên file. Có thể làm sạch hoặc nhờ AI viết lại, xem [Tiêu đề & caption (có AI)](/auto-dang/tieu-de/). |
+| **Video dài hơn … giây thì bỏ qua** | `0` là không giới hạn. |
+| **Đăng xong xoá video khỏi thư mục** | Đăng được thì xoá file khỏi thư mục (và `.txt` đi kèm). |
+
+<Aside type="note">
+Tool lấy bài từ hai nơi theo thứ tự: **Thư mục bài chờ đăng** (hàng đợi) trước, rồi **Thư mục video**. Cả hai đều tự nhận diện từng file là video, ảnh hay chữ (`.txt`). File `.txt` **cùng tên** với video hoặc ảnh là **caption** của bài đó, không phải bài chữ riêng. Bài đăng theo **tên file** như Windows Explorer (`2` đứng trước `10`).
+</Aside>
+
+## Tuỳ chọn riêng của nhóm
+
+| Ô / nút | Làm gì |
+| --- | --- |
+| **Đăng lên nhóm** | Link (hoặc ID) nhóm. Đổi sang nhóm khác thì tên nhóm cũ bị xoá, bấm **Nhận diện** lại. |
+| <kbd>🔍 Nhận diện</kbd> | Hỏi Facebook tên nhóm bằng acc đầu danh sách. Cần acc đã chọn. |
+| **Bị chặn spam → nghỉ … ngày** | Số ngày acc nghỉ khi Facebook chặn vì đăng nhiều (mặc định 3 ngày). |
+| **🤝 Tương tác trước khi đăng** | Xem [Bảng điều khiển một trang](/auto-dang/bang-dieu-khien/). |
+
+## Khi Facebook chặn vì spam hoặc acc chưa vào nhóm
+
+<Aside type="caution">
+Khi nhóm báo hạn chế tần suất đăng (spam), nhật ký ghi `ACC … BỊ FACEBOOK CHẶN VÌ SPAM — TẠM DỪNG N ngày, sẽ đăng lại lúc …. Bài này CHƯA lên, video giữ nguyên.` Acc đó nghỉ đúng **số ngày** bạn đặt rồi tự đăng lại, bài và video không mất. Nếu trang chỉ có một acc, trạng thái trang hiện `⏳ Bị giới hạn đăng — đăng lại lúc …`.
+</Aside>
+
+<Aside type="caution">
+Nếu acc chưa là thành viên nhóm, tool tự bấm **Tham gia nhóm**. Nhóm cần quản trị viên duyệt thì báo `ACC CHƯA VÀO NHÓM — đã tự bấm 'Tham gia nhóm' nhưng nhóm CẦN DUYỆT; chờ nhóm duyệt rồi tool sẽ đăng ở lượt sau.` Hãy cho acc vào nhóm trước khi bật trang.
+</Aside>
+
+<Aside type="tip">
+Đăng nhiều nhóm bằng nhiều acc: tạo trang hàng loạt bằng <kbd>👤 Acc đăng bài</kbd> (mỗi acc một trang, điền sẵn **Link nhóm Facebook đích**), rồi dùng **🕒 Tạo giờ đăng bài** để giãn giờ giữa các trang. Xem [Acc đăng bài & luân phiên](/auto-dang/acc-luan-phien/) và [Mốc giờ](/auto-dang/moc-gio/).
+</Aside>

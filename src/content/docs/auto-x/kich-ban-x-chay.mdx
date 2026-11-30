@@ -1,0 +1,73 @@
+---
+title: Chạy kịch bản X
+description: Chạy hoặc chạy thử Kịch bản X cho nhiều acc, đặt số luồng, lặp lại sau N phút và đọc bảng kết quả từng acc.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Khi đã có mẫu, acc và list kênh, bạn chạy cho tất cả acc trong bảng. Mỗi acc mở **một lần** Firefox riêng, chạy lần lượt các node của mẫu mình rồi đóng trình duyệt.
+
+<TutorialVideo id="auto-x-kich-ban-chay" />
+
+Chuẩn bị trước: [mẫu và node](/auto-x/kich-ban-x-mau-node/), [acc và list kênh](/auto-x/kich-ban-x-acc-list/), và acc đã [đăng nhập X](/auto-x/dang-nhap-cookie-x/).
+
+## Làm từng bước
+
+<Steps>
+
+1. Ở thanh bên trái bấm **🤝 Tương tác**, rồi mục con **𝕏 X.com**.
+
+2. Đặt ô **Luồng**: số acc chạy cùng lúc (từ 1 đến 20, mặc định 1).
+
+3. Ô **Lặp lại sau ... phút**: để **0** nếu chỉ chạy một vòng. Gõ số phút nếu muốn chạy lặp.
+
+4. (Nên làm lần đầu) Tích **Chạy thử**: tool làm hết nhưng **không bấm Đăng** và **không xoá** kênh khỏi list follow.
+
+5. Bấm <kbd>▶ Chạy</kbd>. Hộp hỏi ghi **Chạy kịch bản X cho N acc (L luồng)**, thêm **— CHẠY THỬ ...** nếu bạn tích chạy thử, và dòng **Lặp lại sau mỗi N phút cho tới khi bấm Dừng.** nếu có đặt lặp. Bấm xác nhận.
+
+6. Theo dõi trong bảng và ở thanh **Tác vụ** phía dưới. Cột **Trạng thái** đổi từ **chờ** sang **đang chạy**, rồi **xong**.
+
+7. Muốn dừng, bấm <kbd>⏹ Dừng</kbd>. Acc đang chạy dừng ở node hiện tại.
+
+</Steps>
+
+Khi đang chạy nút <kbd>▶ Chạy</kbd> bị khoá, góc phải hiện **Đang chạy…**. Đang chờ vòng kế thì hiện **⏳ Vòng kế sau m:ss**, bấm <kbd>⏹ Dừng</kbd> trong lúc chờ là huỷ vòng kế.
+
+## Đọc bảng kết quả
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| **UID acc**, **Mẫu** | Acc và mẫu nó đang dùng. |
+| **Node đang chạy** | Ví dụ `2. ➕ Follow kênh — follow @ten (1/5)`. |
+| **Lướt (xem·♥·💬·▶)** | Số bài đã xem, tim, bình luận, video. |
+| **Follow**, **Trích dẫn** | Số kênh đã follow, số bài đã trích dẫn. |
+| **Kênh follow còn**, **Từ khoá**, **Kênh trích dẫn** | Số mục còn trong list riêng của acc (`—` là rỗng). |
+| **Trạng thái** | Kết quả của acc. |
+
+Khung **Nhật ký** bên phải ghi các dòng mới nhất của kịch bản. Bấm **Kết quả** ở thanh **Tác vụ** để xem chi tiết từng acc.
+
+## Ý nghĩa trạng thái
+
+| Trạng thái | Nghĩa và cách xử lý |
+| --- | --- |
+| **xong** | Chạy trọn mẫu. Có thể kèm **(dừng giữa chừng)** hoặc **— chạy thử**. |
+| **⛔ VPN chưa nối — KHÔNG chạy** | Acc có NordVPN nhưng VPN chưa nối, tool không vào X bằng IP thật. Xem [NordVPN cho acc X](/auto-x/nordvpn/). |
+| **⛔ acc đã đăng xuất x.com** | Tool đã thử nạp lại cookie đã lưu một lần mà vẫn không vào được. [Đăng nhập lại](/auto-x/dang-nhap-cookie-x/). |
+| **⛔ acc bị X khoá/treo** | Acc bị X khoá, xử lý trên X. |
+| **⛔ trình duyệt bị đóng giữa chừng** | Ai đó đóng Firefox của acc khi đang chạy. Chạy lại. |
+| **⛔ mẫu không có node nào đang bật** | Bật ít nhất một node trong mẫu. |
+| **bận việc khác** | Acc đang bận tác vụ khác, vòng này bỏ qua acc. |
+| **đã dừng** | Bạn bấm Dừng trước khi tới lượt acc. |
+
+<Aside type="caution">
+Thông báo hay gặp khi bấm chạy:
+- **Chọn ít nhất một acc X.** Bảng chưa có acc nào.
+- **Kịch bản X đang chạy — bấm Dừng trước khi chạy lại.** Chờ vòng hiện tại xong hoặc bấm Dừng.
+- **Acc đang chạy việc khác — đợi xong rồi chạy lại: ...** Một acc trong bảng đang bận.
+- Dòng nhật ký **acc chưa có list kênh trích dẫn — bỏ qua node**: acc chưa có list ở ô **🔁 Kênh để TRÍCH DẪN**.
+</Aside>
+
+<Aside type="tip">
+Muốn chạy đều đặn cả ngày, đặt **Lặp lại sau** là số phút nghỉ giữa hai vòng và để tool mở. Hãy cho acc nghỉ đủ lâu giữa các vòng để hoạt động trông tự nhiên.
+</Aside>

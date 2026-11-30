@@ -1,0 +1,63 @@
+---
+title: Shutdown timer
+description: Set a time for Windows to turn the computer off after the tool finishes its work, see how long is left and cancel the schedule when needed.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+To let the tool run overnight and then have the computer turn off, set a timer in the **⏻ Hẹn giờ tắt máy** (*Shutdown timer*) card. The countdown and the shutdown are done by **Windows**, so the computer still turns off on time even if you have closed the tool.
+
+<TutorialVideo id="cai-dat-hen-tat-may" />
+
+## Step by step
+
+<Steps>
+
+1. Click **⚙ Cài đặt** (*Settings*), choose the group **🖥 Windows & tắt máy** (*Windows & shutdown*), and find the **⏻ Hẹn giờ tắt máy** card.
+
+2. Choose how to set it with the two buttons:
+   - **Sau (phút)** (*After (minutes)*): shut down after that many minutes from now. The input box defaults to `60`.
+   - **Lúc giờ (HH:MM)** (*At time*): shut down at an exact time of day. The input box defaults to `23:00`.
+
+3. Type the minutes or the time in the box **Sau (phút):** or **Tắt lúc (HH:MM):**. The small line under the box updates at once, for example **→ Sẽ tắt lúc 23:00 (còn 95 phút 10 giây).** (*Will shut down at 23:00, 95 minutes 10 seconds left*). Check that this time is what you want.
+
+4. Click <kbd>✅ Đặt lịch tắt máy</kbd> (*Set shutdown schedule*).
+
+5. A confirmation box appears: *"Đặt lịch TẮT MÁY lúc … (còn … phút nữa)? Máy sẽ tắt kể cả khi đã đóng tool và kể cả khi còn ứng dụng khác đang mở (ép đóng — hãy LƯU công việc trước)."* (*Set a SHUTDOWN at …? The computer will shut down even if the tool is closed and even if other apps are open (forced close, SAVE your work first).*) Save your other work, then click <kbd>Đồng ý</kbd>. Click <kbd>Huỷ bỏ</kbd> if you are not ready.
+
+6. The message **Đã hẹn tắt máy lúc HH:MM.** (*Shutdown scheduled for HH:MM*) appears. The status line at the top of the card changes to **Đang hẹn tắt lúc HH:MM (còn N′).** and the top bar of the tool shows the label **⏻ Tắt máy HH:MM (còn N′)**. That is how you know it is set.
+
+</Steps>
+
+## Cancel the schedule
+
+Click <kbd>✖ Huỷ lịch</kbd> (*Cancel schedule*) in this card, or click the **⏻ Tắt máy …** label in the top bar to open Settings, choose the group **🖥 Windows & tắt máy**, then click <kbd>✖ Huỷ lịch</kbd>. The message **Đã huỷ lịch tắt máy.** (*Shutdown schedule cancelled*) appears and the status line returns to **Chưa hẹn lịch nào.** (*No schedule yet*).
+
+## Options
+
+| Field / button | What it does | Default and notes |
+| --- | --- | --- |
+| **Sau (phút)** | Shut down after N minutes. Must be a whole number. | The input box is `60`. |
+| **Lúc giờ (HH:MM)** | Shut down at an exact time. Accepts `23:00`, `2300`, `23h00`, `23.00`. | The input box is `23:00`. If that time has already passed today, it counts as **tomorrow**. |
+| Preview line | Tells you what time the computer will shut down and how long is left. | Red text means the time you typed is not valid yet. |
+| <kbd>✅ Đặt lịch tắt máy</kbd> | Asks for confirmation, then sets the schedule with Windows. | Clicking twice in a row still sets it only once. |
+| <kbd>✖ Huỷ lịch</kbd> | Cancels the waiting shutdown schedule. | Clicking when there is no schedule does no harm. |
+
+<Aside type="danger" title="A forced shutdown that does not wait for you to save">
+When the time comes, Windows **force-closes every open application** and then shuts down, even applications with unsaved changes. Save all your other work before setting the schedule.
+</Aside>
+
+<Aside type="caution" title="The top-bar label only shows while the tool is open">
+If you close the tool and open it again, the **⏻ Tắt máy …** label and the status line may no longer show, **but the Windows schedule is still there**. To be sure it is gone, click <kbd>✖ Huỷ lịch</kbd>.
+</Aside>
+
+## Common errors
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| Số phút phải là số nguyên (ví dụ: 30). | The **Sau (phút)** box is not a whole number. | Type a whole number such as `30`. |
+| Giờ không hợp lệ: … Hãy nhập dạng HH:MM. | The time was typed in the wrong format. | Type it again like `23:00`. |
+| Giờ không hợp lệ: … Giờ 0-23, phút 0-59. | The hour or minute is out of range. | Hours 0 to 23, minutes 0 to 59. |
+| Giờ hẹn phải ở tương lai. | You set 0 minutes (or a negative number). | Enter a number of minutes greater than 0. |
+| Không gọi được lệnh tắt máy: … / Không đặt được lịch tắt máy. | Windows did not accept the command. | Try again. If it persists, send the exact message to support. |

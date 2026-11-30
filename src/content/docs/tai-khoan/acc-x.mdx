@@ -1,0 +1,116 @@
+---
+title: Acc X.com
+description: Thêm và đăng nhập acc X (Twitter) bằng cookie hoặc bằng Google, kiểm tra cookie X và cài NordVPN cho acc X.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Acc X được quản lý ngay trong tab **📋 Quản lý acc**, ở tab con **🐦 X.com (N tk)**. Cách chọn acc, mở, đóng, đổi proxy, nhóm, copy… **giống hệt acc Facebook**. Bài này chỉ nói những chỗ **khác**.
+
+{/* ANH:BEGIN */}
+![Tab con X.com với các nút Nạp cookie, Đăng nhập Cookie, Đăng nhập Google và NordVPN](../../../assets/shots/tk-tab-x.png)
+{/* ANH:END */}
+
+## Tab X.com khác gì tab Facebook
+
+- Các nút chỉ dành cho Facebook (**Đăng nhập cookie**, **Đăng nhập Web**, **Check Tài Khoản**, **Lấy thông tin**, **Lấy Cookie**, **Lấy Token**, **Bật chuyên nghiệp**) **bị ẩn**.
+- Có thêm các nút riêng của X ở hàng nút thứ nhất: <kbd>🔑 Nạp cookie</kbd>, <kbd>🍪 Đăng nhập Cookie</kbd>, <kbd>🟢 Đăng nhập Google</kbd>, <kbd>🛡 NordVPN</kbd>, ô chọn <kbd>Cookie ▾</kbd> và ô **Luồng** riêng của X (1 đến 8, mặc định 2).
+- Bấm **▶ Mở** thì Firefox của acc mở thẳng x.com.
+
+## Thông tin của acc X nằm ở cột nào
+
+Bảng dùng chung các cột với Facebook, nên acc X được xếp như sau:
+
+| Thông tin của acc X | Cột / ô trong bảng |
+| --- | --- |
+| User X | **ID acc** |
+| Mật khẩu X | **Mật khẩu FB** |
+| Gmail dùng để đăng nhập bằng Google | **Mail khôi phục** |
+| Mật khẩu Gmail | **Pass mail khôi phục** |
+| Mail khôi phục của Gmail | **Mail KP của mail KP** (trong hộp sửa) |
+| 2FA của Gmail | **2FA** |
+| Cookie X | **Cookie** |
+
+## Thêm acc X
+
+Dùng nút <kbd>Nhập hàng loạt</kbd> ở tab **🐦 X.com** (xem [Thêm acc hàng loạt](/tai-khoan/nhap-hang-loat/)), hoặc nút vàng **Tạo profile** với **Nền tảng** là **X.com**, hoặc dán cookie (xem bên dưới). Dạng một dòng:
+
+```text
+user_x|pass_x|email@vidu.com|matkhau_gmail|MA2FA
+```
+
+User có hay không có dấu `@` ở đầu đều được.
+
+## Đăng nhập bằng cookie X
+
+<Steps>
+
+1. Bấm <kbd>🍪 Đăng nhập Cookie</kbd> (hoặc ô chọn **Cookie ▾**, **🍪 Đăng nhập bằng cookie X…**). Hộp **🍪 Đăng nhập X.com bằng Cookie** mở ra.
+
+2. Nếu bạn đang chọn acc X, hộp ghi **Đang chọn N acc X (a/N acc đã có cookie)**. Muốn tạo một acc X **mới** từ cookie, tích ô **Cookie này là của acc X riêng mới (tạo acc mới, không ghi đè vào acc đang chọn)**. Không chọn acc nào thì hộp tự ở chế độ tạo acc mới.
+
+3. (Tuỳ chọn) Gõ **Tên / User acc X mới**. Để trống thì tool tự lấy UID từ cookie.
+
+4. Dán cookie vào ô lớn. Nhận các dạng: file Netscape (`.x.com TRUE …`), JSON, chuỗi `auth_token=…; ct0=…`, mã `auth_token` 40 ký tự, hoặc nhiều dòng `user_x|cookie`.
+
+5. Chọn nút ở chân hộp:
+   - <kbd>🍪 Đăng nhập & Xác minh Cookie</kbd>: nạp cookie, mở x.com/home kiểm tra phiên còn sống, rồi lấy đủ cookie tươi (auth_token, ct0, twid) lưu vào acc.
+   - <kbd>🔑 Nạp & Mở trình duyệt</kbd>: nạp cookie rồi mở x.com/home để bạn dùng tay.
+
+6. Chờ tác vụ xong. Kết quả ghi, ví dụ **Đăng nhập cookie X: 3/3 acc vào (Live), đã lưu cookie tươi.**
+
+</Steps>
+
+Ô **Giữ trình duyệt Firefox mở sau khi xác minh đăng nhập Cookie**: tích thì Firefox không bị đóng sau khi xác minh.
+
+Acc X đã có cookie lưu thì không cần dán lại: tích acc rồi chuột phải, **🔑 Đăng nhập với cookie** (tool xác minh bằng cookie đã lưu). Chưa có cookie thì hộp dán cookie tự mở.
+
+<Aside type="caution" title="Lỗi hay gặp khi dán cookie X">
+- *"Cookie dán vào thiếu auth_token của X.com — hãy copy đủ toàn bộ cookie (phải có dòng auth_token)."* Cookie thiếu phần quan trọng nhất. Copy lại đủ.
+- *"Các dòng cookie dán vào đều thiếu auth_token của X.com."* Giống trên, khi dán nhiều dòng.
+- *"Không nhận diện được dòng user|cookie hợp lệ nào."* Dán dạng `user_x|cookie` mà không dòng nào đúng.
+- *"Cookie X không hợp lệ: …"* hoặc *"Không đọc được cookie X nào từ dữ liệu đã dán."* Cookie hỏng hoặc sai dạng.
+- *"Các acc đã chọn chưa lưu cookie X. Hãy dán cookie X vào hộp thoại rồi bấm Đăng nhập."*
+</Aside>
+
+## Nạp cookie đã lưu
+
+<kbd>🔑 Nạp cookie</kbd> nạp cookie X đã lưu vào profile rồi mở x.com/home, không kiểm tra thêm. Tool hỏi: *"Nạp cookie X đã lưu vào profile của N acc rồi mở x.com/home? Trình duyệt đang mở của các acc này sẽ bị đóng để ghi cookie. Acc chưa lưu cookie sẽ bị bỏ qua."* Xong ghi **X.com: nạp cookie + mở k/N acc.**
+
+## Đăng nhập bằng Google
+
+Dành cho acc đăng ký X bằng tài khoản Google. Acc cần có **Gmail** (cột **Mail khôi phục**) và **mật khẩu Gmail** (cột **Pass mail khôi phục**), thêm 2FA Gmail nếu có.
+
+<Steps>
+
+1. Tích acc X, bấm <kbd>🟢 Đăng nhập Google</kbd>.
+
+2. Tool hỏi *"Đăng nhập X bằng Google cho N acc? Mở Firefox → x.com → "Đăng nhập bằng Google" → điền Gmail / Pass Gmail / 2FA, rồi lưu cookie X mới vào acc. Acc thiếu Gmail hoặc Pass Gmail sẽ bị bỏ qua."* Bấm **Đồng ý**.
+
+3. Chờ tác vụ xong. Kết quả ghi, ví dụ **Đăng nhập Google: 2/3 acc vào, đã lưu cookie X.**
+
+</Steps>
+
+Không acc nào đủ thông tin thì tool báo *"Các acc đã chọn chưa có Gmail hoặc Pass Gmail. Nhập ở cột Gmail / Pass Gmail rồi thử lại."*
+
+## Kiểm tra và lưu cookie X
+
+Ô chọn **Cookie ▾** có hai mục:
+
+| Mục | Làm gì |
+| --- | --- |
+| **🔍 Check cookie X đã lưu** | Chỉ đọc cookie đã lưu, **không ra mạng**, xem acc có `auth_token` chưa. Hộp **Check cookie X** liệt kê từng acc, ví dụ *"… 12 cookie x.com/twitter.com — có auth_token"*, hoặc *"THIẾU auth_token"*, *"chưa có cookie"*. Hộp ghi rõ: không kiểm tra acc còn sống hay không. |
+| **💾 Lưu cookie từ profile vào acc** | Đọc cookie đang sống trong Firefox của acc ghi vào bảng. Tool hỏi trước vì cookie cũ bị thay. Acc chưa đăng nhập trong profile thì giữ nguyên cookie cũ. Xong ghi **Đã lưu cookie của k/n acc.** |
+
+## NordVPN cho acc X
+
+<kbd>🛡 NordVPN</kbd> cài addon NordVPN vào profile, đăng nhập và nối đúng vị trí. Hộp **🛡 Cài NordVPN + đăng nhập · N acc** có: **User NordVPN (email)**, **Pass NordVPN**, **Quốc gia**, **Bang / Khu vực** (không chọn thì NordVPN tự chọn), và ô **Chỉ cài addon, không đăng nhập**. Một tài khoản NordVPN dùng chung cho các acc đã chọn. Quên User hoặc Pass: *"Cần nhập cả User và Pass NordVPN (hoặc tích “Chỉ cài addon”)."*
+
+## Thông báo chung của tab X
+
+<Aside type="caution">
+- **Hãy chọn ít nhất một acc X.com trong bảng.** Chưa tích acc.
+- **Chỉ dùng cho acc X.com — hãy bỏ chọn: …** Bạn chọn lẫn acc Facebook.
+- **Acc đang chạy việc khác — đợi xong rồi chạy lại: …** Acc đang bận, xem [Thanh tác vụ](/tai-khoan/tac-vu/).
+- Nút chỉ của Facebook bấm lên acc X sẽ báo *"… chỉ dùng cho acc Facebook — hãy bỏ chọn: …"*.
+</Aside>

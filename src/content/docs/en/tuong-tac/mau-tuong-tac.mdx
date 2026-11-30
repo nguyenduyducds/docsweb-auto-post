@@ -1,0 +1,68 @@
+---
+title: Interaction templates
+description: Save a set of interaction settings in the form "X minutes · Y likes · Z videos", apply it quickly when running and delete templates you no longer use.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+An **interaction template** is a named set of settings in the form **X phút · Y like · Z video** (*X minutes · Y likes · Z videos*). Instead of retyping every field each time, pick a template and click one button.
+
+<TutorialVideo id="tuong-tac-mau" />
+
+Templates are in the **🤝 Tương tác** tab, **📘 Facebook** sub-tab, on the **Mẫu tương tác** row. The tool ships with three default templates:
+
+- **1 phút · 1 like · 10 video**
+- **3 phút · 3 like · 20 video**
+- **5 phút · 5 like · 10 video**
+
+## Apply a template
+
+<Steps>
+
+1. Open **🤝 Tương tác** → **📘 Facebook**.
+
+2. In the **Mẫu tương tác** box pick a template from the list.
+
+3. Click <kbd>✓ Áp dụng</kbd> (*Apply*). The tool reports **Đã áp mẫu '...'.** (*Template applied*) and pre-fills **Số video muốn xem**, **Số like** and **Giới hạn tương tác 1 acc**.
+
+4. Click <kbd>▶ Bắt đầu</kbd> as usual. See [Facebook interaction](/en/tuong-tac/tuong-tac-facebook/).
+
+</Steps>
+
+A template converts like this: its number of minutes times 60 becomes seconds, filled into **both** the **Giới hạn từ** (from) and **đến** (to) fields. For example a 3 minute template gives a limit of 180 to 180 seconds.
+
+## Save your own template
+
+<Steps>
+
+1. Adjust **Số video muốn xem**, **Số like** and **Giới hạn tương tác 1 acc ... đến ... giây** as you like.
+
+2. Click <kbd>💾 Lưu mẫu</kbd> (*Save template*). The **Lưu mẫu tương tác** box appears, and the **Tên mẫu:** (*Template name*) field is pre-filled with a suggestion based on your numbers, for example `5 phút · 5 like · 10 video`.
+
+3. Edit the name if you want and click <kbd>OK</kbd>. The tool reports **Đã lưu mẫu '...'.** (*Template saved*) and the template is selected in the **Mẫu tương tác** box.
+
+</Steps>
+
+The template's minutes come from the **Giới hạn ... đến** box (divided by 60, rounded, at least 1 minute). Saving under an existing name replaces the old template.
+
+## Delete a template
+
+Pick the template in **Mẫu tương tác**, click <kbd>🗑 Xoá mẫu</kbd> (*Delete template*) and confirm **Xoá mẫu tương tác '...'?**. The tool reports **Đã xoá mẫu '...'.** (*Template deleted*).
+
+## Attach a template to a posting schedule
+
+Templates are shared with the Auto posting pages. In a page's settings panel, the **Lịch & tương tác** step has a **🤝 Tương tác trước khi đăng** (*Interact before posting*) box: pick a template so the account interacts first and posts afterwards, or leave **Tắt (không tương tác)** (*Off, no interaction*). The step's summary line reads **tương tác: template name** or **không tương tác** (*no interaction*).
+
+{/* CẦN XÁC NHẬN: với trang Auto đăng X, bộ đăng X (ui/react_api/_uploader.py, _wire_uploader_x) không gọi tương tác trước khi đăng; chỉ trang Facebook gọi. Bài này vì vậy chỉ nói gắn mẫu cho trang Facebook. */}
+
+The interaction happens **before the page's own job** and **does not use the delay**. The log line looks like **tương tác trước (template name): xem N video, like M, ≤P phút...** (*interaction first: watch N videos, like M, up to P minutes*).
+
+<Aside type="caution">
+- **Chưa đặt tên mẫu.** (no template name) You clicked OK while **Tên mẫu** was empty.
+- **Không còn mẫu tương tác '...' (xem tab Tương tác).** (the template no longer exists) The template attached to the page was deleted. Pick another template or choose **Tắt**.
+</Aside>
+
+<Aside type="tip">
+For a gentle template choose few videos, few likes and a short limit. New accounts should start with **1 phút · 1 like · 10 video** and increase gradually.
+</Aside>

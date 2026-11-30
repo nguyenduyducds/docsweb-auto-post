@@ -1,0 +1,86 @@
+---
+title: Log in X accounts
+description: Log in X accounts with a cookie (paste auth_token or the whole cookie set) or with Google, and check or save the cookie.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+To post or interact on X, the account must be **logged in to x.com** inside its profile. The most reliable way is a **cookie**: the tool loads the cookie into the account's Firefox profile, opens x.com/home, checks that the session is alive and then **saves the fresh cookie**.
+
+<TutorialVideo id="auto-x-dang-nhap-cookie" />
+
+The buttons below are in the **📋 Quản lý acc** tab, **🐦 X.com** sub-tab. Every action needs you to **tick the accounts first** in the table.
+
+## Log in with a cookie
+
+<Steps>
+
+1. Go to **📋 Quản lý acc** and click the **🐦 X.com** sub-tab.
+
+2. Tick the accounts to log in. To create a new account from a cookie, do not tick any.
+
+3. Click <kbd>🍪 Đăng nhập Cookie</kbd> (*Log in with Cookie*). The **🍪 Đăng nhập X.com bằng Cookie** box opens.
+
+4. Paste the cookie into **Dán Cookie X** (*Paste X Cookie*). These forms are accepted:
+   - The whole cookie set in Netscape format (lines starting `.x.com TRUE ...`) or JSON.
+   - A `auth_token=...; ct0=...` string.
+   - Just the `auth_token` code of 40 characters.
+   - Several accounts: one `user_x | cookie_x` per line, or one separate cookie per line.
+
+5. Choose what to do:
+   - <kbd>🍪 Đăng nhập & Xác minh Cookie</kbd> (*Log in and verify cookie*): the tool opens x.com/home, checks the session is alive, takes the full fresh cookie (`auth_token`, `ct0`, `twid`), saves it to the account and closes Firefox.
+   - <kbd>🔑 Nạp & Mở trình duyệt</kbd> (*Load and open browser*): only loads the cookie, opens x.com/home and **keeps the browser open** for you to use by hand.
+
+6. Watch the **Tác vụ** (*Tasks*) bar at the bottom. When done the summary reads **Đăng nhập cookie X: N/M acc vào (Live), đã lưu cookie tươi.** (*N of M accounts in, fresh cookie saved*).
+
+</Steps>
+
+## Options in the cookie box
+
+| Field / button | What it does |
+| --- | --- |
+| **Đang chọn N acc X (a/N acc đã có cookie)** line | Shows the selected accounts and how many already have a saved cookie. |
+| **Cookie này là của acc X riêng mới** (*This cookie belongs to a new, separate X account*) | When ticked it creates a new account and **does not overwrite** the selected ones. It is on by default if no account is selected. |
+| **Tên / User acc X mới** (*New X account name*) | A name for the new account. Leave blank and the tool uses `twid` or `auth_token` from the cookie. |
+| **Giữ trình duyệt Firefox mở sau khi xác minh đăng nhập Cookie** (*Keep Firefox open after verifying*) | Tick it if you do not want Firefox to close after verification. |
+
+## Buttons to load, check and save cookies
+
+| Button | What it does |
+| --- | --- |
+| <kbd>🔑 Nạp cookie</kbd> (*Load cookie*) | Loads the **already saved** cookie into the profile and opens x.com/home. The account's open Firefox is closed. Accounts with no saved cookie are skipped. |
+| **Cookie ▾** → **🔍 Check cookie X đã lưu** | Reads the saved cookie and reports which accounts have `auth_token`. Read only: it does **not** check whether the account is alive. Click <kbd>Chép</kbd> (*Copy*) to copy the result. |
+| **Cookie ▾** → **💾 Lưu cookie từ profile vào acc** (*Save cookie from profile into account*) | Writes the cookie currently in the profile back into the account (the old one is replaced). Accounts not logged in inside the profile are left as they were. |
+| **Luồng** (*Threads*) | Number of accounts run at once (1 to 8) for loading cookies, logging in, NordVPN. |
+
+Right-clicking an account in the table also offers **🍪 Dán & Đăng nhập Cookie X...**, **🔑 Nạp cookie & mở x.com/home** and **🟢 Đăng nhập Google (lấy cookie X)**.
+
+## Log in with Google
+
+Use this when the X account was created with "Sign in with Google" and you have the Gmail.
+
+<Steps>
+
+1. Enter the **Gmail** and **Pass Gmail** for the account (Gmail / Pass Gmail columns, optionally with 2FA Gmail).
+
+2. Tick the account, click <kbd>🟢 Đăng nhập Google</kbd> (*Log in with Google*), then confirm the question box.
+
+3. The tool opens Firefox, goes to x.com, chooses sign in with Google, fills Gmail, password and 2FA, then saves the new X cookie. Accounts missing Gmail or Pass Gmail are skipped.
+
+</Steps>
+
+<Aside type="caution">
+Common messages:
+- **Hãy chọn ít nhất một acc X.com trong bảng.** (select at least one X.com account) You ticked nothing.
+- **Chỉ dùng cho acc X.com — hãy bỏ chọn: ...** (only for X.com accounts, untick the listed ones) Some ticked accounts are not in the X.com section.
+- **Acc đang chạy việc khác — đợi xong rồi chạy lại: ...** (account busy with another job) Wait for it to finish, then retry.
+- **Cookie dán vào thiếu auth_token của X.com** (the pasted cookie lacks auth_token) Copy the whole cookie, it must contain the `auth_token` line.
+- **Các acc đã chọn chưa lưu cookie X.** (the selected accounts have no saved X cookie) Paste a cookie into the box and click log in.
+- Per-account results: **cookie X hết hạn hoặc bị văng phiên** (cookie expired or session dropped) means get a new cookie; **tài khoản X bị khoá/treo** (account locked or suspended) means the account is locked by X and must be handled on X.
+- Google login saying **Google đòi xác minh (SĐT/thiết bị) — làm tay 1 lần** (Google wants verification, do it by hand once), **sai mật khẩu Gmail** (wrong Gmail password) or **mã 2FA Gmail sai** (wrong 2FA code): fix the account data or verify by hand once.
+</Aside>
+
+<Aside type="tip">
+Cookies and passwords are private. Do not screenshot the cookie box and send it to others.
+</Aside>

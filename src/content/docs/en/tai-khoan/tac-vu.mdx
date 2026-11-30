@@ -1,0 +1,79 @@
+---
+title: The job bar and busy accounts
+description: Follow, stop and read the per-account results of background jobs, and what to do when an account says it is busy.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Long jobs such as signing in, checking, getting cookies and creating profiles run **in the background** on many accounts at once. You can keep using the tool normally and follow them in the **📋 Nhật ký tác vụ** (*Job log*) bar at the bottom of the page.
+
+{/* ANH:BEGIN */}
+![The Nhật ký tác vụ (Task log) bar at the bottom after a command has run](../../../../assets/shots/tk-dang-nhap-cookie.png)
+
+![The Nhật ký tác vụ dialog listing finished jobs, with the Kết quả and Bỏ buttons](../../../../assets/shots/tk-tac-vu-mo-rong.png)
+{/* ANH:END */}
+
+## The job bar
+
+The bar only appears once there is at least one job. It contains:
+
+- The <kbd>📋 Nhật ký tác vụ (N tác vụ)</kbd> (*N jobs*) button: opens the full list.
+- The text **● N đang chạy** (*N running*) while jobs are running.
+- The newest job: a status label, the job name and a summary line (while running, the line shows the current step).
+
+Status labels: **Đang chạy** (*Running*), **Đang dừng…** (*Stopping*), **Xong** (*Done*), **Đã dừng** (*Stopped*), **Lỗi** (*Error*). A finished job with failed accounts shows a red **Có lỗi** (*Has errors*).
+
+## See the list and per-account results
+
+<Steps>
+
+1. Click <kbd>📋 Nhật ký tác vụ (N tác vụ)</kbd>. The **Nhật ký tác vụ (N)** window lists every job, newest on top. Each row shows **accounts done/total**, plus **lỗi n** (*n errors*) or **bỏ qua m** (*m skipped*) if any.
+
+2. Click <kbd>Kết quả</kbd> (*Result*) on the row you want. The **Kết quả · job name** window shows a three-column table: **Acc**, **Kết quả** (**OK**, **Bỏ qua** or **Lỗi**) and **Chi tiết** (the reason).
+
+3. Tick **Chỉ hiện dòng lỗi** (*Show error rows only*) to shorten it. Click <kbd>Chép bảng</kbd> (*Copy table*) to copy the whole table to send to support. Click <kbd>← Quay lại trang</kbd> (*Back to the page*) to close.
+
+</Steps>
+
+At the bottom of the list window there is <kbd>Xoá đã xong</kbd> (*Clear finished*) to tidy finished rows, and each finished row has a <kbd>Bỏ</kbd> (*Dismiss*) button to remove just that row. The tool keeps at most 30 finished jobs.
+
+## Stop jobs
+
+- On the third button row, while a job is running, the <kbd>▶ Mở</kbd> button turns into <kbd>⏹ Dừng N tác vụ</kbd> (*Stop N jobs*). Clicking it **stops all** running jobs. Message: **Đã dừng N tác vụ.** (*N jobs stopped*)
+- To stop just one job, open **Nhật ký tác vụ** and click <kbd>■ Dừng</kbd> on its row. Message: **Đã dừng: job name**.
+
+The tool stops right after the current step, or between groups of accounts; it does not cut an operation in half. Accounts whose turn had not come are marked **Bỏ qua** with the reason *"đã dừng trước khi tới lượt"* (stopped before its turn). Stopping some commands (sign-in, professional mode…) may close the Firefox of accounts that were running.
+
+<Aside type="caution">
+Clicking stop when nothing runs gives *"Không có tác vụ nào đang chạy để dừng."* (No job is running to stop.) or *"Tác vụ đã kết thúc."* (The job has finished.) That is harmless.
+</Aside>
+
+## When an account says “busy”
+
+An account does **only one thing at a time**, so two jobs never trample each other (for example signing in and getting cookies at once). A working account shows ⏳ next to its ID, the **Đang chạy** column or the **Đang chạy…** button at the end of its row, and it appears under the **Đang chạy luồng** filter. Hover over ⏳ to see what it is doing.
+
+If you start a new command on a busy account:
+
+- With several accounts selected: the tool **skips the busy ones**, still runs on the rest and says *"N acc đang chạy tác vụ khác nên bỏ qua: …. Vẫn chạy trên K acc còn lại."* (N accounts are busy so skipped. Still running on the K remaining.)
+- If every selected account is busy: the **Acc đang bận** (*Account busy*) window appears, for example:
+
+  *Các acc này đang chạy tác vụ khác: • 615… — Đăng nhập web, từ 15:02 (12 phút). Chờ tác vụ đó xong rồi thao tác lại — acc không bận vẫn dùng được bình thường.* (These accounts are running another job: … Wait for it to finish and try again; accounts that are not busy can still be used normally.)
+
+  Wait for the job to finish and click again, or select other accounts.
+
+### An account busy for too long (3 minutes or more)
+
+If an account has been busy for 3 minutes or more, the tool suspects the old job is stuck and asks: *"Giải phóng acc rồi chạy lệnh vừa bấm luôn?"* (Release the account and run the command you just clicked?) together with a hint:
+
+- *"Trình duyệt của acc không mở — gần như chắc tác vụ cũ đã TREO."* (The account's browser is not open, almost certainly the old job is HUNG.) Click **Đồng ý** to release it.
+- *"Trình duyệt của acc này vẫn đang mở — nếu tác vụ cũ còn chạy thật, hai việc có thể giẫm lên nhau."* (This account's browser is still open, if the old job is really still running the two could trample each other.) Only release it when you are sure the old job is broken.
+
+If you agree, the tool says **Đã giải phóng N acc bị tác vụ cũ giữ.** (*N accounts released from the old job*) and runs the command you just clicked.
+
+## The Luồng (threads) box
+
+The **Luồng** box on the second button row (1 to 8, default 3) decides how many accounts are handled **at the same time** within one job. Lower it on a weak computer or a slow proxy. Each web sign-in opens a real Firefox and is heavy, so do not set it too high.
+
+<Aside type="tip">
+Sending an error to support? Open the failed job's **Kết quả**, click **Chép bảng**, paste it, and add a screenshot. Remember to hide IDs and proxies if you do not want to expose them.
+</Aside>

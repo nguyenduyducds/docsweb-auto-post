@@ -1,0 +1,88 @@
+---
+title: Cấu hình AI (Gemini API key & Cookie)
+description: Nhập khoá Gemini hoặc dán cookie Gemini một lần để dùng cho viết tiêu đề, xào caption, lọc chủ đề và AI sáng tạo nội dung.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Các tính năng AI của Auto đăng đều dựa trên **Gemini**. Bạn có hai cách cho tool "đăng nhập" Gemini: **API key** (khoá miễn phí lấy ở Google) hoặc **Cookie** (dùng tài khoản Google đã đăng nhập Gemini). Cấu hình **một lần**, các tính năng dùng chung.
+
+<TutorialVideo id="auto-dang-cau-hinh-ai" />
+
+## Tính năng nào cần cách nào
+
+| Tính năng | API key | Cookie |
+| --- | --- | --- |
+| AI viết tiêu đề từ tên file ([Tiêu đề & caption](/auto-dang/tieu-de/)) | Có | Có |
+| Xào caption trong hàng đợi ([Hàng đợi bài](/auto-dang/hang-doi-bai/)) | Có | Có |
+| Lọc bài theo chủ đề khi quét ([Quét bài](/auto-dang/quet-bai/)) | Không | **Bắt buộc** |
+| AI Sáng tạo Content, tạo lại ảnh ([AI Sáng tạo Content](/auto-dang/ai-sang-tao-noi-dung/)) | Không | **Bắt buộc** |
+
+## Cách 1: Gemini API key
+
+<Steps>
+
+1. Vào trang `aistudio.google.com/apikey` bằng tài khoản Google, tạo khoá miễn phí rồi chép khoá (bắt đầu bằng `AIza`).
+
+2. Trong tool, ở khung **🔑 API key Gemini** (hiện khi bạn chọn **AI dùng** = **🔑 Gemini API key** ở mục tiêu đề), dán khoá vào ô. **Mỗi dòng một khoá**, có thể thêm ghi chú sau dấu `#`, ví dụ `AIza... # key số 1`.
+
+3. Bấm <kbd>💾 Lưu key</kbd>. Chữ `chưa lưu` biến mất, và nhãn bên cạnh đổi thành `● N key` (màu xanh). Nhãn `○ Chưa có key` nghĩa là chưa có khoá nào.
+
+</Steps>
+
+Có nhiều khoá thì **khoá nào hết lượt tool tự đổi sang khoá khác**, và tool cũng tự xoay model khi bị giới hạn. Khoá nhập ở đây **dùng chung** với tab **Quét bài**: lưu ở nơi này thì nơi kia cũng thấy.
+
+## Cách 2: Gemini Cookie
+
+<Steps>
+
+1. Ở khung **🍪 Cookie Gemini**, bấm <kbd>🌐 Lấy cookie bằng Chrome</kbd>. Tool mở Chrome, bạn **đăng nhập tài khoản Google tại trang Gemini** (tool chờ tối đa khoảng 4 phút), tool tự lấy cookie.
+
+2. Hoặc dán cookie thủ công: xuất cookie của trang `gemini.google.com` bằng tiện ích kiểu **Cookie-Editor** (định dạng JSON, Netscape hoặc `name=value`) rồi dán vào ô **Dán cookie Gemini**, bấm <kbd>➕ Thêm cookie & kết nối</kbd>.
+
+3. Chờ nhãn đổi thành `● Đã kết nối · N luồng` (xanh). Mỗi cookie đã nhận hiện thêm dòng với dấu `✓ live`.
+
+</Steps>
+
+Các nút: <kbd>🔌 Kết nối lại</kbd> kiểm tra lại các cookie đã lưu, nút **Xoá** cạnh từng cookie để bỏ cookie đó (tool hỏi xác nhận `Xoá cookie này khỏi danh sách?`).
+
+**Mỗi cookie là một luồng**: thêm nhiều tài khoản Google thì tool xoay vòng giữa chúng (và chạy song song ở tính năng AI Sáng tạo Content). Cookie nhập ở một nơi (mục tiêu đề, Setup AI của Quét bài, hay khung AI Sáng tạo Content) **cùng kho**, nên nơi nào cũng thấy.
+
+Nhãn trạng thái bạn có thể gặp:
+
+| Nhãn | Ý nghĩa |
+| --- | --- |
+| `● Đã kết nối · N luồng` | Sẵn sàng. |
+| `○ Đã lưu N cookie · chưa kết nối (bấm Kết nối lại, hoặc tự kết nối khi dùng)` | Có cookie nhưng chưa kiểm tra. Khi dùng, tool tự kết nối. |
+| `○ Chưa có cookie` | Chưa có cookie nào. |
+| `✖ lỗi` | Cookie không dùng được. Xem lý do bên dưới. |
+
+<Aside type="caution" title="Lỗi cookie hay gặp">
+- `Không đọc được định dạng Cookie (hãy dán JSON, Netscape hoặc key=value)`: dán sai kiểu. Xuất lại cookie.
+- `Dán nhầm Cookie trang '…' (hãy mở gemini.google.com rồi xuất Cookie)`: cookie của trang khác. Mở đúng trang Gemini rồi xuất.
+- `Thiếu biến phiên Google (__Secure-1PSID / SID)`: cookie chưa đăng nhập hoặc xuất thiếu.
+- `Không lấy được token SNlM0e (Cookie hết hạn hoặc chưa đăng nhập Gemini)`: cookie hết hạn. Đăng nhập lại Gemini rồi lấy cookie mới.
+- `Không lấy được Cookie từ Chrome (chưa đăng nhập Gemini hoặc đã đóng trình duyệt)`: bạn chưa đăng nhập kịp hoặc đã tắt cửa sổ Chrome.
+</Aside>
+
+<Aside type="caution">
+Cookie giống **mật khẩu** của tài khoản Google. Đừng gửi cho người lạ, đừng chụp màn hình có cookie. Khi cần hỗ trợ, che phần cookie đi.
+</Aside>
+
+## Setup AI cho xào caption
+
+Khối **Setup AI** nằm ở **👥 Auto đăng nhóm → 🔎 Quét bài → ⚙ Cài đặt quét**, và áp dụng cho việc **xào caption** ở hàng đợi.
+
+| Ô / nút | Làm gì |
+| --- | --- |
+| **Nhà cung cấp AI** | **Mock (thử nghiệm - không cần key)**, **Gemini (nhiều key, xoay model)** hoặc **Gemini Cookie (dùng cookie đã kết nối)**. |
+| **Xào caption** | Bật thì AI viết lại chữ của bài. **Ảnh và video giữ nguyên.** |
+| **Tự xoay model** | Bị giới hạn thì tự đổi model khác. |
+| **Mẫu prompt** | Chọn mẫu đã lưu; <kbd>💾 Lưu mẫu</kbd> (trùng tên thì ghi đè), <kbd>➕ Mẫu mới</kbd> (xoá trống ô prompt để soạn), <kbd>🗑 Xoá mẫu</kbd>. Chọn mẫu xong vẫn phải bấm <kbd>💾 Lưu cấu hình</kbd> mới dùng cho xào. |
+| **Prompt biến đổi CAPTION (ảnh/video giữ nguyên)** | Lời dặn cho AI. Mặc định: viết lại bằng cách diễn đạt khác, **giữ nguyên ý nghĩa và thông tin**, giọng tự nhiên gần gũi, có thể thêm emoji. |
+| <kbd>💾 Lưu cấu hình</kbd> | Lưu. Chỉ phần bạn đã sửa được ghi (có chữ `chưa lưu` khi còn thay đổi). |
+
+<Aside type="caution">
+Nhà cung cấp **Mock** chỉ để **thử nghiệm**: nó không gọi AI thật, chỉ thêm vài chữ mở đầu và emoji vào caption. Nhớ đổi sang **Gemini** hoặc **Gemini Cookie** trước khi dùng thật. Chọn Gemini mà chưa có khoá thì xào báo `Chưa nhập API key Gemini (mỗi dòng 1 key).`; chọn Gemini Cookie mà chưa kết nối thì báo `Chưa dán/kết nối Gemini Cookie.`
+</Aside>

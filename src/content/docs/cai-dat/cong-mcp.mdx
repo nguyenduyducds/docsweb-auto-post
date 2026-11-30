@@ -1,0 +1,67 @@
+---
+title: Cổng MCP
+description: Tuỳ chọn nâng cao cho phép Antigravity quét bài, gửi bài vào lịch nhóm và bật, tắt lịch thay bạn. Chỉ máy này truy cập được và mặc định tắt.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Đây là tính năng **tuỳ chọn, dành cho người dùng nâng cao**. Nếu bạn không dùng Antigravity, bỏ qua bài này và để cổng **tắt**.
+
+Thẻ **🤖 Cổng MCP (Antigravity điều khiển Quét bài)** mở một cổng nhỏ trên máy bạn để Antigravity (hoặc phần mềm khác hỗ trợ MCP) điều khiển một số việc của tool.
+
+<TutorialVideo id="cai-dat-cong-mcp" />
+
+{/* CẦN XÁC NHẬN: Antigravity là phần mềm nào với khách và khách nào cần dùng tính năng này; có nên đưa vào bộ tài liệu cho khách không. */}
+
+## Cổng này cho phép và không cho phép gì
+
+| Cho phép | Không cho phép |
+| --- | --- |
+| Quét bài, xem bảng bài | Mở profile |
+| Gửi bài vào lịch nhóm | Đăng bài ngay lập tức |
+| Bật hoặc tắt lịch | Xoá lịch |
+
+Cổng **chỉ nghe trong máy này**, các máy khác trong mạng không vào được. Mọi lệnh đều phải kèm **token** (một chuỗi bí mật tool tạo ngẫu nhiên). Cổng **mặc định tắt**, và chỉ dùng được sau khi bạn đã đăng nhập tool.
+
+## Làm từng bước: kết nối Antigravity bằng một chạm
+
+<Steps>
+
+1. Bấm **⚙ Cài đặt**, chọn nhóm **🖥 Windows & tắt máy**, kéo xuống thẻ **🤖 Cổng MCP**.
+
+2. Bấm <kbd>🔗 Kết nối Antigravity (1 chạm)</kbd>. Tool tự bật cổng và ghi cấu hình vào Antigravity, giữ nguyên các MCP khác và lưu bản sao file cũ đuôi `.lvc-bak`.
+
+3. Thông báo **Đã ghi vào …** hiện lên, bên cạnh nút ghi **● Đã ghi cấu hình — mở lại / làm mới MCP trong Antigravity**.
+
+4. Mở Antigravity và làm mới danh sách MCP. Tool xuất hiện với tên `lvc-auto-post`.
+
+</Steps>
+
+Công tắc **Cổng MCP đang bật** cho biết trạng thái. Khi cổng chạy, dòng xanh **● Đang chạy tại …** hiện bên dưới. Nếu cổng bật nhưng không chạy, dòng đỏ **● Chưa chạy: …** nêu lý do.
+
+## Tuỳ chọn
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| <kbd>🔗 Kết nối Antigravity (1 chạm)</kbd> | Bật cổng và ghi cấu hình vào Antigravity. | Đã kết nối rồi thì nút đổi thành <kbd>🔗 Kết nối lại Antigravity</kbd>. |
+| <kbd>Gỡ khỏi Antigravity</kbd> | Xoá mục `lvc-auto-post` khỏi cấu hình Antigravity. | Chỉ hiện khi mục này đang có. Hỏi xác nhận, các MCP khác được giữ nguyên. |
+| **Cổng MCP đang bật** | Bật hoặc tắt cổng. | Tắt đi thì Antigravity không điều khiển được nữa, cấu hình trong Antigravity vẫn giữ. Lần sau mở tool, cổng tự bật lại nếu bạn để bật. |
+| **Cấu hình thủ công / đổi token** | Mở rộng khi cổng đang bật. Có hai cách cấu hình để dán vào phần mềm MCP khác. | Dùng khi nút kết nối không ghi được hoặc bạn dùng phần mềm MCP khác. |
+| <kbd>📋 Chép cấu hình cách 1</kbd> | Chép cấu hình qua địa chỉ (HTTP). | |
+| <kbd>📋 Chép cấu hình cách 2</kbd> | Chép cấu hình qua lệnh. | Cần có Python trên máy. |
+| <kbd>🔑 Đổi token</kbd> | Tạo token mới, token cũ hết hiệu lực. | Nếu đã kết nối bằng nút một chạm, tool tự ghi token mới cho Antigravity. Cấu hình dán tay thì phải dán lại. |
+
+<Aside type="danger" title="Token là mật khẩu của cổng">
+Ai có token thì điều khiển được các việc nêu ở trên. Đừng gửi token hay cấu hình đã chép cho ai, và đừng chụp màn hình có hiện token. Nghi ngờ lộ thì bấm <kbd>🔑 Đổi token</kbd>.
+</Aside>
+
+## Thông báo hay gặp
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Đã bật cổng MCP (chỉ máy này). / Đã tắt cổng MCP. | Kết quả khi gạt công tắc. | Không cần làm gì. |
+| Không bật được cổng MCP. | Cổng không mở được. | Đọc dòng đỏ **● Chưa chạy: …** để biết lý do, tắt rồi bật lại. |
+| Không ghi được: … | Không ghi được cấu hình vào Antigravity (file không tồn tại hoặc bị chặn). | Dùng phần **Cấu hình thủ công** để dán tay. |
+| ● Cấu hình bên Antigravity đã cũ — bấm Kết nối lại | Cấu hình trong Antigravity không còn khớp (ví dụ sau khi đổi token). | Bấm <kbd>🔗 Kết nối lại Antigravity</kbd>. |
+| Antigravity chưa có mục lvc-auto-post để gỡ. | Không có gì để gỡ. | Không cần làm gì. |

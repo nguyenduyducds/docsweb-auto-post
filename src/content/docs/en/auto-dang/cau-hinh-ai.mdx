@@ -1,0 +1,88 @@
+---
+title: AI setup (Gemini API key & Cookie)
+description: Enter a Gemini key or paste a Gemini cookie once, and use it for titles, caption rewriting, topic filtering and AI content creation.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The AI features of Auto posting all rely on **Gemini**. There are two ways to let the tool "sign in" to Gemini: an **API key** (a free key from Google) or a **Cookie** (using a Google account that is signed in to Gemini). Set it up **once** and the features share it.
+
+<TutorialVideo id="auto-dang-cau-hinh-ai" />
+
+## Which feature needs which
+
+| Feature | API key | Cookie |
+| --- | --- | --- |
+| AI-written titles from file names ([Titles & captions](/en/auto-dang/tieu-de/)) | Yes | Yes |
+| Caption rewriting in the queue ([Post queue](/en/auto-dang/hang-doi-bai/)) | Yes | Yes |
+| Topic filtering while scanning ([Scan posts](/en/auto-dang/quet-bai/)) | No | **Required** |
+| AI content creation, regenerating photos ([AI content creation](/en/auto-dang/ai-sang-tao-noi-dung/)) | No | **Required** |
+
+## Option 1: Gemini API key
+
+<Steps>
+
+1. Go to `aistudio.google.com/apikey` with a Google account, create a free key and copy it (it starts with `AIza`).
+
+2. In the tool, in the **🔑 API key Gemini** box (shown when **AI dùng** = **🔑 Gemini API key** in the title section), paste the key. **One key per line**; you may add a note after a `#`, for example `AIza... # key number 1`.
+
+3. Click <kbd>💾 Lưu key</kbd> (Save key). The `chưa lưu` (unsaved) text disappears and the label beside it becomes `● N key` (green). The label `○ Chưa có key` means no key yet.
+
+</Steps>
+
+With several keys, **when one runs out of quota the tool switches to another**, and it also rotates models when limited. Keys entered here are **shared** with the **Quét bài** tab: saving in one place shows in the other.
+
+## Option 2: Gemini Cookie
+
+<Steps>
+
+1. In the **🍪 Cookie Gemini** box click <kbd>🌐 Lấy cookie bằng Chrome</kbd> (Get cookie with Chrome). The tool opens Chrome, you **sign in to your Google account on the Gemini page** (the tool waits about 4 minutes at most), and it grabs the cookie automatically.
+
+2. Or paste a cookie by hand: export the cookies of `gemini.google.com` with an extension such as **Cookie-Editor** (JSON, Netscape or `name=value` format), paste them in **Dán cookie Gemini** (Paste Gemini cookie), click <kbd>➕ Thêm cookie & kết nối</kbd> (Add cookie & connect).
+
+3. Wait for the label to become `● Đã kết nối · N luồng` (Connected, N threads; green). Each accepted cookie also gets a row with a `✓ live` mark.
+
+</Steps>
+
+Buttons: <kbd>🔌 Kết nối lại</kbd> (Reconnect) re-checks the saved cookies; the **Xoá** (Delete) button beside each cookie removes it (the tool asks `Xoá cookie này khỏi danh sách?`, Remove this cookie from the list?).
+
+**Each cookie is one thread**: add several Google accounts and the tool rotates between them (and runs them in parallel in the AI content creation feature). A cookie entered in one place (the title section, the Setup AI of Quét bài, or the AI content box) goes into **the same store**, so every place sees it.
+
+Status labels you may see:
+
+| Label | Meaning |
+| --- | --- |
+| `● Đã kết nối · N luồng` | Ready. |
+| `○ Đã lưu N cookie · chưa kết nối (bấm Kết nối lại, hoặc tự kết nối khi dùng)` | Cookies saved but not checked yet. The tool connects by itself when it needs them. |
+| `○ Chưa có cookie` | No cookie yet. |
+| `✖ lỗi` | The cookie is not usable. See the reasons below. |
+
+<Aside type="caution" title="Common cookie errors">
+- `Không đọc được định dạng Cookie (hãy dán JSON, Netscape hoặc key=value)` (cannot read the format): wrong kind pasted. Export again.
+- `Dán nhầm Cookie trang '…' (hãy mở gemini.google.com rồi xuất Cookie)` (pasted another site's cookie): open the Gemini page, then export.
+- `Thiếu biến phiên Google (__Secure-1PSID / SID)` (missing Google session values): the cookie is not signed in or was exported incomplete.
+- `Không lấy được token SNlM0e (Cookie hết hạn hoặc chưa đăng nhập Gemini)` (cookie expired or not signed in): sign in to Gemini again and get a fresh cookie.
+- `Không lấy được Cookie từ Chrome (chưa đăng nhập Gemini hoặc đã đóng trình duyệt)` (could not get the cookie from Chrome): you did not sign in in time, or closed the Chrome window.
+</Aside>
+
+<Aside type="caution">
+A cookie is like the **password** of the Google account. Do not send it to strangers and do not screenshot it. When asking for support, hide the cookie.
+</Aside>
+
+## Setup AI for caption rewriting
+
+The **Setup AI** block is in **👥 Auto đăng nhóm → 🔎 Quét bài → ⚙ Cài đặt quét** and applies to **caption rewriting** ("xào") in the queue.
+
+| Field / button | What it does |
+| --- | --- |
+| **Nhà cung cấp AI** (AI provider) | **Mock (thử nghiệm - không cần key)** (test, no key), **Gemini (nhiều key, xoay model)** or **Gemini Cookie (dùng cookie đã kết nối)**. |
+| **Xào caption** (Rewrite captions) | When on, AI rewrites the post text. **Photos and videos stay unchanged.** |
+| **Tự xoay model** (Rotate models automatically) | When limited, switches to another model. |
+| **Mẫu prompt** (Prompt templates) | Choose a saved template; <kbd>💾 Lưu mẫu</kbd> (Save template; same name overwrites), <kbd>➕ Mẫu mới</kbd> (New template; empties the prompt box for you to write), <kbd>🗑 Xoá mẫu</kbd> (Delete template). After choosing a template you still need to click <kbd>💾 Lưu cấu hình</kbd> for rewriting to use it. |
+| **Prompt biến đổi CAPTION (ảnh/video giữ nguyên)** (Caption transform prompt) | Your instruction to the AI. Default: rewrite using different wording, **keep the meaning and information**, natural friendly tone, emoji allowed. |
+| <kbd>💾 Lưu cấu hình</kbd> | Saves. Only the parts you changed are written (the text `chưa lưu` shows while there are changes). |
+
+<Aside type="caution">
+The **Mock** provider is for **testing only**: it does not call a real AI, it just adds a few opening words and emoji to the caption. Remember to switch to **Gemini** or **Gemini Cookie** before real use. With Gemini selected but no key, rewriting reports `Chưa nhập API key Gemini (mỗi dòng 1 key).` (No Gemini API key entered); with Gemini Cookie selected but not connected it reports `Chưa dán/kết nối Gemini Cookie.` (Gemini Cookie not pasted / connected).
+</Aside>

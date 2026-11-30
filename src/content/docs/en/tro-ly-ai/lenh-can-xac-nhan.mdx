@@ -1,0 +1,52 @@
+---
+title: Commands that need confirmation
+description: Commands that change data, such as turning group schedules on or off, sending posts and scanning posts, always show a confirmation card and only run when you click Chạy.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Report commands run at once. But commands that **change data or open a browser** are never done by the assistant on its own: it shows a **confirmation card** and waits for your agreement. A mistyped command therefore cannot cause harm.
+
+<TutorialVideo id="tro-ly-ai-xac-nhan" />
+
+## Step by step
+
+<Steps>
+
+1. Type a command, for example `bật Nhóm mới 1` (*turn on Nhóm mới 1*; the schedule name is only an example, use your own schedule name).
+
+2. The assistant answers **Mình sắp làm: ... Bấm Chạy để xác nhận.** (*I am about to do: ... Click Run to confirm.*) with a description of the action, for example **Bật/tắt lịch — BẬT: schedule name** (*Turn schedule on/off, ON*).
+
+3. Read the description carefully. If it is right click <kbd>▶ Chạy</kbd> (*Run*). If not click <kbd>Huỷ</kbd> (*Cancel*) and the bubble changes to **Đã huỷ.** (*Cancelled.*)
+
+4. After clicking **▶ Chạy** the bubble reads **... — đang chạy…** (*running*) and then a result bubble appears, starting with **✅** (done) or **⚠** (a problem).
+
+</Steps>
+
+## Commands that need confirmation
+
+| Command | What it does |
+| --- | --- |
+| `bật <lịch>`, `tắt <lịch>` (*on / off*) | Turns a **Facebook group** posting schedule on or off. Refer to it by name (part of it is fine) or by code like `fb:3`. |
+| `gửi bài vào <lịch>` (*send posts into*) | Puts the posts in the post table into the queue of a group schedule. |
+| `quét <link nhóm> <uid acc>` (*scan group link, account UID*) | Scans posts from a Facebook group with one account, hidden, 20 posts per group. |
+| `lấy cookie chrome` (*get Chrome cookie*) | Opens Chrome to get the Gemini cookie, see [Connect Gemini Cookie](/en/tro-ly-ai/ket-noi-gemini-cookie/). |
+| `kết nối antigravity` (*connect Antigravity*) | Writes the MCP configuration for Antigravity, see [Connect Antigravity](/en/tro-ly-ai/noi-antigravity-mcp/). |
+
+Also, if you type a free sentence and Gemini picks the **Quét video** (*scan video*) or **Xoá dòng bài** (*delete post row*) command, the assistant also shows a confirmation card before doing it.
+
+The scan command needs a **group link** like `https://www.facebook.com/groups/...` and an **account UID** (a string of digits). After scanning, the bubble contains a **Mã tác vụ** (*task code*) and a <kbd>⏳ Xem tiến độ</kbd> (*View progress*) button (or type `tiến độ <mã tác vụ>`).
+
+<Aside type="note">
+The on, off, send posts and scan commands only apply to **Facebook groups** and the scanned post table. They do not turn X schedules on or off. To turn an X posting page on or off, use the buttons in the **🐦 Auto đăng X** section, see [Times and schedule for X](/en/auto-x/lich-gio-dang-x/).
+</Aside>
+
+<Aside type="caution">
+Common messages:
+- **Chỉ bật/tắt được lịch Auto đăng nhóm Facebook (lấy mã từ lay_lich_nhom).** (only Facebook group schedules can be turned on or off) You referred to a schedule that is not a Facebook group schedule. Type `lịch` to list group schedules.
+- **Thiếu UID acc để quét. Ví dụ: quét https://www.facebook.com/groups/123 61500000000000** (account UID missing for the scan) The scan command has no account UID.
+- **Xoá dòng nào? Gõ 'bảng bài' để xem id các dòng, rồi nói rõ id cần xoá.** (which row to delete?) You asked to delete a post without giving a row id.
+- **Quét video từ đâu? Cho mình link kênh/playlist/video hoặc từ khoá.** (scan video from where?) The video scan command has no source.
+- **Cho mình biết lịch nào (tên hoặc mã như fb:3).** (which schedule?) The command did not say which schedule.
+</Aside>

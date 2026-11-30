@@ -1,0 +1,72 @@
+---
+title: Create an X posting page
+description: Add an X posting page, choose the posting accounts (one or several taking turns) and understand the five-step settings panel.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+An **X posting page** is one complete setup: which account posts, which folder the videos come from, and at what times. This article shows how to create a page and pick accounts. The video folder and times are in the next two articles.
+
+<TutorialVideo id="auto-x-tao-trang" />
+
+## Step by step
+
+<Steps>
+
+1. In the left sidebar click **🐦 Auto đăng X**. Stay in the tab you want to use (for example **Mặc định - Công khai**).
+
+2. Click <kbd>➕ Thêm trang X</kbd> (*Add X page*). The **Thêm trang X** box opens.
+
+3. Type a name in **Tên trang X** (*X page name*, just a label for you). Leave **Thêm vào nhóm** (*Add to group*) at **— Chưa phân nhóm —** (*Ungrouped*), or pick an existing group, or **➕ Nhóm mới...** (*New group*).
+
+4. Click <kbd>Thêm</kbd> (*Add*). A new row appears in the table and the page's **settings panel** opens automatically, its title starting with **⚙ Cấu hình:** followed by the page name. A new page is **OFF**.
+
+5. In step **1. Tài khoản đăng** (*Posting accounts*), click <kbd>👤 Quản lý acc</kbd>, then <kbd>➕ Thêm acc</kbd> (*Add accounts*).
+
+6. Tick the X accounts that will post (only X accounts are listed). Click <kbd>Lưu danh sách acc (N tk)</kbd> (*Save account list*). The account table refreshes and the **Tình trạng acc** (*Account status*) column shows which accounts are usable.
+
+7. Click <kbd>Đóng</kbd> (*Close*). At the bottom of the settings panel click <kbd>💾 Lưu cấu hình</kbd> (*Save settings*).
+
+</Steps>
+
+## The five-step settings panel
+
+The left column lists five steps; a step with something missing shows **!**, a complete one shows **✓**. The bar above says **Còn N việc cần xử lý trước khi đăng** (*N things left before posting*); click each button to jump to that step.
+
+| Step | Contents |
+| --- | --- |
+| **1. Tài khoản đăng** | Choose accounts. See below. |
+| **2. Nơi đăng** (*Where to post*) | For X it is always **Tường acc X** (the account's own x.com profile). The <kbd>🌐 Mở x.com</kbd> button opens x.com with the page's account so you can look. |
+| **3. Nội dung** (*Content*) | Video folder and titles. See [Video folder and X post content](/en/auto-x/noi-dung-bai-x/). |
+| **4. Lịch & tương tác** (*Schedule and interaction*) | Posting times. See [Times and schedule for X](/en/auto-x/lich-gio-dang-x/). |
+| **5. Nhật ký** (*Log*) | Results of the latest posts of this page. |
+
+## Several accounts taking turns
+
+A page can have several accounts. With 2 or more accounts the **Kịch bản** (*Scenario*) box appears:
+
+| Choice | How it posts |
+| --- | --- |
+| **Luân phiên mỗi bài** (*Rotate every post*) | Every post switches to the next account. |
+| **Mỗi acc đăng 1 ngày** (*Each account posts for one day*) | One account per day. |
+
+To quickly create many pages for many accounts, click <kbd>👤 Acc đăng bài</kbd> in the tab toolbar, tick the accounts, then choose:
+
+- <kbd>➕ Tạo lịch cho acc đã chọn</kbd> (*Create schedule for selected accounts*): **Mỗi acc 1 lịch riêng** (one schedule per account) or **Gộp thành 1 lịch đăng luân phiên** (merge into one rotating schedule). You can pick a group and copy settings from a template page. New schedules start **OFF**.
+- <kbd>📥 Thêm vào lịch có sẵn</kbd> (*Add to existing schedule*): appends the accounts to an existing page.
+
+## When an account has errors
+
+An account that fails **3 times in a row** is automatically dropped from the posting rotation. Accounts that are logged out, locked by X or have hit the posting limit are also paused. After fixing the problem, click <kbd>↺ Mở lại acc</kbd> (*Reopen accounts*) in step **1. Tài khoản đăng**.
+
+<Aside type="caution">
+- **Chưa chọn acc nào** / **acc X đăng bài**: step 1 has no accounts, so the page cannot be turned on yet.
+- **acc không còn trong bảng X: ...** (account is no longer in the X table): it was deleted from the account manager. Remove it from the page or re-import it.
+- **Chưa chọn acc X cho trang này.** (no X account chosen for this page) The page has no account to post with.
+- **(page name) còn thiếu: ...** (missing: ...) when you turn it on: the tool lists what is missing (account, video folder, times).
+</Aside>
+
+<Aside type="tip">
+Before turning auto posting on, make sure the account is [logged in to X](/en/auto-x/dang-nhap-cookie-x/). A logged-out account reports **ĐĂNG XUẤT: acc ... chưa đăng nhập x.com** (*LOGGED OUT: not logged in to x.com*) and is paused.
+</Aside>

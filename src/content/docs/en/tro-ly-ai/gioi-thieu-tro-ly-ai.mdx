@@ -1,0 +1,67 @@
+---
+title: Introducing the AI assistant
+description: The AI assistant is a command chat box inside the tool for viewing posting reports, schedules needing attention and quick tasks, without opening every tab.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The **🤖 Trợ lí AI** (*AI assistant*) tab is a **command chat box** inside the tool. You type a short command such as `báo cáo` (report) or click a quick command button, and the assistant answers briefly: how many posts went out today, which schedules have errors, why, and how to fix them. It is mainly for **monitoring** posting, not for free conversation.
+
+<TutorialVideo id="tro-ly-ai-gioi-thieu" />
+
+The description line at the top of the tab sums up how the assistant understands commands:
+
+| Way | Meaning |
+| --- | --- |
+| **Lệnh quen chạy thẳng (không tốn token)** (*Known commands run directly, no tokens used*) | Built-in commands such as `báo cáo`, `cần chú ý`, `soi ...` are handled directly by the tool, fast and without AI. Typing without accents also works. |
+| **Câu tự do nhờ Gemini Cookie** (*Free sentences use Gemini Cookie*) | A sentence matching no command is sent to Gemini to pick a fitting command. You must have [connected Gemini Cookie](/en/tro-ly-ai/ket-noi-gemini-cookie/). |
+| **Việc nhạy cảm luôn hỏi xác nhận** (*Sensitive work always asks for confirmation*) | Scanning posts, sending posts, turning schedules on or off only runs after you click **▶ Chạy** (*Run*). See [Commands that need confirmation](/en/tro-ly-ai/lenh-can-xac-nhan/). |
+
+## Step by step
+
+<Steps>
+
+1. In the left sidebar click **🤖 Trợ lí AI**. The chat shows the assistant's greeting, reminding you to click a quick command button or type `báo cáo`, `cần chú ý`, `soi <tên lịch>` (soi = inspect, then a schedule name), and to type `help` to see every command.
+
+2. Click a button in the quick command row below the chat, for example <kbd>📊 Báo cáo</kbd>.
+
+3. Wait a few seconds: the reply bubble shows faded text **Đang xử lý…** (*Processing...*) and then turns into the result.
+
+4. To type a command, click the **Ra lệnh cho trợ lí AI** (*Give the AI assistant a command*) box, type, then click <kbd>Gửi</kbd> (*Send*) or press <kbd>Enter</kbd>.
+
+5. Type `help` at any time to see all commands.
+
+</Steps>
+
+## Quick command buttons
+
+| Button | Command | Shows you |
+| --- | --- | --- |
+| <kbd>📊 Báo cáo</kbd> (*Report*) | `báo cáo` | Today's posting situation. |
+| <kbd>⚠ Cần chú ý</kbd> (*Needs attention*) | `cần chú ý` | Schedules that are on but have a problem. |
+| <kbd>📅 Hôm qua</kbd> (*Yesterday*) | `báo cáo hôm qua` | Yesterday's report. |
+| <kbd>🧾 Báo cáo cuối ngày</kbd> (*End-of-day report*) | `báo cáo cuối ngày` | A report that is also saved to a file. |
+| <kbd>🔌 Kết nối</kbd> (*Connect*) | `kết nối` | Reconnects Gemini Cookie and tells you which thread is broken. |
+| <kbd>👥 Lịch</kbd> (*Schedules*) | `lịch` | List of Facebook group posting schedules. |
+| <kbd>👤 Acc</kbd> (*Accounts*) | `acc` | List of Facebook accounts in the tool. |
+| <kbd>🗂 Bảng bài</kbd> (*Post table*) | `bảng bài` | Posts already scanned into the post table. |
+| <kbd>❓ Trợ giúp</kbd> (*Help*) | `help` | The command list. |
+
+The report and `cần chú ý` count **Facebook, X and YouTube** schedules. The commands `lịch`, `acc`, `bật`, `tắt`, `gửi bài`, `quét` only concern the **Facebook** side (groups and scanned posts).
+
+## Clear the conversation
+
+The conversation is kept when you switch to another tab and back (up to the latest 80 messages). Click <kbd>🧹 Xoá hội thoại</kbd> (*Clear conversation*) to wipe it and return to the greeting. Closing the tool also loses the conversation.
+
+<Aside type="caution">
+Common messages:
+- The <kbd>Gửi</kbd> button is greyed out: the command box is empty, or the assistant is still processing the previous command.
+- **Không hiểu lệnh này và chưa nhờ được Gemini (...)** (I did not understand this command and could not ask Gemini): your sentence matched no command and Gemini Cookie is not connected. Type `kết nối`, see [Connect Gemini Cookie](/en/tro-ly-ai/ket-noi-gemini-cookie/).
+- **Gemini không chọn được lệnh phù hợp.** (Gemini could not pick a fitting command) Type exactly one command from the `help` list.
+- A bubble with a red background is an error result; read it for the reason.
+</Aside>
+
+<Aside type="tip">
+To get a report every evening, make a habit of clicking <kbd>🧾 Báo cáo cuối ngày</kbd>. The tool only keeps the log of **today and yesterday**, so older reports come out empty.
+</Aside>

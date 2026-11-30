@@ -1,0 +1,64 @@
+---
+title: Tổng quan Auto đăng X
+description: Hiểu mục Auto đăng X hoạt động ra sao và các bước từ thêm acc X tới khi tool tự đăng bài lên x.com theo giờ.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mục **🐦 Auto đăng X** ở thanh bên trái giúp bạn đăng video (và ảnh, bài chữ) lên **tường acc X (x.com)** tự động theo giờ bạn hẹn, bằng các acc X đã quản lý trong tool. Mỗi việc đăng bài là một **trang**: một acc (hoặc vài acc luân phiên) + một thư mục chứa video + các mốc giờ.
+
+<TutorialVideo id="auto-x-tong-quan" />
+
+Cách bố trí tab, trang, nhóm trang giống mục fanpage. Phần chung xem [Tổng quan Auto đăng](/auto-dang/tong-quan/). Trang này chỉ nói phần riêng của X.
+
+## Đi từ đầu tới cuối
+
+<Steps>
+
+1. **Thêm acc X** vào tool, xem [Thêm acc X](/auto-x/them-acc-x/).
+
+2. **Đăng nhập acc** bằng cookie hoặc bằng Google, xem [Đăng nhập acc X](/auto-x/dang-nhap-cookie-x/).
+
+3. (Tuỳ chọn) **Cài NordVPN** cho acc để đăng qua IP riêng, xem [NordVPN cho acc X](/auto-x/nordvpn/).
+
+4. **Tạo trang đăng X** và chọn acc, xem [Tạo trang đăng X](/auto-x/tao-trang-dang-x/).
+
+5. **Chọn thư mục video** và cách đặt tiêu đề, xem [Thư mục video và nội dung bài X](/auto-x/noi-dung-bai-x/).
+
+6. **Đặt mốc giờ** rồi bật tự động đăng, xem [Mốc giờ và lịch đăng X](/auto-x/lich-gio-dang-x/).
+
+</Steps>
+
+## Hai loại tab
+
+Dưới tên mục là thanh tab kiểu Notepad. Tab gốc tên **Mặc định - Công khai**. Bấm dấu **+** cuối thanh tab để thêm tab riêng, ở hộp **Thêm tab** chọn một trong hai loại:
+
+| Loại tab | Cách đăng |
+| --- | --- |
+| **🌐 Công khai** | Đến mốc giờ máy, tool mở x.com và đăng bài **ngay**. |
+| **🕒 Đặt lịch** | Tool dùng chức năng hẹn giờ của X: bài được **hẹn** đăng vào giờ bạn khai báo. |
+
+Tab mới tạo ra **trống**. Bấm <kbd>➕ Thêm trang X</kbd> (tab Công khai) hoặc <kbd>➕ Thêm trang X đặt lịch</kbd> (tab Đặt lịch) để thêm trang. Bấm đúp vào tên tab để đổi tên, bấm **×** trên tab để xoá.
+
+## Thanh công cụ và bảng trang
+
+| Nút / cột | Làm gì |
+| --- | --- |
+| <kbd>➕ Thêm trang X</kbd> | Thêm một trang đăng mới vào tab đang mở. |
+| <kbd>👤 Acc đăng bài</kbd> | Xem acc nào đã nằm trong lịch nào, tạo nhanh lịch cho nhiều acc. |
+| <kbd>🗑 Xoá</kbd> | Xoá trang đang chọn. Video trong thư mục vẫn còn nguyên. |
+| <kbd>🕒 Tạo giờ đăng bài</kbd> | Sinh danh sách giờ lệch dần để nhiều trang không đăng trùng giờ. |
+| <kbd>📊 Thống kê tab này</kbd>, <kbd>📜 Lịch sử acc tab này</kbd>, <kbd>🤝 Lịch sử tương tác tab này</kbd> | Xem số liệu và lịch sử của riêng tab đang mở. |
+| **Chạy cùng lúc** | Số trang được đăng đồng thời. Cùng một acc luôn xếp hàng, không chạy chồng. |
+| Cột **Điều khiển** | <kbd>▶ Bật</kbd> / <kbd>■ Tắt</kbd>, <kbd>⚡ Đăng ngay</kbd>, <kbd>🌐 x.com</kbd> (mở x.com bằng acc của trang), <kbd>Xoá</kbd>. |
+
+Cột **Fanpage / Đích** của trang X luôn ghi **Tường acc X**: bài đăng lên trang cá nhân của acc.
+
+<Aside type="tip">
+Bấm chuột phải vào một trang để chuyển nhóm, chuyển tab, bật hoặc tắt tự động đăng, **⚡ Đăng ngay 1 bài**, đổi tên hoặc xoá.
+</Aside>
+
+<Aside type="caution">
+Khi xoá hoặc tạo giờ, hộp hỏi có thể ghi chữ "fanpage" dù bạn đang ở trang X. Đó chỉ là cách gọi chung của tool, thao tác vẫn áp dụng cho trang X.
+</Aside>

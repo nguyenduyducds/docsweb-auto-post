@@ -1,0 +1,97 @@
+---
+title: Mốc giờ và lịch đăng X
+description: Đặt mốc giờ hoặc khoảng cách phút để tool tự đăng bài X, tạo giờ lệch cho nhiều trang, dùng tab Đặt lịch và bật tự động đăng.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mỗi **mốc giờ** tool đăng đúng **một bài**, lấy video cũ nhất trong thư mục. Bạn có thể liệt kê giờ cố định, hoặc để tool đăng cách nhau N phút.
+
+<TutorialVideo id="auto-x-lich-gio" />
+
+Bài này nói tab **🌐 Công khai** (đăng ngay khi tới giờ máy). Tab **🕒 Đặt lịch** có phần riêng ở cuối bài.
+
+## Đặt giờ cho tab Công khai
+
+<Steps>
+
+1. Ở **🐦 Auto đăng X** bấm vào dòng trang trong bảng để mở bảng cấu hình, chọn bước **4. Lịch & tương tác**.
+
+2. Ở ô **Đặt lịch** chọn **Theo danh sách giờ**.
+
+3. Gõ các mốc giờ vào ô **Giờ đăng**, cách nhau dấu phẩy, ví dụ `7:00, 9:00, 11:00`. Bấm <kbd>Mặc định</kbd> để điền sẵn 10 mốc từ 07:00 tới 22:00.
+
+4. (Tuỳ chọn) Mở ô **🌍 Chọn khung giờ đăng…** ở dòng **Khung giờ gợi ý**: chọn một thị trường (Mỹ, Brazil, Nhật...) hoặc khung chung (Buổi sáng, 3 mốc vàng...). Tool tự **quy đổi ra giờ máy** rồi điền vào ô **Giờ đăng**, và ghi dòng giải thích bên cạnh.
+
+5. Bấm <kbd>💾 Lưu cấu hình</kbd>. Cột **Khung giờ** của bảng trang hiện các mốc bạn vừa đặt.
+
+</Steps>
+
+Muốn đăng đều đặn thay vì theo giờ, ở ô **Đặt lịch** chọn **Cách nhau N phút**, rồi gõ số phút vào ô **Cứ cách ... phút đăng 1 bài**. Cột **Khung giờ** hiện **Mỗi N phút**.
+
+<Aside type="tip">
+Giờ cao điểm của thị trường chỉ là gợi ý chung theo thói quen dùng mạng xã hội, không phải số liệu chính thức. Bạn sửa tự do sau khi chọn.
+</Aside>
+
+## Tạo giờ lệch cho nhiều trang
+
+Khi có nhiều trang X, đăng cùng một giờ dễ bị trùng. Nút <kbd>🕒 Tạo giờ đăng bài</kbd> ở thanh công cụ sinh sẵn các danh sách giờ **lệch nhau vài phút**.
+
+<Steps>
+
+1. Bấm <kbd>🕒 Tạo giờ đăng bài</kbd>. Hộp **Tạo giờ đăng bài (lệch giờ tránh trùng)** mở ra.
+
+2. Gõ **List mốc giờ gốc** (mặc định `7:00, 10:00, 19:00`), **Số phút lệch** và **Số dòng cần tạo**, bấm <kbd>🕒 Tạo</kbd>.
+
+3. Mỗi dòng kết quả là danh sách giờ cho một trang. Bấm <kbd>↕ Gán theo thứ tự</kbd> để gán dòng 1 cho trang 1, dòng 2 cho trang 2... hoặc chọn trang ở cột phải từng dòng.
+
+4. Bấm <kbd>📨 Gửi vào các tab</kbd> và xác nhận. Giờ đăng cũ của các trang đó bị **thay** bằng giờ mới.
+
+</Steps>
+
+Ngoài ra có <kbd>📋 Copy hết</kbd> và <kbd>📤 Xuất TXT</kbd> nếu bạn muốn dùng danh sách ở nơi khác.
+
+## Bật tự động đăng
+
+| Nút | Ở đâu | Làm gì |
+| --- | --- | --- |
+| <kbd>▶ Bật tự động đăng</kbd> / <kbd>■ Tắt tự động đăng</kbd> | Đáy bảng cấu hình | Bật hoặc tắt tự động cho trang đang mở. |
+| <kbd>▶ Bật</kbd> / <kbd>■ Tắt</kbd> | Cột **Điều khiển** | Như trên, ngay trên bảng trang. |
+| <kbd>▶ Đăng thử 1 bài</kbd> và <kbd>⚡ Đăng ngay</kbd> | Đáy bảng và cột **Điều khiển** | Đăng **thật** một bài ngay, không chờ giờ. Tool hỏi xác nhận trước. |
+
+Khi bật, thanh trạng thái đổi thành **Đang chạy tự động**. Trạng thái và đồng hồ đếm ngược hiện ở cột **Trạng thái** của bảng trang, kèm **Đã đăng N · lỗi N**.
+
+<Aside type="caution">
+**▶ Đăng thử 1 bài** không phải chạy thử: bài được đăng thật lên tường acc và video có thể bị xoá nếu bạn đã tích **Đăng xong xoá video**.
+</Aside>
+
+## Tab Đặt lịch
+
+Tab **🕒 Đặt lịch** không đăng ngay. Đến **giờ tool chạy**, tool mở X và dùng chức năng hẹn giờ của X để **hẹn** bài vào **giờ đặt lịch** bạn khai báo. Thêm tab bằng dấu **+** rồi chọn loại **🕒 Đặt lịch**, thêm trang bằng <kbd>➕ Thêm trang X đặt lịch</kbd>.
+
+| Ô | Ý nghĩa |
+| --- | --- |
+| **Bắt đầu chạy lúc** | Giờ máy bắt đầu chạy. Để trống là không chặn. |
+| **Độ trễ cho phép** | Số phút tool còn chịu chạy trễ sau giờ tool chạy (mặc định 5). Trễ quá mức này thì khung đó **bị bỏ qua**, không chạy bù. |
+| **Khoảng an toàn** | Từ lúc chạy tới giờ đặt lịch phải còn ít nhất bấy nhiêu phút (mặc định 30). Còn ít hơn hoặc giờ đã qua thì khung đó bị bỏ qua. |
+| **Số ngày đặt lịch** | Hẹn trước bao nhiêu ngày (1 đến 30). <kbd>↺ Chạy lại từ đầu</kbd> cho trang đăng lại từ bài đầu, các bài đã đăng vẫn được nhớ. |
+| **Giờ tool chạy (giờ máy)** | **Theo danh sách giờ** hoặc **Cách nhau N phút**. |
+| **Múi giờ quốc gia đăng bài**, **Múi giờ của acc đăng bài** | Múi giờ tính giờ hẹn. Để acc ở **Tự động (theo proxy của acc)** thì tool tự suy ra. |
+| **Khung giờ theo thị trường** | Chọn một thị trường, tool điền múi giờ và giờ cao điểm ở đó. |
+| **Giờ đặt lịch video** | Giờ bài sẽ hiện trên X, theo múi giờ đã chọn. |
+
+Bảng **Bảng quy đổi giờ** bên dưới cho biết từng khung quy ra giờ máy là bao nhiêu và còn chờ hay đã qua. Đang gõ chưa lưu thì bảng ghi **Xem trước (chưa lưu)**.
+
+{/* CẦN XÁC NHẬN: cách X hiểu "Múi giờ của acc đăng bài" (giờ nhập ở hộp hẹn lịch theo đồng hồ trình duyệt của acc, có thể khác giờ máy khi acc chạy proxy nước ngoài). Cần người phát triển xác nhận lời giải thích dành cho khách. */}
+{/* CẦN XÁC NHẬN: ô "🤝 Tương tác trước khi đăng" hiện ở bước 4 của trang X, nhưng bộ đăng X trong bản React (ui/react_api/_uploader.py, _wire_uploader_x) không gọi tương tác trước khi đăng, chỉ bộ đăng Facebook có. Vì vậy bài này không hướng dẫn gắn mẫu tương tác cho trang X. */}
+
+<Aside type="caution">
+Thông báo hay gặp:
+- **giờ đăng (chưa đặt mốc nào)** / **số phút giãn cách**: trang chưa có giờ, chưa bật được.
+- **khung giờ đặt lịch (chưa thêm khung nào)** / **múi giờ page**: thiếu ở tab Đặt lịch.
+- **Số phút phải là một số nguyên từ 1 trở lên.** Ô số phút nhập sai.
+- **Có N giờ tool chạy nhưng M giờ đặt lịch ...** Kiểu **Theo danh sách giờ** ghép giờ theo thứ tự, hai ô phải có **cùng số giờ**.
+- **Không đặt lịch được ... trên X** hoặc **Trang đặt lịch X nhưng không đọc được giờ hẹn của khung.** Mở nhật ký của trang để xem chi tiết rồi báo hỗ trợ nếu lặp lại.
+- **GIỚI HẠN ĐĂNG ... X báo "You've hit the daily post limit"**: acc chạm giới hạn đăng trong ngày. Bài chưa lên, video giữ nguyên, acc tạm nghỉ 24 giờ rồi tự đăng lại.
+</Aside>

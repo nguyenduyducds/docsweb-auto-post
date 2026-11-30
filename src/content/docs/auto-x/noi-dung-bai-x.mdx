@@ -1,0 +1,91 @@
+---
+title: Thư mục video và nội dung bài X
+description: Chọn thư mục chứa video, đặt tiêu đề cho bài X (gõ tay, lấy tên file, file .txt hoặc nhờ AI viết) và đăng lẻ video ngay.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Đến mỗi mốc giờ, tool lấy **video cũ nhất trong thư mục** của trang rồi đăng lên tường acc X kèm một đoạn chữ. Bài này nói cách chọn thư mục và cách có đoạn chữ đó. Bạn cũng có thể chọn thẳng vài video lẻ để đăng ngay.
+
+<TutorialVideo id="auto-x-noi-dung" />
+
+Mở bảng cấu hình của trang (bấm vào dòng trang trong bảng), chọn bước **3. Nội dung**. Ô **Cách thêm nội dung** có hai lựa chọn: **🎬 Đăng lẻ video** và **📂 Quét thư mục video**. Tool nhớ lựa chọn cho lần mở sau.
+
+## Quét thư mục video
+
+<Steps>
+
+1. Ở **Cách thêm nội dung** chọn **📂 Quét thư mục video**.
+
+2. Bấm <kbd>📁 Chọn…</kbd> cạnh ô **Thư mục video**, chọn thư mục chứa video. Bấm <kbd>📂 Mở</kbd> để mở thư mục xem nhanh.
+
+3. Cho video vào thư mục. Mỗi mốc giờ tool đăng **một bài**, lấy file cũ nhất.
+
+4. (Tuỳ chọn) Gõ tiêu đề chung vào ô **Tiêu đề video**, hoặc tích **Lấy tên file làm tiêu đề** (xem bên dưới).
+
+5. Bấm <kbd>💾 Lưu cấu hình</kbd>. Dòng đáy bảng đổi thành **Mọi thay đổi đã được lưu.**
+
+</Steps>
+
+## Chữ của bài lấy từ đâu
+
+| Nguồn | Cách dùng |
+| --- | --- |
+| Ô **Tiêu đề video** | Một đoạn chữ chung cho mọi video trong thư mục. Hỗ trợ chọn ngẫu nhiên kiểu `{a\|b}` (gõ dấu gạch đứng giữa hai phương án): tool lấy một trong hai phương án mỗi lần. |
+| File `.txt` cùng tên video | Ví dụ `video1.mp4` và `video1.txt`. Nội dung file `.txt` là chữ của bài đó. File `.txt` đứng một mình thì được đăng thành bài chỉ có chữ. |
+| **Lấy tên file làm tiêu đề** | Không nhập tiêu đề riêng thì lấy tên file video. |
+| **Tiêu đề từ tên file** | Chọn cách xử lý tên file: **Giữ nguyên tên file**, **🧹 Làm sạch tên file** (bỏ gạch dưới, `[1080p]`, `#tag`, mã số...) hoặc **✨ AI viết lại tiêu đề hay**. |
+
+Nếu ô **Tiêu đề video** chung có chữ, tool dùng nó và **bỏ qua** tên file. Muốn dùng mục **Tiêu đề từ tên file** thì xoá ô chung đi.
+
+### Nhờ AI viết lại tiêu đề
+
+<Steps>
+
+1. Ở **Tiêu đề từ tên file** chọn **✨ AI viết lại tiêu đề hay**.
+
+2. Ở ô **AI dùng** chọn **🔑 Gemini API key (nhiều key, tự xoay model)** hoặc **🍪 Gemini Cookie (tài khoản Google)**. Với API key, dán key vào khung **🔑 API key Gemini** (mỗi dòng một key) rồi bấm <kbd>💾 Lưu key</kbd>. Với Gemini Cookie, xem [Kết nối Gemini Cookie](/tro-ly-ai/ket-noi-gemini-cookie/).
+
+3. Chọn **Ngôn ngữ tiêu đề**. Muốn dặn thêm (ví dụ giọng hài hước, hashtag cuối bài) thì gõ vào **Yêu cầu thêm cho AI**.
+
+4. Bấm <kbd>👁 Xem thử</kbd>. Tool hiện **Video kế tiếp** và tiêu đề sẽ đăng, chưa cần lưu cấu hình cũng xem được.
+
+</Steps>
+
+AI lỗi hoặc hết lượt thì tool tự dùng tên file đã làm sạch, bài vẫn được đăng.
+
+## Đăng lẻ vài video
+
+<Steps>
+
+1. Ở **Cách thêm nội dung** chọn **🎬 Đăng lẻ video**.
+
+2. Bấm <kbd>📁 Chọn video...</kbd>, chọn một hoặc nhiều file. Nút hiện số video đã chọn. Bấm <kbd>✕ Bỏ chọn</kbd> nếu chọn nhầm.
+
+3. Gõ chữ vào ô tiêu đề. Để trống thì dùng tiêu đề chung hoặc tên file.
+
+4. Chọn một trong hai:
+   - <kbd>⚡ Đăng ngay 1 video</kbd>: đăng video đầu tiên bằng acc của trang, **bài lên thật ngay**.
+   - <kbd>➕ Đưa vào lịch hẹn giờ</kbd>: chép video và tiêu đề vào thư mục của trang để đến giờ tool tự đăng. Chưa có thư mục thì tool tự tạo một thư mục riêng cho trang.
+
+</Steps>
+
+## Tuỳ chọn khác
+
+| Ô | Làm gì |
+| --- | --- |
+| **Video dài hơn ... giây thì bỏ qua** | Bỏ qua video quá dài. Để **0** là theo giới hạn của nền tảng, ô ghi luôn giá trị đang áp dụng. |
+| **Đăng xong xoá video** | Đăng xong thì xoá file khỏi thư mục. Chỉ bật khi bạn đã có bản sao. |
+| **Kiểu bài** | Chỉ để đọc: tự nhận diện từng file là video, ảnh hay chữ `.txt`. |
+
+<Aside type="caution">
+Thông báo hay gặp:
+- **thư mục video (chưa chọn hoặc không tồn tại)** hoặc **thư mục không có video/bài nào sẵn sàng.** Chọn lại thư mục hoặc bỏ thêm video vào.
+- **Chưa chọn video — bấm "📁 Chọn video..." trước.** Bạn bấm đăng lẻ mà chưa chọn file.
+- **Không tìm thấy file: ...** File đã bị di chuyển hoặc xoá.
+- **X KHÔNG NHẬN VIDEO: ...** X từ chối video (thường do mã hoá H.265/HEVC, cần H.264 và AAC). Video đó bị đưa vào danh sách bỏ qua, hãy xuất lại video.
+- **Bài trống: không có chữ lẫn media.** Bài không có video lẫn chữ.
+- **không tải lên được phần trăm nào — chờ 30 phút nút Post vẫn chưa bật** Mạng yếu hoặc video quá nặng. Video từ 80 MB trở lên được ghi cảnh báo trong nhật ký.
+- **(tên trang) đang đăng bài — chờ xong rồi thử lại.** Trang đang bận, chờ lượt đăng hiện tại xong.
+</Aside>

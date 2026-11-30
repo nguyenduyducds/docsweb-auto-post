@@ -1,0 +1,83 @@
+---
+title: Account check and status
+description: Check whether a Facebook account is alive or dead without opening a browser, and understand each status and colour in the Trạng thái column.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+**Check Tài Khoản** (*Check account*) tells you whether an account is still usable (Live), in checkpoint, or dead (Die) **without opening Firefox**. Great for quickly sorting hundreds of accounts before letting the tool post.
+
+{/* ANH:BEGIN */}
+![The result bar after running Check Tài Khoản](../../../../assets/shots/tk-check-ket-qua.png)
+
+![The Check Tài Khoản results table with Live, Die and Checkpoint](../../../../assets/shots/tk-check-bang.png)
+{/* ANH:END */}
+
+## Step by step
+
+<Steps>
+
+1. Tick the Facebook accounts to check.
+
+2. Click <kbd>Check Tài Khoản</kbd> on the first button row. You can also click <kbd>🔍 Check ▾</kbd> then **Check Tài Khoản (live/die)**, or right-click, **🔍 Check**, **Check Tài Khoản (live/die)**. It runs straight away without asking.
+
+3. Wait for the job to finish (see [The job bar](/en/tai-khoan/tac-vu/)). The tool uses each account's cookie (preferring the fresh one in the profile) and that account's proxy to ask Facebook, with many accounts at once following the **Luồng** box.
+
+4. When done, a notice strip appears above the table: **🧱 Check Tài Khoản xong: Live 3 · Die 1** (*Account check finished*). Click <kbd>Xem bảng live/die</kbd> (*View the live/die table*) for details, or <kbd>Ẩn</kbd> (*Hide*) to dismiss the strip.
+
+</Steps>
+
+Then look at the **Trạng thái** column of each account, and the **Tên acc** column (the tool fills in the name too when the account is alive).
+
+<Aside type="note">
+Check Tài Khoản is for Facebook accounts only. It reads the login session through the cookie, so the account **must have a cookie**. An account without a login cookie (`c_user`) is classed as **Cookie chết** with the reason *"chưa đăng nhập / cookie mất c_user"* (not signed in / cookie lost c_user).
+</Aside>
+
+## The Live / Die result table
+
+The **Kết quả Check Tài Khoản (Live / Die)** window has:
+
+- A row of filter buttons: **Tất cả (N)** (*All*), then each kind with its count, for example **Live: 3**, **Die: 1**.
+- A four-column table: **Acc**, **Tên** (*Name*), **Live / Die** (coloured) and **Chi tiết** (*Details*).
+- <kbd>Chọn các acc này trong bảng</kbd> (*Select these accounts in the table*): ticks the accounts currently listed in the window (whatever kind you are filtering). Very handy for selecting all **Die** accounts and deleting them.
+- <kbd>Chép UID</kbd> (*Copy UIDs*): copies the listed UIDs, one per line.
+
+Common results and **Chi tiết** sentences:
+
+| Result | Detail | Meaning |
+| --- | --- | --- |
+| **Live** | còn phiên đăng nhập — (account name) | The account is usable. |
+| **Checkpoint** | bị đưa tới trang xác minh (checkpoint) | Facebook demands verification. Handle it by hand. |
+| **Die** | phiên đã bị Facebook huỷ (bị đá về đăng nhập) | The cookie is no longer valid. Try [Web sign-in](/en/tai-khoan/dang-nhap-web/). |
+| **Die** | Facebook từ chối phiên (HTTP 400/401/403), or the page returned the sign-in screen | The session is broken or the account is locked. |
+| **Cookie chết** | chưa đăng nhập / cookie mất c_user | The account has no login cookie. |
+| **Chưa rõ** (*Unclear*) | HTTP 200 nhưng không đọc được tên, lỗi mạng: …, or an unusual HTTP code | No conclusion. Check the network and proxy and check again. |
+
+## What the Trạng thái column says
+
+The **Trạng thái** column shows the **latest thing** the tool knows about the account, with **when** ("vừa xong" just now, "5 phút trước" 5 minutes ago, "hôm qua 14:05" yesterday 14:05). Hover to read the full sentence: the label, which job recorded it (cookie sign-in, account check, proxy check…) and what the platform said. The text colour shows how serious it is:
+
+| Label | Colour | Meaning |
+| --- | --- | --- |
+| **✅ Live** | Green | Account alive, works normally. |
+| **⏳ Live · hạn chế đăng bài** (*Live, posting restricted*) | Yellow | Account alive but the platform is blocking posts (limit or suspected spam). Rest it for a while. |
+| **⛔ Checkpoint** | Yellow | Needs manual verification. |
+| **🚪 Đã đăng xuất** (*Signed out*) | Yellow | The session expired, sign in again. |
+| **🛡 VPN chưa nối** (*VPN not connected*) | Yellow | The account has NordVPN but it is not connected, so nothing can be done yet. |
+| **❌ Die** | Red | Account dead or disabled. |
+| **🍪 Cookie chết** | Red | The saved cookie can no longer be used. |
+| **🌐 Lỗi proxy** (*Proxy error*) | Red | The account's proxy cannot reach the internet. This label disappears by itself when the proxy comes back or you change the proxy. |
+| **⚠ Lỗi** (*Error*) | Red | Another error, hover to read the details. |
+| **Chưa rõ** | Grey | No information yet. |
+
+The tool records a status when you run **Check Tài Khoản**, **Đăng nhập cookie**, **Đăng nhập Web**, **Lấy Cookie**, **Check proxy**, when it opens an account with a broken proxy, and when the posting features hit a limit.
+
+The **Tất cả trạng thái** filter on the third button row filters by **Chưa rõ**, **Live**, **Checkpoint**, **Die**. The **hạn chế đăng bài** label still counts as **Live** when filtering. See [Search, filter and select](/en/tai-khoan/tim-loc-chon/).
+
+<Aside type="tip">
+To mark an account yourself (for example you know it is Die), right-click, **✏️ Sửa**, **Sửa trạng thái**, and choose **Chưa rõ**, **Live**, **Checkpoint** or **Die**. See [Editing account details](/en/tai-khoan/sua-acc/).
+</Aside>
+
+<Aside type="caution">
+**Live** here only means the login session was alive at check time. It does not guarantee the account can post, because Facebook may still restrict posting.
+</Aside>

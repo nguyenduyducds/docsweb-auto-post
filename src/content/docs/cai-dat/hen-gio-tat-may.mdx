@@ -1,0 +1,63 @@
+---
+title: Hẹn giờ tắt máy
+description: Đặt giờ cho Windows tự tắt máy sau khi tool chạy xong việc, xem còn bao lâu và huỷ lịch khi cần.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Muốn tool chạy xuyên đêm rồi máy tự tắt, bạn hẹn giờ ở thẻ **⏻ Hẹn giờ tắt máy**. Việc đếm ngược và tắt do **Windows** làm, nên máy vẫn tắt đúng giờ kể cả khi bạn đã đóng tool.
+
+<TutorialVideo id="cai-dat-hen-tat-may" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Bấm **⚙ Cài đặt**, chọn nhóm **🖥 Windows & tắt máy**, tìm thẻ **⏻ Hẹn giờ tắt máy**.
+
+2. Chọn cách hẹn bằng hai nút:
+   - **Sau (phút)**: tắt sau bấy nhiêu phút kể từ bây giờ. Ô nhập mặc định `60`.
+   - **Lúc giờ (HH:MM)**: tắt đúng giờ trong ngày. Ô nhập mặc định `23:00`.
+
+3. Gõ số phút hoặc giờ vào ô **Sau (phút):** hay **Tắt lúc (HH:MM):**. Dòng nhỏ bên dưới ô hiện ngay, ví dụ **→ Sẽ tắt lúc 23:00 (còn 95 phút 10 giây).** Kiểm tra giờ này đúng ý bạn.
+
+4. Bấm <kbd>✅ Đặt lịch tắt máy</kbd>.
+
+5. Hộp xác nhận hiện ra: *"Đặt lịch TẮT MÁY lúc … (còn … phút nữa)? Máy sẽ tắt kể cả khi đã đóng tool và kể cả khi còn ứng dụng khác đang mở (ép đóng — hãy LƯU công việc trước)."* Lưu mọi việc khác, rồi bấm <kbd>Đồng ý</kbd>. Bấm <kbd>Huỷ bỏ</kbd> nếu chưa muốn đặt.
+
+6. Thông báo **Đã hẹn tắt máy lúc HH:MM.** hiện lên. Dòng trạng thái đầu thẻ đổi thành **Đang hẹn tắt lúc HH:MM (còn N′).** và thanh trên cùng của tool hiện nhãn **⏻ Tắt máy HH:MM (còn N′)**. Đó là dấu hiệu đã đặt xong.
+
+</Steps>
+
+## Huỷ lịch
+
+Bấm <kbd>✖ Huỷ lịch</kbd> trong thẻ này, hoặc bấm nhãn **⏻ Tắt máy …** ở thanh trên cùng để mở Cài đặt, chọn nhóm **🖥 Windows & tắt máy**, rồi bấm <kbd>✖ Huỷ lịch</kbd>. Thông báo **Đã huỷ lịch tắt máy.** hiện lên, dòng trạng thái về **Chưa hẹn lịch nào.**
+
+## Tuỳ chọn
+
+| Ô / nút | Làm gì | Mặc định · lưu ý |
+| --- | --- | --- |
+| **Sau (phút)** | Hẹn tắt sau N phút. Phải là số nguyên. | Ô nhập là `60`. |
+| **Lúc giờ (HH:MM)** | Hẹn tắt đúng giờ. Nhận `23:00`, `2300`, `23h00`, `23.00`. | Ô nhập là `23:00`. Nếu giờ này hôm nay đã qua thì tính sang **ngày mai**. |
+| Dòng xem trước | Cho biết máy sẽ tắt lúc mấy giờ và còn bao lâu. | Chữ đỏ nghĩa là giờ nhập chưa hợp lệ. |
+| <kbd>✅ Đặt lịch tắt máy</kbd> | Hỏi xác nhận rồi đặt lịch với Windows. | Bấm hai lần liền cũng chỉ đặt một lần. |
+| <kbd>✖ Huỷ lịch</kbd> | Huỷ lịch tắt máy đang chờ. | Bấm khi chưa có lịch cũng không sao. |
+
+<Aside type="danger" title="Máy tắt ép, không chờ lưu">
+Khi tới giờ, Windows **ép đóng mọi ứng dụng** đang mở rồi tắt máy, kể cả ứng dụng còn thay đổi chưa lưu. Hãy lưu mọi việc khác trước khi đặt lịch.
+</Aside>
+
+<Aside type="caution" title="Nhãn trên thanh trên cùng chỉ hiện khi tool đang mở">
+Nếu bạn đóng tool rồi mở lại, nhãn **⏻ Tắt máy …** và dòng trạng thái có thể không còn hiện, **nhưng lịch của Windows vẫn còn đó**. Muốn chắc chắn bỏ lịch, bấm <kbd>✖ Huỷ lịch</kbd>.
+</Aside>
+
+## Lỗi hay gặp
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Số phút phải là số nguyên (ví dụ: 30). | Ô **Sau (phút)** không phải số nguyên. | Gõ số nguyên như `30`. |
+| Giờ không hợp lệ: … Hãy nhập dạng HH:MM. | Giờ gõ sai dạng. | Gõ lại dạng `23:00`. |
+| Giờ không hợp lệ: … Giờ 0-23, phút 0-59. | Giờ hoặc phút nằm ngoài khoảng cho phép. | Giờ từ 0 đến 23, phút từ 0 đến 59. |
+| Giờ hẹn phải ở tương lai. | Hẹn sau 0 phút (hoặc số âm). | Nhập số phút lớn hơn 0. |
+| Không gọi được lệnh tắt máy: … / Không đặt được lịch tắt máy. | Windows không nhận lệnh. | Thử lại. Vẫn lỗi thì gửi nguyên câu thông báo cho hỗ trợ. |

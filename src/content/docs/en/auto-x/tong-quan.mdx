@@ -1,0 +1,64 @@
+---
+title: Auto posting on X overview
+description: Understand how the Auto đăng X section works and the steps from adding an X account to the tool posting on x.com on a schedule.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The **🐦 Auto đăng X** (*Auto post on X*) section in the left sidebar posts videos (and images, text posts) to the **X wall of your account (x.com)** automatically at the times you set, using the X accounts managed in the tool. Each posting job is a **page**: one account (or several taking turns) + one folder of videos + a set of times.
+
+<TutorialVideo id="auto-x-tong-quan" />
+
+Tabs, pages and page groups work the same as in the fanpage section. For the shared parts see [Auto posting overview](/en/auto-dang/tong-quan/). This page only covers what is specific to X.
+
+## From start to finish
+
+<Steps>
+
+1. **Add X accounts** to the tool, see [Add X accounts](/en/auto-x/them-acc-x/).
+
+2. **Log the accounts in** with cookies or with Google, see [Log in X accounts](/en/auto-x/dang-nhap-cookie-x/).
+
+3. (Optional) **Install NordVPN** for the accounts so they post from their own IP, see [NordVPN for X accounts](/en/auto-x/nordvpn/).
+
+4. **Create an X posting page** and pick accounts, see [Create an X posting page](/en/auto-x/tao-trang-dang-x/).
+
+5. **Choose the video folder** and how titles are set, see [Video folder and X post content](/en/auto-x/noi-dung-bai-x/).
+
+6. **Set the times**, then turn on auto posting, see [Times and schedule for X](/en/auto-x/lich-gio-dang-x/).
+
+</Steps>
+
+## Two kinds of tab
+
+Below the section name is a Notepad-style tab bar. The original tab is called **Mặc định - Công khai** (*Default - Public*). Click the **+** at the end of the bar to add your own tab; in the **Thêm tab** (*Add tab*) box pick one of two types:
+
+| Tab type | How it posts |
+| --- | --- |
+| **🌐 Công khai** (*Public*) | At each time slot (your computer's clock), the tool opens x.com and posts **right away**. |
+| **🕒 Đặt lịch** (*Scheduled*) | The tool uses X's own scheduling feature: the post is **scheduled** to go out at the time you declare. |
+
+A new tab is **empty**. Click <kbd>➕ Thêm trang X</kbd> (*Add X page*, in a Public tab) or <kbd>➕ Thêm trang X đặt lịch</kbd> (*Add scheduled X page*, in a Scheduled tab) to add a page. Double-click a tab name to rename it, click the **×** on a tab to delete it.
+
+## Toolbar and page table
+
+| Button / column | What it does |
+| --- | --- |
+| <kbd>➕ Thêm trang X</kbd> | Adds a new posting page to the open tab. |
+| <kbd>👤 Acc đăng bài</kbd> (*Posting accounts*) | Shows which account is in which schedule, and quickly creates schedules for many accounts. |
+| <kbd>🗑 Xoá</kbd> (*Delete*) | Deletes the selected page. The videos in the folder stay untouched. |
+| <kbd>🕒 Tạo giờ đăng bài</kbd> (*Generate posting times*) | Generates time lists that drift apart so several pages do not post at the same minute. |
+| <kbd>📊 Thống kê tab này</kbd>, <kbd>📜 Lịch sử acc tab này</kbd>, <kbd>🤝 Lịch sử tương tác tab này</kbd> | Statistics and history for the open tab only. |
+| **Chạy cùng lúc** (*Run at the same time*) | How many pages may post at once. The same account always queues, never runs twice at once. |
+| **Điều khiển** (*Controls*) column | <kbd>▶ Bật</kbd> (*On*) / <kbd>■ Tắt</kbd> (*Off*), <kbd>⚡ Đăng ngay</kbd> (*Post now*), <kbd>🌐 x.com</kbd> (opens x.com with the page's account), <kbd>Xoá</kbd>. |
+
+The **Fanpage / Đích** (*Target*) column of an X page always reads **Tường acc X** (*Account X wall*): posts go to the account's own profile.
+
+<Aside type="tip">
+Right-click a page to move it to a group or tab, turn auto posting on or off, **⚡ Đăng ngay 1 bài** (*Post 1 now*), rename or delete.
+</Aside>
+
+<Aside type="caution">
+When deleting or generating times, the confirmation may say "fanpage" even though you are on an X page. That is just the tool's generic wording; the action still applies to the X page.
+</Aside>

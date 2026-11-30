@@ -1,0 +1,103 @@
+---
+title: Thêm acc hàng loạt
+description: Dán cả danh sách acc (ID, mật khẩu, mail, 2FA, proxy…) để thêm cùng lúc, hoặc sửa hàng loạt các acc có sẵn.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Có sẵn danh sách acc từ nơi khác (mỗi dòng một acc) thì dán một lần vào hộp **Nhập hàng loạt** thay vì tạo từng acc. Tool tự đoán mỗi cột là gì, bạn chỉ cần kiểm lại.
+
+{/* ANH:BEGIN */}
+![Hộp Nhập hàng loạt: danh sách acc đã dán, định dạng cột và bảng xem trước](../../../assets/shots/tk-nhap-hang-loat.png)
+{/* ANH:END */}
+
+## Làm từng bước
+
+<Steps>
+
+1. Ở tab **📋 Quản lý acc**, bấm <kbd>Nhập hàng loạt</kbd>. Đang đứng ở tab **📘 Facebook** thì hộp nhập acc Facebook, ở tab **🐦 X.com** thì nhập acc X. Ở tab **🌐 Tất cả**, hộp có thêm ô chọn **Nền tảng**.
+
+2. Dán danh sách vào ô lớn. Mỗi dòng một acc, các phần cách nhau bằng dấu `|` (hoặc phẩy, chấm phẩy, Tab, khoảng trắng). Dạng quen thuộc nhất:
+
+   ```text
+   61500000000000|matkhau|email@vidu.com|MA2FA|ip:cổng:user:pass
+   ```
+
+   Dòng trống và dòng bắt đầu bằng `#` bị bỏ qua. Dòng chữ phía trên ô sẽ ghi **đã nhận N dòng**.
+
+3. Nhìn hàng ô chọn dưới dòng **Định dạng cột (trái → phải)**. Tool đã tự điền (ví dụ **Uid**, **Pass**, **Email khôi phục**, **2FA**, **Proxy / ProxySsh**). Cột nào sai thì chọn lại trong ô đó. Cột không chắc, tool để **(bỏ qua)** cho bạn tự chọn. Bấm <kbd>🔍 Tự đề xuất</kbd> để tool đoán lại từ đầu.
+
+4. Kiểm tra **Dấu phân cách**. Nếu tool đoán sai, chọn lại trong ô này (**Dấu gạch đứng ( | )**, **Dấu phẩy ( , )**, **Chấm phẩy ( ; )**, **Tab (Excel)**, **Khoảng trắng**).
+
+5. Muốn xếp tất cả acc vào một nhóm, gõ hoặc chọn tên ở ô **Đưa vào nhóm**. Gõ tên mới thì nhóm mới được tạo.
+
+6. Xem bảng **Xem trước** bên dưới: các cột và vài dòng đầu phải khớp dữ liệu bạn dán.
+
+7. Bấm <kbd>Nhập N acc</kbd>. Chờ khung thông báo xanh **Đã thêm N acc…** hiện ở cuối hộp.
+
+</Steps>
+
+## Tuỳ chọn trong hộp
+
+| Ô / nút | Làm gì |
+| --- | --- |
+| **Nền tảng** | Chỉ hiện ở tab **Tất cả**. Chọn **Facebook** hoặc **X.com**. |
+| **Dấu phân cách** | Ký tự ngăn các cột. Tool tự đoán theo dữ liệu. |
+| **Đưa vào nhóm** | Xếp mọi acc vừa nhập vào nhóm này. Để trống là không nhóm. |
+| **Gán User Agent (mỗi acc 1 UA ngẫu nhiên)** | Tích loại UA (ví dụ **TV**), mỗi acc mới được gán một UA ngẫu nhiên thuộc loại đó. Dòng nào đã có cột UserAgent thì giữ UA của dòng đó. Nếu thấy chữ *"Chưa có file User Agent trong thư mục useragent/."* nghĩa là chưa có loại UA nào để chọn. |
+| <kbd>Nhập N acc</kbd> | Thực hiện. Mờ đi khi chưa có dòng nào. |
+
+## Các cột có thể chọn (acc Facebook)
+
+**(bỏ qua)**, **Uid**, **Pass**, **Cookie**, **Token**, **Proxy / ProxySsh**, **2FA**, **Email khôi phục**, **Pass email khôi phục**, **Phone**, **UserAgent**, **Facebook Name**, **Ngày sinh**, **Giới tính**, **Friends**, **Groups (FB)**, **Ghi chú**, **Email khôi phục của email KP**, **Nhóm (trong tool)**.
+
+Bắt buộc phải có một cột **Uid**. Thiếu thì tool báo *"Phải có ít nhất một cột là “ID acc”."*
+
+## Kết quả và dòng bị bỏ qua
+
+Khung kết quả dưới bảng đổi màu: xanh khi thêm hết, vàng khi có dòng bị bỏ qua, đỏ khi không thực hiện được. Khung liệt kê tối đa 15 dòng lỗi đầu tiên, kèm *"… và N dòng nữa."* nếu còn.
+
+<Aside type="caution" title="Các lỗi theo dòng thường gặp">
+- **Dòng N: ID '…' đã tồn tại trong danh sách.** Acc này đã có trong bảng. Dòng đó bị bỏ qua, các dòng khác vẫn được thêm.
+- **Dòng N: thiếu ID acc.** Dòng không có giá trị ở cột **Uid**. Kiểm lại dấu phân cách hoặc thứ tự cột.
+- **Dòng N: Sai định dạng proxy. Ví dụ: 1.2.3.4:8080:user:pass.** Proxy của dòng đó gõ sai. Cả dòng bị bỏ qua. Sửa proxy rồi dán lại riêng dòng đó.
+- **Dòng N: Cổng proxy không hợp lệ: '…'.** Phần cổng không phải số.
+</Aside>
+
+## Thêm acc X
+
+Chọn nền tảng X thì hộp có tiêu đề **Nhập hàng loạt acc X** và các cột khác: **User X**, **Pass X**, **Gmail**, **Pass Gmail**, **Mail KP Gmail**, **2FA Gmail**, **Cookie X**. Dạng mặc định:
+
+```text
+user_x|pass_x|email@vidu.com|matkhau_gmail|MA2FA
+```
+
+Hoặc chỉ cần user và cookie: `user_x|auth_token=…; ct0=…`. Bảng **Xem trước** của acc X có thêm cột **Lỗi**, và dòng chữ cuối ghi **N hợp lệ · M lỗi**. Bắt buộc có cột **User X**, thiếu thì báo *"Phải có ít nhất một cột là “User X”."*
+
+Lỗi theo dòng của acc X: *"trường đầu phải là user X"*, *"thiếu pass X"* (dòng không có mật khẩu lẫn cookie), *"đã có trong danh sách"*. Chi tiết xem [Acc X.com](/tai-khoan/acc-x/).
+
+## Sửa hàng loạt theo danh sách (acc Facebook)
+
+Muốn đổi mật khẩu, 2FA, proxy… của nhiều acc **có sẵn**, mỗi acc một giá trị riêng:
+
+<Steps>
+
+1. Chuột phải vào một acc Facebook, chọn **✏️ Sửa**, rồi **Sửa custom (hàng loạt)...**. Hộp **Sửa hàng loạt (custom)** mở ra.
+
+2. Dán danh sách, mỗi dòng một acc, **bắt buộc có cột Uid** để tool biết sửa acc nào. Ví dụ chỉ đổi mật khẩu:
+
+   ```text
+   61500000000000|matkhaumoi
+   ```
+
+3. Chọn cột cho từng phần, giống hộp nhập. Cột nào không chọn hoặc ô trống thì **giữ nguyên** giá trị cũ.
+
+4. Bấm <kbd>Cập nhật N dòng</kbd>. Chờ thông báo **Đã cập nhật N acc.**
+
+</Steps>
+
+Lỗi theo dòng: *"Dòng N: không có acc … trong bảng"*, *"Dòng N: thiếu Uid"*. Nếu quên cột Uid: *"Định dạng phải có một cột Uid để biết sửa acc nào."* Hộp này chỉ dùng cho acc Facebook.
+
+<Aside type="tip">
+Muốn đặt **cùng một giá trị** (cùng nhóm, cùng trạng thái, cùng ghi chú…) cho nhiều acc, dùng **Sửa nhiều trường cùng lúc**, xem [Sửa thông tin acc](/tai-khoan/sua-acc/).
+</Aside>

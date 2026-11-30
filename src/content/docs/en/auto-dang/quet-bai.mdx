@@ -1,0 +1,104 @@
+---
+title: Scan posts (Facebook groups, YouTube, TikTok)
+description: Scan posts from Facebook groups or videos from YouTube/TikTok into a waiting table, filter by topic with AI, then send them to a group page to repost.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+**🔎 Quét bài** (Scan posts) collects content (text, photos, video) from **Facebook groups** using your accounts, or **videos from YouTube / TikTok** using yt-dlp, and brings it into a **posts waiting to be processed** table. From that table you filter, edit, then **send it to a group page** to repost on schedule.
+
+<Aside type="caution">
+Only repost content you **have the right to reuse**. The tool reminds you of this in the **Quét video** box.
+</Aside>
+
+<TutorialVideo id="auto-dang-quet-bai" />
+
+## Step by step
+
+<Steps>
+
+1. You need **at least one group page** to receive posts (tab **👥 Auto đăng nhóm**, click **➕ Thêm nhóm**). Without one, the **Lịch nhóm nhận bài** (Group page that receives posts) box shows `(chưa có lịch nhóm)` (no group page yet).
+
+2. In **👥 Auto đăng nhóm**, click the <kbd>🔎 Quét bài</kbd> button (the row right below the page title). The Scan screen opens; click the button again to return to the page list.
+
+3. Click <kbd>⚙ Cài đặt quét</kbd> (Scan settings) to adjust the options (table below). The **Đang dùng:** (In use:) strip above summarizes the options currently on.
+
+4. Choose how to scan:
+   - <kbd>🔎 Quét bài nhóm</kbd>: one account, one group.
+   - <kbd>🔎 Quét hàng loạt</kbd> (Scan in bulk): many accounts, one group each, in parallel.
+   - <kbd>▶ Quét video (yt-dlp)</kbd>: YouTube / TikTok videos.
+   - <kbd>✍ Thêm bài tay</kbd> (Add a post by hand): type a caption and choose photos yourself.
+
+5. Fill the dialog following the notes below and click **Quét** (Scan). The tool scans **in the background**: progress shows in the **Tác vụ** (Tasks) bar, one result row per account.
+
+6. Wait until post rows appear in the table with the status **Sẵn sàng** (Ready). A summary like `Xong: N bài từ M acc` (Done: N posts from M accounts) means success.
+
+7. Choose the **Lịch nhóm nhận bài**, then click <kbd>➡ Gửi N bài vào nhóm</kbd> (Send N posts to the group page; with no row ticked it sends every post in the table). The posts **leave the table** and sit in that page's **Bài chờ đăng**, where the tool rewrites captions with AI automatically. The tool then switches you to the group page that received them.
+
+</Steps>
+
+## Ways to scan
+
+### Scan a group (one account)
+
+The box **🔎 Quét nhóm mới** (Scan a new group):
+
+| Field | What it does |
+| --- | --- |
+| **Dùng acc (cookie + proxy)** (Use account) | Choose a Facebook account that has a profile. |
+| **Link nhóm** (Group link) | A link like `https://www.facebook.com/groups/...` (must contain `/groups/`). |
+| **Số bài** (Number of posts) | From 1 to 200 (default 20). |
+
+The account must be **signed in to Facebook and a member of the group**. The tool opens the group in a browser using the account's cookie and proxy and scrolls the feed until it has enough posts or runs out (about 50 posts take 1 to 2 minutes).
+
+### Bulk scan
+
+The box **🔎 Quét hàng loạt**: tick several accounts in the left column and paste the group links in the right column, **one link per line**. The first ticked account scans line 1, the second scans line 2... The table below shows whether each pair matched (`OK`) or failed (`thiếu link` missing link, `link không phải nhóm` not a group link, `chưa tạo profile` no profile). Click <kbd>Quét tất cả</kbd> (Scan all). The post count is **per account**.
+
+### Scan video (yt-dlp)
+
+The box **▶ Quét video bằng yt-dlp**:
+
+| Field | What it does |
+| --- | --- |
+| **Nguồn** (Sources) | One channel, playlist or video link **or a keyword** per line (a line that is not an `http` link is searched on YouTube). |
+| **Số video mỗi nguồn** (Videos per source) | From 1 to 50 (default 10). |
+| **Bỏ video dài hơn (phút)** (Skip videos longer than (minutes)) | Default 10; `0` means no limit. |
+
+The tool **lists first** (no download), drops videos already present or too long, filters by topic (if on), then **downloads only the videos it keeps**. The video title becomes the original caption to rewrite.
+
+### Add a post by hand
+
+The box **✍ Thêm bài viết tay**: type a **Caption**, click **Chọn ảnh...** (Choose photos), click **Thêm** (Add). The post enters the table like a scanned one. If **Tự gửi** (auto send) is on, it goes straight to the group page.
+
+## Scan settings
+
+| Option | Meaning |
+| --- | --- |
+| **🤖 Quét xong tự lọc, chỉ giữ bài đúng chủ đề (Gemini Cookie)** (After scanning, auto-filter and keep only on-topic posts) | After each scan, AI drops off-topic posts. Fill **Chủ đề cần giữ** (Topic to keep); the box comes prefilled with a sample topic about AI videos, so edit it for your channel. Off-topic posts are deleted along with their downloaded photos / videos. **If Gemini fails or the cookie is not connected, everything is kept**, nothing is deleted by mistake. |
+| **➡ Quét xong tự gửi vào Auto đăng nhóm (rồi xào ở đó)** (After scanning, auto-send to Auto post to groups) | When on, scanned posts go straight into the **Bài chờ đăng** of the chosen **Lịch nhóm nhận bài**. When off, you send manually with **➡ Gửi**. |
+| **Lịch nhóm nhận bài** | The group page that receives posts (shown as `page name — target group`). |
+| **Quét ẩn (không hiện cửa sổ trình duyệt)** (Hidden scan) | On by default: scans silently without showing a window. If a scan returns fewer posts than usual, untick it. |
+| **Bỏ qua bài đã quét / đã gửi / đã xoá trước đó** (Skip posts already scanned / sent / deleted) | On by default. The tool remembers processed posts (it shows `đang nhớ N bài`, remembering N posts) and does not bring them back on later scans. |
+| <kbd>♻ Quên lịch sử</kbd> (Forget history) | Clears that memory: later scans pick up already-processed posts again. The tool asks for confirmation. |
+| **Setup AI** | AI provider, key and prompt templates used for **caption rewriting**. See [AI setup](/en/auto-dang/cau-hinh-ai/). |
+
+## Working with the posts table
+
+| Column / button | Meaning |
+| --- | --- |
+| **Ảnh / Video** | `🖼 N` means N photos, `🎬 1` means a video is present, `🎬✖ chưa có` means the post has a video that could not be downloaded, `chỉ chữ` means a text-only post. |
+| **Tình trạng** (Status) | **Sẵn sàng** (Ready), **Thiếu video** (Video missing), or **Đã gửi · thiếu video** (Sent but video missing: download the video and send again). |
+| <kbd>Xem</kbd> (View) or double-click a row | The **👁 Xem / đổi bài đã quét** (View / edit a scanned post) box: read it fully, edit the **Caption gốc** (original caption), drop photos (untick), **▶ Phát video** (play), **⬇ Tải video** (download), **🌐 Mở link nguồn** (open source link), **🔗 Chép link** (copy link), **📂 Mở nơi lưu** (open location). You can only **remove** photos, not add foreign ones. Click **Lưu thay đổi** (Save changes). |
+| <kbd>⬇ Tải video</kbd> (or **⬇ Tải video thiếu**) | Downloads video for the selected posts (or all posts) that still lack one. |
+| <kbd>🧹 Lọc chủ đề</kbd> (Filter by topic) | Manually filters the selected posts by topic using Gemini Cookie. The tool asks for confirmation because **off-topic posts are deleted from the table**. |
+| <kbd>🗑 Xoá N bài</kbd> / <kbd>🗑 Xoá hết</kbd> (Delete) | Deletes posts from the table together with their downloaded photos / videos. **Later scans will not bring them back** (use **♻ Quên lịch sử** to get them again). AI settings and prompt templates are kept. |
+
+<Aside type="note">
+Posts that were **sent** to a group page leave the table (the page's queue keeps its own copy). Editing a sent post here only changes the copy in this table, **the queue copy stays unchanged**. Posts missing video stay in the table so you can download the video and send again.
+</Aside>
+
+<Aside type="caution">
+Sending a post whose video could not be downloaded still goes through but **without the video**, and the tool says `⚠ N bài có video nhưng CHƯA tải được — đang gửi không kèm video. Bấm ⬇ Tải video rồi gửi lại.` (N posts have video that is not downloaded yet; sending without video; click Download video, then send again). Common scan errors: `link nhóm không hợp lệ` (invalid group link), `chưa tạo profile` (no profile), `acc đang bận việc khác` (the account is busy with something else; try again later), `không có trong bảng acc Facebook` (not in the Facebook account table).
+</Aside>

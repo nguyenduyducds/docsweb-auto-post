@@ -1,0 +1,89 @@
+---
+title: Posting accounts & rotation
+description: Choose the accounts that post for each page, let several accounts rotate, remove accounts, and quickly create many pages for many accounts.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Each posting page uses one or more **Facebook accounts** added in the **Quản lý acc** (Account manager) tab (the account must have a browser profile). With several accounts the tool lets them **take turns** posting, and an account that runs into trouble is set aside while the others keep posting normally.
+
+<TutorialVideo id="auto-dang-acc-luan-phien" />
+
+## Choose accounts for one page
+
+<Steps>
+
+1. Open the page's settings panel (click its row) and go to step **1. Tài khoản đăng** (Posting accounts).
+
+2. Click <kbd>👤 Quản lý acc</kbd> (Manage accounts). A box titled **Quản lý acc — page name (Facebook) (N acc)** opens.
+
+3. Click <kbd>➕ Thêm acc</kbd> (Add accounts) and tick the accounts to use. **The first account in the list is the main one**; with several accounts they post in rotation.
+
+4. Click <kbd>Lưu danh sách acc (N tk)</kbd> (Save account list). The box returns to the table and the accounts are listed. The summary in step 1 becomes `N acc`.
+
+5. With 2 or more accounts a **Kịch bản** (Mode) box appears. Choose **Luân phiên mỗi bài** (Rotate every post) or **Mỗi acc đăng 1 ngày** (One account per day), see below.
+
+</Steps>
+
+| Button in the **Quản lý acc** box | What it does |
+| --- | --- |
+| <kbd>🗑 Bỏ acc đã chọn</kbd> (Remove selected accounts) | Removes accounts **from this page**. They stay in **Quản lý acc**. |
+| <kbd>↺ Mở lại acc bị dừng</kbd> (Reopen stopped accounts) | Lets stopped accounts post again (see [Account errors & reopening accounts](/en/auto-dang/acc-loi/)). Tick accounts to reopen only those. |
+| <kbd>📋 Mở ở tab Quản lý acc</kbd> | Jumps to the **Quản lý acc** tab with the selected accounts. |
+| <kbd>🔄 Làm mới</kbd> (Refresh) | Reloads the table. |
+
+The table columns are **STT** (No.), **UID acc**, **Name acc**, **Ghi chú** (Note), **Proxy**, **Nhóm** (Group), **Tình trạng acc** (Account status). The footer shows a summary and `bỏ acc sau 2 lần lỗi` (set aside after 2 errors) for Facebook.
+
+## Two rotation styles
+
+| Mode | How it runs |
+| --- | --- |
+| **Luân phiên mỗi bài** | After **one post** succeeds, the next turn goes to the next account (account 1 posts this slot, account 2 the next one...). |
+| **Mỗi acc đăng 1 ngày** | One account for the whole day; the next day another account takes over. |
+
+Only accounts that are **still usable** count. If the account whose turn it is fails, the tool **switches straight to the next account and posts that same item again**.
+
+<Aside type="note">
+If two pages share one account, the tool makes them **queue**, never overlap (two browsers cannot open the same account at once).
+</Aside>
+
+## Which accounts are set aside, and when
+
+| Situation | What the tool does |
+| --- | --- |
+| An account has ordinary errors in **2 slots (time slots) in a row** | It is **skipped** (chip **⛔ bỏ (lỗi 2 lần)**), and only the other accounts post. |
+| An account hits **checkpoint** or is **logged out** | Only **that account** is stopped; the others keep posting. |
+| An account is blocked for **spam** (group posting) | It rests for N days, then posts again by itself. |
+
+How to handle each case is in [Account errors & reopening accounts](/en/auto-dang/acc-loi/).
+
+## Quickly create many pages for many accounts
+
+Use this when you have many accounts and want one page per account, or want to merge several accounts into one rotating page.
+
+<Steps>
+
+1. In the tab toolbar click <kbd>👤 Acc đăng bài</kbd>. The box lists **every Facebook account** with a column **Đang nằm trong lịch** (Currently in schedules), showing which pages each account already belongs to.
+
+2. Filter if needed: **Tất cả** (All), **Đã trong lịch** (Already in schedules), **Chưa có lịch** (No schedule yet), the **Mọi nhóm acc** (All account groups) box, the **Tìm UID / tên / ghi chú…** (Search) box. Tick the accounts to use (the <kbd>Chọn tất cả</kbd> button selects the current filtered result).
+
+3. Click <kbd>➕ Tạo lịch cho acc đã chọn (N tk)</kbd> (Create schedules for the selected accounts). Choose **Cách tạo** (How to create):
+   - **Mỗi acc 1 lịch riêng** (One schedule per account): one page per account, named after the account.
+   - **Gộp thành 1 lịch đăng luân phiên** (Merge into one rotating schedule): a single shared page; you must type a **Tên lịch gộp** (Merged schedule name).
+
+4. (Optional) choose **Cho vào nhóm** (Add to group) and **Sao chép cấu hình từ lịch mẫu** (Copy settings from a template schedule): this copies posting times, run mode, video folder, title settings, interaction template... but **not** the accounts, the destination and the post queue. In the group section there is a **Link nhóm Facebook đích** (Target Facebook group link) box to prefill the group for every new page.
+
+5. Click <kbd>Tạo N lịch</kbd> (or <kbd>Tạo 1 lịch gộp</kbd>). The tool says `Đã tạo N lịch cho M acc` (Created N schedules for M accounts).
+
+</Steps>
+
+To add accounts to an **existing page**: tick the accounts, click <kbd>📥 Thêm vào lịch có sẵn (N tk)</kbd> (Add to an existing schedule), choose the page and click <kbd>Thêm vào lịch</kbd>. The new accounts post in rotation with the old ones. To remove an account from a page, click the **✕** on the page chip in the **Đang nằm trong lịch** column.
+
+<Aside type="caution">
+Pages created this way are all **OFF**. Choose the target group / video folder, check the times, and only then click **▶ Bật**. If a chosen account already sits in another page, the box warns `acc đã chọn đang nằm trong lịch khác — tạo lịch mới thì acc sẽ nằm ở nhiều lịch cùng lúc` (the selected accounts are already in other schedules; a new schedule will put them in several at once). That is allowed, but those pages will have to queue for each other.
+</Aside>
+
+<Aside type="tip">
+Adding accounts, entering proxies and cookies, and creating profiles are done in the **Quản lý acc** tab, not here. An account that is no longer in the table is reported as `acc không còn trong bảng` when you turn the page on.
+</Aside>

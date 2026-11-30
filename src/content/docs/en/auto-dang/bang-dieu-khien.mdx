@@ -1,0 +1,77 @@
+---
+title: The control panel of one page
+description: How to open and fill in a posting page's settings panel, read the ready-to-post bar, save, test-post and turn on auto posting.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The control panel is the settings window of **one** page. Everything you need to fill in (accounts, destination, content, times, interaction) lives here, split into 5 steps, and the bar at the top tells you what is still missing before posting can start.
+
+<TutorialVideo id="auto-dang-bang-dieu-khien" />
+
+## Step by step
+
+<Steps>
+
+1. In the page table, **click a row** (not a button). The settings panel opens as a window titled **⚙ Cấu hình: page name** (Settings: page name).
+
+2. Look at the **Sẵn sàng đăng** (Ready to post) bar at the top. If it is amber, the text says **Còn N việc cần xử lý trước khi đăng** (N things left to do before posting), with a **!** chip per step. Click a chip to jump to that step.
+
+3. Go through the steps in the left column: **1. Tài khoản đăng** (Posting accounts), **2. Nơi đăng** (Where to post), **3. Nội dung** (Content), **4. Lịch & tương tác** (Schedule & interaction), **5. Nhật ký** (Log). A finished step shows **✓**; an unfinished one shows **!** with a one-line summary under it.
+
+4. Click <kbd>💾 Lưu cấu hình</kbd> (Save settings) in the bottom bar. The text on the left changes from **● Có thay đổi chưa lưu** (Unsaved changes) to **Mọi thay đổi đã được lưu.** (All changes saved.)
+
+5. Click <kbd>▶ Đăng thử 1 bài</kbd> (Test-post 1) to really post one item (the tool asks for confirmation, and warns that the video will be deleted if **Đăng xong xoá video** is on).
+
+6. When the **Sẵn sàng đăng** bar turns green, click <kbd>▶ Bật tự động đăng</kbd> (Turn on auto posting). The button becomes <kbd>■ Tắt tự động đăng</kbd> (Turn off) and the bar says **Đang chạy tự động** (Running automatically).
+
+</Steps>
+
+<Aside type="note">
+Click <kbd>← Quay lại trang</kbd> (Back to pages) in the top corner: if there are unsaved changes the tool **saves them first and then closes**. If saving fails (for example a mistyped time) the window stays open so you can fix it.
+</Aside>
+
+## The five steps
+
+| Step | What you do | Details |
+| --- | --- | --- |
+| **1. Tài khoản đăng** | Choose posting accounts, the rotation style, reopen stopped accounts. | [Posting accounts & rotation](/en/auto-dang/acc-luan-phien/) |
+| **2. Nơi đăng** | The fanpage or Facebook group that receives the posts. | [Fanpage](/en/auto-dang/dang-fanpage/), [Groups](/en/auto-dang/dang-nhom/) |
+| **3. Nội dung** | Where videos / photos / text come from. The **Cách thêm nội dung** (How to add content) box picks the working mode. | [Fanpage](/en/auto-dang/dang-fanpage/), [Groups](/en/auto-dang/dang-nhom/), [Post queue](/en/auto-dang/hang-doi-bai/) |
+| **4. Lịch & tương tác** | Posting times, how to post, interaction before posting, delete the video afterwards. | [Time slots](/en/auto-dang/moc-gio/), [Scheduled fanpage posts](/en/auto-dang/dat-lich-fanpage/) |
+| **5. Nhật ký** | The results of the page's latest runs. | [Stats, history & logs](/en/auto-dang/thong-ke-lich-su/) |
+
+## Shared buttons and fields
+
+| Field / button | What it does |
+| --- | --- |
+| **Trạng thái** (Status) | The page's status chip, with an `mm:ss` countdown when the page runs in **Cách nhau N phút** (Every N minutes) mode. |
+| **Tên gợi nhớ** (Label) | The page's name in the list. Edit it, then click **Lưu cấu hình**. |
+| <kbd>💾 Lưu cấu hình</kbd> | Saves all changes. The tool checks everything first and only then writes: a mistyped time means **nothing changes** and an error is shown. |
+| <kbd>▶ Đăng thử 1 bài</kbd> | Posts the next item from the folder to the configured destination right now. Saves first if something changed. Greyed out while the page is posting. |
+| <kbd>▶ Bật tự động đăng</kbd> / <kbd>■ Tắt tự động đăng</kbd> | The main switch. Turning on while something is missing is **refused** and the tool says what is missing. |
+| **🤝 Tương tác trước khi đăng** (Interact before posting) | Pick an interaction template; default **Tắt (không tương tác)** (Off). See below. |
+| **Đăng xong xoá video** (Delete video after posting) | After a successful post the video file (and its `.txt` companion) is deleted from the folder. It is in step **4** for fanpage pages; for group pages it is inside step **3** when you choose **🎬 Đăng video** (labelled **Đăng xong xoá video khỏi thư mục**). |
+
+### Interaction before posting
+
+The **Mẫu tương tác** (Interaction template) list comes from the tool's **🤝 Tương tác** (Interaction) tab. When a page has a template, **before each post** the account watches Reels and likes posts according to the template (so the account looks more natural) and only then posts. If interaction fails, the tool **skips the error and still posts**. The step **4** summary shows `tương tác: <template name>` or `không tương tác` (no interaction). Create templates in the **🤝 Tương tác** tab.
+
+## When turning on reports something missing
+
+If you click turn-on and the tool refuses, it says `page name còn thiếu: …` (is missing). Items you may see:
+
+- `thư mục video (chưa chọn hoặc không tồn tại)` (video folder not chosen or does not exist).
+- `giờ đăng (chưa đặt mốc nào)` (no posting times), `số phút giãn cách` (minutes between posts), `khung giờ đặt lịch (chưa thêm khung nào)` (no schedule slots), `múi giờ page` (page time zone).
+- Fanpage: `ID fanpage`, `acc đăng (cần phiên đăng nhập để vào Business Suite)` (posting account, needs a signed-in session), `token của fanpage (cách đăng Graph API cần token)`.
+- Group: `link nhóm` (group link), `acc đăng`.
+- `acc không còn trong bảng: …` if the account was removed in the **Quản lý acc** (Account manager) tab.
+
+<Aside type="tip">
+Do not change the folder or accounts of a page that is in the middle of posting. To pause, click <kbd>■ Tắt tự động đăng</kbd> first, edit, then turn it back on.
+</Aside>
+
+<Aside type="caution">
+**Mọi thay đổi đã được lưu.** only applies to fields you saved with **Lưu**. A few fields (AI title mode, title language, **Cách thêm nội dung**, interaction template, rotation style) **save immediately** when you choose a value, with no save click needed.
+</Aside>

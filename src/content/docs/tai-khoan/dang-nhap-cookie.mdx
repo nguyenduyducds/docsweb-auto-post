@@ -1,0 +1,112 @@
+---
+title: Đăng nhập bằng cookie
+description: Đưa acc Facebook vào tool bằng cookie đã có, lấy lại cookie mới từ profile, kiểm tra cookie và xuất cookie ra file.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Cookie là "chìa khoá đăng nhập" Facebook lưu trong trình duyệt. Có cookie thì tool vào acc mà **không cần gõ mật khẩu hay mã 2FA**. Đây là cách nhanh nhất nếu bạn có sẵn cookie của acc.
+
+{/* ANH:BEGIN */}
+![Hàng nút có Đăng nhập cookie, Đăng nhập Web, Lấy thông tin, Lấy Cookie, Lấy Token](../../../assets/shots/tk-nut-dang-nhap.png)
+
+![Thông báo đang chạy và thanh tác vụ sau khi bấm Đăng nhập cookie](../../../assets/shots/tk-dang-nhap-cookie.png)
+{/* ANH:END */}
+
+## Làm từng bước
+
+<Steps>
+
+1. Đảm bảo acc đã có cookie. Có ba chỗ để dán cookie: cột **Cookie** khi [Nhập hàng loạt](/tai-khoan/nhap-hang-loat/), tab **Cookie & 2FA** khi [Tạo profile](/tai-khoan/tao-profile/), hoặc chuột phải, **✏️ Sửa**, **Sửa cookie...**. Cột **Cookie** của bảng hiện số cookie đã lưu.
+
+2. Nên gán proxy cho acc trước, xem [Gán và đổi proxy](/tai-khoan/proxy/).
+
+3. Tích acc, bấm <kbd>Đăng nhập cookie</kbd> (hoặc chuột phải, **🔑 Đăng nhập với cookie**). Việc này chạy luôn, không hỏi lại.
+
+4. Chờ thông báo **Đang chạy Đăng nhập với cookie trên N acc — xem ở thanh Tác vụ.** Firefox của từng acc lần lượt mở Facebook để thử.
+
+5. Chờ tác vụ xong. Acc vào được thì cột **Trạng thái** ghi **✅ Live**, tool lưu lại **cookie tươi** và đóng Firefox. Muốn dùng acc thì bấm <kbd>▶ Mở</kbd>.
+
+</Steps>
+
+Cookie dán vào được các dạng sau, tool tự nhận:
+
+- Chuỗi gọn: `c_user=…; xs=…; …`
+- JSON xuất từ tiện ích Cookie-Editor hoặc EditThisCookie.
+- File Netscape (`cookies.txt`).
+
+Số acc chạy cùng lúc theo ô **Luồng**. Acc chưa có profile thì tool tự tạo trước.
+
+## Tool làm gì phía sau
+
+- Nạp cookie đã lưu vào profile, mở Facebook và **kiểm tra bằng phiên thật** xem đã vào chưa.
+- Nếu profile đang giữ một phiên **mới hơn** cookie đã lưu, tool dùng phiên đó chứ không ghi đè (ghi đè sẽ giết phiên đang sống).
+- Phiên trong profile chết thì tool thử lại bằng cookie đã lưu.
+- Cookie chết mà acc có mật khẩu, và không bị checkpoint, thì tool **tự chuyển sang Đăng nhập Web** (xem [Đăng nhập Web](/tai-khoan/dang-nhap-web/)).
+
+<Aside type="caution" title="Khi cookie không dùng được">
+Cột **Trạng thái** ghi **🍪 Cookie chết** và tác vụ báo lý do ở bảng **Kết quả**. Các lý do thường gặp:
+- *"acc bị CHECKPOINT (Facebook đòi xác minh) — cookie không dùng được; gỡ checkpoint bằng tay rồi Đăng nhập web (id|pass|2fa)"*
+- *"Facebook đòi mã 2 bước — dùng Đăng nhập web (id|pass|2fa) để tool tự điền TOTP"*
+- *"Facebook chuyển sang trang khôi phục acc — acc bị khoá/hạn chế, cookie vô dụng"*
+- *"Facebook đã huỷ phiên này (đổi mật khẩu / đăng xuất mọi thiết bị / IP đổi) — cần Đăng nhập web"*
+- *"Facebook không nhận cookie này (đã bị thu hồi) — cần Đăng nhập web (id|pass|2fa)"*
+- *"… (acc chưa có mật khẩu nên không tự đăng nhập web được)"*: bổ sung mật khẩu rồi thử lại.
+
+Cách sửa chung được tool nhắc: *"Cách sửa: chuột phải acc → 🌐 Đăng nhập web (id|pass|2fa)."*
+</Aside>
+
+<Aside type="caution">
+- **Các acc đã chọn chưa lưu cookie.** Không acc nào có cookie. Dán cookie rồi thử lại.
+- Trong bảng Kết quả, dòng **chưa có profile hoặc chưa lưu cookie**: acc đó bị bỏ qua. Tên tác vụ cũng ghi *"bỏ qua N acc chưa lưu cookie"*.
+</Aside>
+
+<Aside type="tip">
+Cookie lấy ở mạng khác mà mở bằng IP máy thì Facebook rất hay huỷ phiên ngay lần đầu. Hãy gán đúng proxy (cùng khu vực với nơi lấy cookie nếu được) trước khi đăng nhập.
+</Aside>
+
+## Kiểm tra cookie đã lưu
+
+Bấm <kbd>🔍 Check ▾</kbd> rồi **Check cookie** (hoặc chuột phải, **🔍 Check**, **Check cookie**). Tool **không ra mạng**, chỉ xem acc có cookie đăng nhập (`c_user`) chưa. Hộp **Check cookie** báo: **Có cookie đăng nhập: N acc. Thiếu cookie: M acc.**, kèm danh sách acc thiếu. Cuối hộp có nhắc: cookie có sẵn chưa chắc còn sống, hãy dùng **Check Tài Khoản** để biết chắc, xem [Check tài khoản](/tai-khoan/check-trang-thai/).
+
+## Lấy lại cookie mới từ profile
+
+Dùng khi bạn **đã đăng nhập tay** trong Firefox của acc (hoặc đã Đăng nhập Web) mà cookie lưu trong bảng còn là bản cũ.
+
+<Steps>
+
+1. Tích acc, bấm <kbd>Lấy Cookie</kbd> (hoặc chuột phải, **🍪 Lấy lại cookie mới (từ profile)**).
+
+2. Nếu có acc đang mở, tool hỏi: *"N acc đang mở trình duyệt. Tool sẽ ĐÓNG trình duyệt của các acc đó để lấy cookie đầy đủ. Tiếp tục?"* Bấm **Đồng ý**.
+
+3. Chờ tác vụ xong. Kết quả ghi, ví dụ **lấy lại cookie 3/4 acc — 1 acc chưa đăng nhập trong profile**. Cột **Cookie** cập nhật số mới.
+
+</Steps>
+
+Acc chưa đăng nhập trong profile (không thấy `c_user`) bị báo lỗi *"chưa đăng nhập (không thấy c_user trong profile)"* và **giữ nguyên cookie cũ**, không bị ghi đè bằng ô trống. Acc chưa có profile báo *"chưa có profile"*.
+
+## Xuất cookie ra file
+
+<Steps>
+
+1. Chuột phải **một** acc, chọn **Xuất cookie từ profile**.
+
+2. Hộp **Lưu thành** của Windows mở ra, tên gợi ý dạng `<thư mục acc>_cookies.json`. Chọn chỗ lưu.
+
+3. Chờ thông báo **Đã xuất N cookie ra …** File là JSON kiểu Cookie-Editor, dùng được ở các tool khác.
+
+</Steps>
+
+Báo lỗi có thể gặp: *"Acc này chưa có profile."*, *"Profile chưa có cookie nào."*, *"Không ghi được file: …"*. Mục này mờ khi chọn nhiều acc.
+
+<Aside type="danger">
+File cookie xuất ra **cho phép vào acc mà không cần mật khẩu**. Giữ kín, đừng gửi cho người lạ.
+</Aside>
+
+## Xoá cookie đã lưu
+
+Chuột phải, **✏️ Sửa**, **Xoá cookie đã lưu**. Chỉ xoá cookie trong bảng, phiên đăng nhập trong profile trên đĩa vẫn còn. Xem [Sửa thông tin acc](/tai-khoan/sua-acc/).
+
+<Aside type="note">
+Ở **⚙ Cài đặt**, mục **Cách mở profile**, ô **Tự nạp cookie để đăng nhập khi mở (nếu profile chưa đăng nhập)** cho phép tool tự nạp cookie đã lưu mỗi khi bạn bấm **▶ Mở** mà profile chưa đăng nhập.
+</Aside>

@@ -1,0 +1,106 @@
+---
+title: Copy account data
+description: Quickly copy ID, password, 2FA, cookie or proxy of many accounts, or copy by your own template to paste into Excel or send to someone.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The tool has three levels of copying: copy **one kind of data** with one click, copy **by a template** you define, and the **Dữ liệu** (*Data*) window to look at the data and then copy single cells, columns or rows. With many accounts, each account is copied as **one line**.
+
+{/* ANH:BEGIN */}
+![The Dữ liệu (Data) dialog for the selected accounts](../../../../assets/shots/tk-du-lieu.png)
+{/* ANH:END */}
+
+## Quick copy of one kind of data
+
+<Steps>
+
+1. Tick the accounts you want to copy.
+
+2. Click <kbd>📋 Copy N tk ▾</kbd> on the third button row. A drop-down list opens.
+
+3. Choose the kind of data: **ID acc**, **Mật khẩu** (*Password*), **Mail khôi phục** (*Recovery mail*), **Secret 2FA**, **Mã 2FA hiện tại** (*Current 2FA code*), **Cookie**, **Proxy** or **Ghi chú** (*Notes*).
+
+4. Wait for the message at the top of the screen, for example **Đã copy mật khẩu của 3 acc.** (*Copied the passwords of 3 accounts.*) Now paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>) anywhere.
+
+</Steps>
+
+| Item | What gets copied |
+| --- | --- |
+| **Secret 2FA** | The secret key of the 2FA. |
+| **Mã 2FA hiện tại** | The 6-digit code valid right now, which changes every 30 seconds. Use it right after copying. |
+| **Proxy** | The proxy as one line, for example `http://user:pass@1.2.3.4:8080`. |
+| **Theo mẫu gần nhất: …** (*By the latest template*) | Copies using the template you used last time (see below). |
+| **📊 Xem chi tiết từng tab...** | Opens the **Dữ liệu** window (see below). |
+
+The right-click menu also has a **📋 Copy** item with similar entries, plus **Tuỳ chọn định dạng...** (*Format options*). **Mã 2FA** in the right-click menu only works for **one** account; with several the tool says *"Chức năng này chỉ áp dụng cho một acc."* (This function only applies to one account.)
+
+## Copy by your own template
+
+Use this when you need one line with several columns in exactly the order you want, for example to paste into another tool.
+
+<Steps>
+
+1. Tick the accounts, right-click, choose **📋 Copy**, then **Tuỳ chọn định dạng...**. The **Copy theo định dạng** (*Copy by format*) window opens and says *"Sẽ copy N acc, mỗi acc một dòng theo mẫu bên dưới."* (N accounts will be copied, one line each, by the template below.)
+
+2. Edit the **Mẫu copy** (*Copy template*) box, or click the field buttons under it to insert them. Each click automatically adds a `|` between it and the previous field.
+
+3. Check the **Xem trước** (*Preview*) box (first 3 lines) is what you want.
+
+4. Click <kbd>📋 Copy N dòng</kbd> (*Copy N lines*). Wait for **Đã copy N dòng.**
+
+</Steps>
+
+The default template, which is also the easiest example:
+
+```text
+{id}|{password}|{recovery_mail}|{twofa}|{proxy}
+```
+
+Each `{…}` is a "blank" that is replaced by each account's real data. The fields you can insert:
+
+| Field | Button in the window | Data |
+| --- | --- | --- |
+| `{id}` | ID acc | The account ID. |
+| `{password}` | Mật khẩu | The password. |
+| `{twofa}` | 2FA secret | The 2FA key. |
+| `{twofa_code}` | Mã 2FA hiện tại | The current 6-digit code. |
+| `{cookie}` | Cookie | The saved cookie. |
+| `{proxy}` | Proxy | The proxy as one line. |
+| `{proxy_host}`, `{proxy_port}` | Proxy host, Proxy port | Proxy address and port. |
+| `{proxy_user}`, `{proxy_pass}` | Proxy user, Proxy pass | Proxy username and password. |
+| `{recovery_mail}` | Email khôi phục | Recovery email. |
+| `{recovery_mail_password}` | Pass email KP | Recovery email password. |
+| `{recovery_mail_backup}` | Email KP của email KP | Second-level recovery email. |
+| `{group}` | Nhóm | Group name. |
+| `{status}` | Trạng thái | Chưa rõ, Live, Checkpoint, Die. |
+| `{note}` | Ghi chú | The note (line breaks become spaces). |
+| `{timezone}`, `{language}` | Múi giờ, Ngôn ngữ | Time zone and language detected from the proxy. |
+| `{folder}`, `{path}` | Tên thư mục, Đường dẫn profile | The account's profile folder. |
+
+<Aside type="tip" title="Proxy as ip:port:user:pass">
+`{proxy}` gives the form `http://user:pass@ip:port`. For `ip:port:user:pass` use the template `{proxy_host}:{proxy_port}:{proxy_user}:{proxy_pass}`.
+</Aside>
+
+A mistyped field name (not in the table) gives an empty cell with no error, so look at the **Xem trước** box. A template with a syntax error makes the preview say *"Mẫu sai: …"* (Wrong template) and clicking Copy reports an error. Leave the template box empty and click Copy: *"Chưa nhập định dạng."* (No format entered.) The template you just used is **remembered** for next time, and shows in the **Theo mẫu gần nhất** item of the <kbd>📋 Copy</kbd> button.
+
+## The Dữ liệu window: look first, then copy parts
+
+Click <kbd>📊 Dữ liệu N tk</kbd> (or the **📊 Xem chi tiết từng tab...** item). The **Dữ liệu N acc đã chọn** (*Data of N selected accounts*) window is a table with the main columns: ID acc, Mật khẩu, 2FA, Mã 2FA hiện tại, Mail khôi phục, Cookie, Proxy, Ghi chú, Nhóm, Trạng thái.
+
+| Action | Result |
+| --- | --- |
+| Click a cell | Copy just that cell. |
+| Click <kbd>⧉</kbd> at the top of a column | Copy the whole column, one line per account. |
+| Click <kbd>📋 1</kbd>, <kbd>📋 2</kbd>… at the start of a row | Copy the whole row using the ticked columns. |
+| Tick the boxes in the column headers, then click <kbd>📋 Copy các cột đã tích</kbd> | Merge several columns into one line per account. |
+| Choose **Ký tự ngăn cách** (*Separator*) | Vertical bar, **Tab (dán vào Excel)** (*Tab, to paste into Excel*), comma, colon or space. |
+| Tick the boxes in the **Acc** column | Copy only the ticked accounts. Nothing ticked means copy all. |
+| Right-click an account | A menu to copy single items, including **🔐 Mã 2FA mới (6 số)** (*New 2FA code*). |
+| <kbd>＋ Thêm cột</kbd> (*Add column*) | Show extra fields that have data. |
+| <kbd>⟳ Mã 2FA mới</kbd> | Refresh the 2FA code column (codes change every 30 seconds). |
+| <kbd>⚙ Copy theo định dạng riêng…</kbd> (at the bottom) | Switch to the copy-by-template view. Click <kbd>← Về bảng dữ liệu</kbd> (*Back to the data table*) to return. |
+
+<Aside type="caution">
+An empty cell gives *"Ô này đang trống, không có gì để copy."* (This cell is empty, nothing to copy.) An account without 2FA gives *"Acc … chưa có secret 2FA."* This window shows passwords and cookies, so do not open it while sharing your screen.
+</Aside>

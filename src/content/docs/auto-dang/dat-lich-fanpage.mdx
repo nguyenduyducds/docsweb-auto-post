@@ -1,0 +1,83 @@
+---
+title: Đặt lịch fanpage (múi giờ & số ngày)
+description: Hẹn giờ đăng video trên Meta Business Suite theo múi giờ của fanpage, đặt trước nhiều ngày, và hiểu hai cửa kiểm tra giờ.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Trang **Đặt lịch** khác trang Công khai ở chỗ tool **đưa video lên Business Suite rồi hẹn giờ đăng ở tương lai**, theo múi giờ của fanpage (ví dụ fanpage thị trường Mỹ, bạn ở Việt Nam). Facebook giữ bài và tự đăng đúng giờ hẹn, không cần máy bật lúc đó.
+
+<TutorialVideo id="auto-dang-dat-lich-fanpage" />
+
+Mỗi video có **hai mốc giờ**:
+
+| Giờ | Ý nghĩa |
+| --- | --- |
+| **Giờ tool chạy** (giờ máy) | Lúc tool bắt đầu mở trình duyệt, tải video lên. |
+| **Giờ đặt lịch video** (giờ múi giờ fanpage) | Giờ Facebook sẽ đăng bài. Tool tự quy đổi ra giờ máy để bạn đối chiếu. |
+
+## Làm từng bước
+
+<Steps>
+
+1. Ở **🎬 Auto đăng fanpage**, bấm dấu **+** trên thanh tab, chọn **Loại tab** là **🕒 Đặt lịch**, đặt tên, bấm **Tạo tab**.
+
+2. Trong tab đó bấm <kbd>➕ Thêm trang đặt lịch</kbd>, đặt tên, bấm <kbd>Thêm</kbd>. Trang mới có sẵn **Bắt đầu chạy lúc** `09:00`, kiểu chạy **Cách nhau N phút** = 30 phút và 8 giờ đặt lịch `7:00, 9:00, 12:00, 15:00, 18:00, 19:00, 20:00, 21:00`.
+
+3. Chọn acc (bước **1**), fanpage (bước **2**), thư mục video (bước **3**) giống trang Công khai. Xem [Auto đăng fanpage](/auto-dang/dang-fanpage/).
+
+4. Bước **4. Lịch & tương tác**, mục **🕒 Đặt lịch**: chọn **Múi giờ quốc gia đăng bài** (bắt buộc), ví dụ **Mỹ – New York (miền Đông)**. Dòng bên cạnh hiện `bên đó bây giờ: …` để bạn kiểm tra.
+
+5. Điền **Giờ đặt lịch video** (giờ ở múi giờ đã chọn), hoặc chọn một thị trường ở ô **Khung giờ theo thị trường** để tool điền sẵn múi giờ và giờ cao điểm.
+
+6. Chọn **Giờ tool chạy (giờ máy)**: **Theo danh sách giờ** (gõ các giờ máy) hoặc **Cách nhau N phút** (mỗi N phút tool chạy một bài, lấy giờ đặt lịch kế tiếp).
+
+7. Nhìn **bảng quy đổi giờ** ngay bên dưới: mỗi dòng cho biết giờ bên đó, giờ máy quy đổi và dấu **✅** (đạt) hoặc **❌** (bị bỏ). Gõ xong chưa lưu bảng đã hiện, có chữ **Xem trước (chưa lưu)**.
+
+8. Bấm <kbd>💾 Lưu cấu hình</kbd>, rồi <kbd>▶ Bật tự động đăng</kbd>. Trong **5. Nhật ký** có dòng `ĐÃ ĐĂNG …` ở lượt đầu là đạt (với trang đặt lịch, "đăng" nghĩa là Facebook đã nhận lịch). Bạn có thể bấm **🌐 Mở Business** ở bước **2** để xem bài đã lên lịch.
+
+</Steps>
+
+## Tuỳ chọn trong mục Đặt lịch
+
+| Ô / nút | Làm gì |
+| --- | --- |
+| **Bắt đầu chạy lúc** | Giờ máy sớm nhất trang được chạy trong ngày. Để trống = không chặn. Trước giờ này trạng thái hiện `⏳ Chưa tới giờ bắt đầu 09:00 — còn N phút` và khung nào cũng chỉ **chờ**, không bị tính là bỏ lỡ. |
+| **Độ trễ cho phép** | Mặc định `5` phút: máy bận vài phút vẫn chạy được khung (cửa 1). |
+| **Khoảng an toàn** | Mặc định `30` phút: từ lúc tool chạy tới giờ đăng phải còn ít nhất ngần này phút (cửa 2). |
+| **Số ngày đặt lịch** | `1` đến `30`. `1` chỉ đặt cho hôm nay; `3` thì mỗi khung giờ đặt luôn 3 bài cho 3 ngày liên tiếp rồi nghỉ đủ 3 ngày. Có dòng nhắc `bạn đặt lịch đến ngày …`. |
+| <kbd>↺ Chạy lại từ đầu</kbd> | Cho trang đăng lại **từ bài đầu**: xoá dấu các khung giờ, mở đợt mới tính từ hôm nay, đưa con trỏ về bài 1. Các bài **đã đăng vẫn được nhớ** để không đăng trùng. Tool hỏi xác nhận. |
+| **Giờ tool chạy** (kiểu danh sách) | Gõ giờ máy, ví dụ `07:00, 10:00, 17:00` hoặc có ngày `25/09 07:00`. Giờ thứ i **ghép với** giờ đặt lịch thứ i, nên hai ô phải **cùng số giờ**. |
+| **Múi giờ của acc đăng bài** | Mặc định **Tự động (theo proxy của acc)**. Business Suite đọc giờ hẹn theo đồng hồ của **trình duyệt**; acc chạy proxy ở nước nào thì trình duyệt ở giờ nước đó. Dòng giải thích bên cạnh cho biết tool dùng múi giờ nào. Chỉ chọn tay khi biết rõ cần. |
+| **Khung giờ theo thị trường** | Chọn nước: tool điền **Múi giờ quốc gia đăng bài** và **Giờ đặt lịch video** cao điểm của nước đó. Sửa tự do sau khi chọn. |
+| **Giờ đặt lịch video** | Các giờ đăng, theo múi giờ fanpage. Gõ `07:00, 15:00, 20:00` hoặc có ngày `25/09 07:00`. |
+
+Giờ gõ **không kèm ngày** được hiểu là ngày của máy bạn, còn giờ hiểu theo múi giờ nước đó.
+
+## Hai cửa kiểm tra giờ
+
+Mỗi khung giờ phải **qua cả hai cửa** thì tool mới chạy:
+
+1. **Cửa 1: tới giờ chạy chưa?** Tới giờ chạy (cộng độ trễ cho phép) mới đi tiếp. Quá giờ chạy mà vượt độ trễ thì khung bị đánh dấu **Bỏ lỡ giờ chạy**.
+2. **Cửa 2: còn đủ thời gian không?** Từ bây giờ tới giờ đăng phải còn tối thiểu **khoảng an toàn**. Không đủ thì **Bỏ qua – giờ đăng quá gần**; giờ đăng đã trôi qua thì **Bỏ qua – giờ đăng đã qua**.
+
+Trượt cửa nào thì **bỏ qua khung đó, không chạy bù**, tool sang khung kế. Video vẫn nằm lại thư mục để khung sau dùng. Mỗi lần tool chỉ làm **một khung**; xong khung nào thì khung đó ghi `đã đăng lúc …`.
+
+Các nhãn trong bảng quy đổi: **Chờ**, **Chạy**, **Bỏ lỡ giờ chạy**, **Bỏ qua – giờ đăng quá gần**, **Bỏ qua – giờ đăng đã qua**, **Đã đăng**.
+
+### Đặt trước nhiều ngày
+
+Khi **Số ngày đặt lịch** lớn hơn 1, tool đặt **xong hết giờ của ngày 1 rồi mới sang ngày 2**, v.v. Bảng quy đổi chia theo `— ngày 2/3 —`. Đặt xong cả đợt, nhật ký ghi `✅ Đã đặt lịch xong cả đợt N ngày — đến hết ngày … Chờ đến ngày … mới chạy đợt mới.` và trang nghỉ cho tới ngày đó.
+
+<Aside type="caution">
+Nếu **Giờ tool chạy** kiểu danh sách mà số giờ khác số **Giờ đặt lịch video**, khi lưu tool báo `Có N giờ tool chạy nhưng M giờ đặt lịch — kiểu 'Theo danh sách giờ' ghép theo thứ tự nên hai ô phải cùng số giờ.` và **không lưu**. Kiểu **Cách nhau N phút** không có ô giờ chạy, nên không gặp lỗi này.
+</Aside>
+
+<Aside type="note">
+Nhiều trang đặt lịch cùng tới lượt thì tool **giãn** chúng ra: ô **Cách nhau giữa các trang** (mặc định 3 phút) ở hàng công cụ của tab cho biết mỗi trang phải chờ trang trước ngần ấy phút. Trạng thái có thể hiện `đang chờ rào giữa các trang`.
+</Aside>
+
+<Aside type="caution">
+Không bật được chế độ **Đặt lịch** trên Business Suite thì tool báo lỗi chứ **không bao giờ đăng ngay thay thế**, vì đăng sai giờ còn tệ hơn không đăng. Lỗi thường gặp khác xem [Acc lỗi & Mở lại acc](/auto-dang/acc-loi/).
+</Aside>

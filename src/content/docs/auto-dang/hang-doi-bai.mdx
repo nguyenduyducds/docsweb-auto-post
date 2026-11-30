@@ -1,0 +1,87 @@
+---
+title: Hàng đợi Bài chờ đăng
+description: Thêm bài (ảnh, chữ, link, câu khơi chuyện) vào hàng đợi của trang nhóm, xào caption bằng AI, tải lại nội dung và quản lý các dòng.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mỗi **trang nhóm** có một hàng đợi **📋 Bài chờ đăng**: nơi bạn xếp sẵn các bài (ảnh có tiêu đề, bài chữ, link chia sẻ...) để tool đăng dần theo giờ. Đăng xong bài **tự rời khỏi bảng** và file của nó bị xoá khỏi thư mục hàng đợi.
+
+<TutorialVideo id="auto-dang-hang-doi-bai" />
+
+Hàng đợi nằm trong bảng cấu hình trang nhóm, bước **3. Nội dung**, khi **Cách thêm nội dung** là **🖼 Ảnh có tiêu đề** hoặc **✨ AI viết content**. Tiêu đề khối có số liệu `N chờ · N đã đăng · N lỗi · N đã xào`; bấm tiêu đề để thu gọn / mở.
+
+## Làm từng bước: thêm một bài ảnh
+
+<Steps>
+
+1. Mở trang nhóm, bước **3. Nội dung**, chọn **🖼 Ảnh có tiêu đề**.
+
+2. Ở khung **🖼 Đăng bằng ảnh có tiêu đề (hoặc chỉ văn bản)**, gõ nội dung vào ô **Nhập tiêu đề / nội dung văn bản bài viết...**.
+
+3. Bấm <kbd>📁 Chọn ảnh...</kbd> để chọn ảnh. **Không chọn ảnh** thì bài chỉ có chữ. Chọn **nhiều ảnh** thì mỗi ảnh thành **một bài riêng** (cùng caption).
+
+4. Bấm <kbd>➕ Thêm N ảnh gốc</kbd> (hoặc <kbd>➕ Thêm bài thường</kbd> nếu bài chữ). Dòng mới xuất hiện trong bảng với trạng thái **⏳ Chờ**, kiểu **Ảnh** hoặc **Text**.
+
+5. Bật trang (<kbd>▶ Bật tự động đăng</kbd>). Đến giờ tool lấy bài theo thứ tự tên file trong thư mục hàng đợi và đăng.
+
+</Steps>
+
+<Aside type="note">
+Khung này cũng có <kbd>🎨✨ AI tạo lại ảnh + viết content</kbd>: AI nhìn ảnh và kịch bản bạn nhập, vừa vẽ ảnh mới vừa viết bài rồi thêm vào hàng đợi. Cần Gemini Cookie, xem [AI Sáng tạo Content](/auto-dang/ai-sang-tao-noi-dung/).
+</Aside>
+
+## Các cách thêm bài
+
+| Nút | Làm gì |
+| --- | --- |
+| <kbd>➕ Thêm bài viết</kbd> → **✍ Nhập tay** | Gõ **Nội dung bài (caption)**, chọn **Thể loại** (**Ảnh** hoặc **Chỉ chữ (text)**), chọn ảnh, bấm **Lưu vào bảng**. Bài chữ phải có nội dung. |
+| <kbd>➕ Thêm bài viết</kbd> → **📥 Nhập hàng loạt (file / thư mục)** | Xem bên dưới. |
+| <kbd>🔗 Thêm link hàng loạt</kbd> | Dán danh sách link bài / video Facebook, **mỗi dòng một link**. Mỗi link thành một bài **chia sẻ** vào nhóm (Facebook tự tạo xem trước). Ô **Câu mở đầu thêm trước mỗi link** là tuỳ chọn. Chỉ nhận dòng có `http`; link trùng được gộp. |
+| **Khác ▾** → **🖼 Quét ảnh trong thư mục...** | Chọn một thư mục: **mỗi ảnh thành một bài, caption là tên ảnh**. |
+| **Khác ▾** → **💬 Câu khơi chuyện...** | Chọn câu hỏi tương tác trong thư viện (tích chọn), cộng thêm câu tự soạn (mỗi dòng một câu). Mỗi câu là **mẫu xoay** `{a\|b}` nên mỗi lần đăng ra một bản khác. Dùng để thành viên nhóm tự bình luận. |
+| **Khác ▾** → **✨ Mở chức năng AI Sáng tạo Content (Gemini Cookie)** | Nhảy sang chức năng AI. |
+
+### Nhập hàng loạt
+
+- **Cách 1, file `.txt` nhiều bài**: mỗi bài ngăn nhau bằng một dòng chỉ có `---` (hoặc `===`). Muốn kèm ảnh thì bấm <kbd>🖼 Ghép ảnh</kbd> và chọn **đúng số ảnh bằng số bài**; ảnh ghép theo thứ tự tên ảnh (`01.jpg` ứng với bài 1). Lệch số thì báo `File có N bài nhưng chọn M ảnh — số ảnh phải bằng số bài …`.
+- **Cách 2, thư mục soạn sẵn**: mỗi bài là một cặp cùng tên `01.jpg` + `01.txt` (caption). Ảnh không có `.txt` là bài ảnh không chữ; `.txt` không có ảnh là bài chữ.
+- Tool hiện **danh sách xem trước** (bỏ bài bằng nút **✕**), bấm <kbd>Lưu N bài vào bảng</kbd> để thêm.
+
+## Xào caption bằng AI
+
+Hai ô tích ở hàng **Thêm bài**:
+
+| Ô | Làm gì |
+| --- | --- |
+| **Tự xào AI** | Mỗi khi thêm bài vào hàng đợi, tool tự viết lại caption bằng AI (giữ caption gốc, **ảnh và video giữ nguyên**). |
+| **Chỉ đăng bài đã xào** | Khi đăng, **bỏ qua** bài chưa xào xong hoặc xào lỗi. |
+
+Cấu hình AI (nhà cung cấp, khoá, mẫu prompt) làm một lần ở **Setup AI**, xem [Cấu hình AI](/auto-dang/cau-hinh-ai/). Cột **Xào AI** hiện **⏳ Chờ xào**, **… Đang xào**, **✔ Đã xào**, **✖ Xào lỗi** (rê chuột vào để xem lý do). Chọn Gemini mà chưa nhập khoá (hoặc Gemini Cookie chưa kết nối) thì dòng báo **✖ Xào lỗi** kèm lý do, và tool nhắc vào **Setup AI** để chọn nhà cung cấp + nhập khoá.
+
+## Thao tác trên dòng đã chọn
+
+Bấm dòng để chọn (chọn nhiều được; giữ chuột kéo chọn nhiều dòng; <kbd>Ctrl</kbd>+<kbd>A</kbd> chọn hết; <kbd>Delete</kbd> xoá). Bấm đúp một dòng để mở nơi lưu ảnh / video. Chuột phải để mở menu nhanh.
+
+| Nút | Làm gì |
+| --- | --- |
+| <kbd>🔄 Tải lại nội dung</kbd> | Tải lại ảnh / video bị **✖ Tải lỗi** của dòng chọn (không chọn = mọi bài tải lỗi), bằng cookie và proxy của acc đầu danh sách. Chỉ tải lại được bài **Video / Ảnh có link nguồn**. Link Facebook kiểu blob / stories / groups không tải được: báo `link không tải được — mở bài thủ công`. |
+| <kbd>🤖 Xử lý AI ▾</kbd> | **🤖 Xào lại caption bằng AI**, **🎨 AI tạo lại ảnh**, **🎨✨ AI tạo lại ảnh + viết content**, **🔗 Xoá link trong bài**. Áp dụng cho dòng chọn, không chọn thì cho các bài đang chờ. |
+| <kbd>📂 Mở / chép ▾</kbd> | **📂 Mở nơi lưu ảnh/video**, **🌐 Mở link gốc** (mở tối đa 10 link), **📋 Chép link gốc**. |
+| <kbd>🗑 Xoá ▾</kbd> | **🗑 Xoá dòng đang chọn**, **🗑 Xoá bài đã đăng**, **🗑 Xoá hết hàng đợi**. Xoá dòng là xoá luôn ảnh / video đã tải của dòng đó. |
+| **Thư mục bài chờ đăng** | Nơi lưu file của hàng đợi (đăng xong tự xoá). Để trống thì tool dùng một thư mục riêng cho trang. <kbd>📁 Chọn...</kbd> đổi, <kbd>📂 Mở</kbd> xem. |
+
+Cột trong bảng: **Nguồn (link gốc)**, **Trạng thái** (**⏳ Chờ**, **… Đang đăng**, **✔ Đã đăng**, **✖ Lỗi**), **Xào AI**, **Caption**, **Nơi lưu ảnh/video**, **Kiểu** (**Ảnh**, **Text**, **Video**, **🔗 Link**), **Tải về** (**✔ Đã tải**, **⏳ Chờ tải**, **✖ Tải lỗi**).
+
+<Aside type="caution">
+**🗑 Xoá hết hàng đợi** xoá cả ảnh / video / caption của mọi bài. Nếu thư mục hàng đợi là thư mục riêng của tool, tool còn dọn sạch các file còn sót trong đó để trang không lấy ra đăng nữa. Nếu bạn tự chọn một thư mục khác, tool **chỉ xoá file của các dòng trong bảng**. Đừng trỏ **Thư mục bài chờ đăng** vào thư mục chứa bản gốc duy nhất của bạn, vì bài đăng xong sẽ bị xoá khỏi đó.
+</Aside>
+
+<Aside type="tip">
+**🔗 Xoá link trong bài** gỡ mọi link (`http` / `www`) khỏi caption: bài share link sẽ chỉ còn câu mở đầu (bài chỉ có link thì giữ nguyên). Không chọn dòng nào thì áp dụng cho **tất cả** bài, tool hỏi xác nhận trước.
+</Aside>
+
+<Aside type="note">
+Hàng đợi còn nhận bài do **🔎 Quét bài** gửi sang, xem [Quét bài](/auto-dang/quet-bai/). Ngoài hàng đợi, trang nhóm còn lấy bài từ **Thư mục video**, xem [Auto đăng nhóm](/auto-dang/dang-nhom/).
+</Aside>

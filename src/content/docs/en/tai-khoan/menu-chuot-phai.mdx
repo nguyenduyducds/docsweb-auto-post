@@ -1,0 +1,94 @@
+---
+title: Right-click menu
+description: The full list of items in the account table's right-click menu and which article covers each one.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Almost every job on accounts is in the right-click menu. This article is a lookup: what each item does and where to read more.
+
+
+{/* ANH:BEGIN */}
+![The right-click menu on an account row](../../../../assets/shots/tk-menu-chuot-phai.png)
+{/* ANH:END */}
+
+## How to open the menu
+
+<Steps>
+
+1. Tick the accounts you want to work on.
+
+2. Right-click one of the ticked rows. Or click the **Khác ▾** (*More*) button at the end of a row. Or right-click a card in **Lưới** (*Grid*) mode.
+
+3. Hover over an item with an arrow to open its sub-menu, then click the item you want. Click outside or press <kbd>Esc</kbd> to close the menu.
+
+</Steps>
+
+Right-clicking a row that is **not selected** makes the tool select just that row and then open the menu. Items that do not fit the selected accounts are **hidden** (for example a Facebook-only item does not show when you select an X account). If you select a mix of Facebook and X accounts, the platform-specific items are all hidden.
+
+## The menu items
+
+### Open, sign in
+
+| Item | What it does | Read |
+| --- | --- | --- |
+| **▶ Mở profile** (*Open profile*) | Opens Firefox for the accounts that are not open. | [Open, close and delete](/en/tai-khoan/mo-dong-xoa/) |
+| **🔑 Đăng nhập với cookie** (*Sign in with cookie*) | Facebook: sign in with the saved cookie. X accounts: verify with the X cookie. | [Signing in with a cookie](/en/tai-khoan/dang-nhap-cookie/) |
+| **🌐 Đăng nhập web (id\|pass\|2fa)** | Sign in with ID, password, 2FA. Facebook only. | [Web sign-in](/en/tai-khoan/dang-nhap-web/) |
+| **⏹ Đóng profile** (*Close profile*) | Closes Firefox of the selected accounts. | [Open, close and delete](/en/tai-khoan/mo-dong-xoa/) |
+| **🧩 Tạo profile** | Pre-creates the Firefox folder for accounts that have none. | [Open, close and delete](/en/tai-khoan/mo-dong-xoa/) |
+| **💼 Bật chế độ chuyên nghiệp** (*Turn on professional mode*) | Facebook only. | [Info and token](/en/tai-khoan/lay-thong-tin-token/) |
+| **🕶 Đổi user agent** (*Change user agent*) | Sub-menu: each UA type, and **Xoá User Agent (dùng mặc định)** (*Remove User Agent, use default*). | [User Agent, time zone](/en/tai-khoan/user-agent/) |
+
+Three more items appear only when X accounts are selected: **🍪 Dán & Đăng nhập Cookie X...**, **🔑 Nạp cookie & mở x.com/home**, **🟢 Đăng nhập Google (lấy cookie X)**. See [X.com accounts](/en/tai-khoan/acc-x/).
+
+### Group, edit, proxy, check
+
+| Item | What it does | Read |
+| --- | --- | --- |
+| **🗂 Chuyển vào nhóm** (*Move to group*) | **➕ Nhóm mới...**, **✖ Bỏ khỏi nhóm** and the group list. | [Managing groups](/en/tai-khoan/nhom/) |
+| **🗂 Quản lý nhóm...** | Switches to the **📁 Quản lý Nhóm** sub-tab. | [Managing groups](/en/tai-khoan/nhom/) |
+| **✏️ Sửa** (*Edit*) | Edit all, edit several fields, edit single fields, Facebook language, delete saved cookie. | [Editing account details](/en/tai-khoan/sua-acc/) |
+| **🌐 Đổi proxy...** | Assign or change the proxy. | [Assigning and changing proxies](/en/tai-khoan/proxy/) |
+| **🔍 Check** | **Check proxy**, **Check cookie**, **Check Tài Khoản (live/die)**. | [Checking proxies](/en/tai-khoan/kiem-tra-proxy/), [Account check](/en/tai-khoan/check-trang-thai/) |
+| **🕒 Múi giờ theo proxy** (*Time zone by proxy*) | **Khớp múi giờ + ngôn ngữ theo proxy** (*Match time zone and language to the proxy*), **Bỏ khớp (về múi giờ của máy)** (*Unmatch, back to the computer's time zone*). | [User Agent, time zone](/en/tai-khoan/user-agent/) |
+
+### Copy
+
+| Item | What it does | Read |
+| --- | --- | --- |
+| **📋 Copy** | **📊 Xem dữ liệu chi tiết (tabs)...**, copy ID, password, recovery mail, 2FA code, cookie, notes, and **Tuỳ chọn định dạng...** | [Copy account data](/en/tai-khoan/copy-du-lieu/) |
+
+### Tools and cleanup
+
+| Item | What it does |
+| --- | --- |
+| **Mở thư mục profile** (*Open profile folder*) | Opens the profile folder in Windows. One account at a time. |
+| **🧩 Cài extension vào Firefox...** (*Install extension into Firefox*) | Installs an extension (a `.xpi` file) signed by Mozilla into the selected accounts. The first time the tool asks you to pick the file. Open accounts are closed first. |
+| **🧩 Gỡ extension** (*Remove extension*) | Removes installed extensions from the selected accounts. |
+| **🧽 Xoá cache trình duyệt** (*Clear browser cache*) | Deletes temporary files, keeps the login. |
+| **🧹 Xoá file cài đặt thừa** (*Delete leftover installer files*) | Deletes leftover copies of the Firefox installer. |
+
+### Get data from the profile
+
+| Item | What it does | Read |
+| --- | --- | --- |
+| **🍪 Lấy lại cookie mới (từ profile)** (*Get a fresh cookie from the profile*) | Reads the live cookie from Firefox and writes it back to the table. | [Signing in with a cookie](/en/tai-khoan/dang-nhap-cookie/) |
+| **🪪 Lấy tên + ngày sinh** (*Get name and date of birth*) | Facebook only. | [Info and token](/en/tai-khoan/lay-thong-tin-token/) |
+| **🔑 Lấy token (business_locations)** | Facebook only. | [Info and token](/en/tai-khoan/lay-thong-tin-token/) |
+| **Xuất cookie từ profile** (*Export cookie from profile*) | Saves one account's cookie to a `.json` file. | [Signing in with a cookie](/en/tai-khoan/dang-nhap-cookie/) |
+
+### Delete
+
+**Xoá acc** (red text) is last. See [Open, close and delete accounts](/en/tai-khoan/mo-dong-xoa/).
+
+<Aside type="caution" title="Common messages from the menu">
+- **Chưa chọn acc nào — hãy tích chọn acc trong bảng rồi chạy lại.** No account is ticked.
+- **… chỉ dùng cho acc Facebook — hãy bỏ chọn: …** (… is only for Facebook accounts, untick: …) You selected X accounts too when running a Facebook-only command. Untick the X accounts.
+- **Chức năng này chỉ áp dụng cho một acc.** That item only runs when exactly one account is selected.
+- **Acc đang bận** (*Account busy*): the account is doing another job. See [The job bar](/en/tai-khoan/tac-vu/).
+</Aside>
+
+<Aside type="tip">
+Many commands take a while, so the tool asks again before running (for example **Tạo profile cho N acc …?**). Click **Đồng ý** (*Agree*) to run, **Huỷ bỏ** (*Cancel*) to stop. Progress is in the **📋 Nhật ký tác vụ** bar at the bottom.
+</Aside>

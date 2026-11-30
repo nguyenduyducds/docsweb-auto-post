@@ -1,0 +1,99 @@
+---
+title: Sửa thông tin acc
+description: Sửa một acc bằng hộp đầy đủ, sửa riêng một trường, hoặc ghi đè cùng một giá trị cho nhiều acc cùng lúc.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Tool cho sửa acc ở ba mức: **cả acc** (một acc), **một trường** (cho một hoặc nhiều acc) và **nhiều trường cùng lúc** (cho nhiều acc). Chọn mức nào tuỳ bạn cần đổi bao nhiêu thứ.
+
+{/* ANH:BEGIN */}
+![Hộp Sửa thông tin một acc](../../../assets/shots/tk-sua-acc.png)
+{/* ANH:END */}
+
+## Sửa cả một acc
+
+<Steps>
+
+1. Bấm đúp vào dòng của acc, hoặc tích đúng một acc rồi bấm <kbd>Sửa</kbd> (ở hàng nút thứ ba hoặc cuối dòng).
+
+2. Hộp **Sửa profile · UID** hiện ra với bốn tab giống hộp [Tạo profile](/tai-khoan/tao-profile/). Sửa ô nào bạn muốn.
+
+3. Bấm <kbd>Lưu thay đổi</kbd>, hoặc <kbd>Lưu và mở</kbd> để lưu rồi mở Firefox.
+
+</Steps>
+
+Hộp chỉ lưu những ô **bạn đã đổi**, nên việc tool đang làm nền (lấy cookie, check…) không bị bản cũ trong hộp ghi đè.
+
+Nếu bạn **đổi proxy**, tool tự áp proxy mới vào profile và dò lại múi giờ, ngôn ngữ theo proxy. Acc đang bận việc khác thì tool báo *"Đã lưu proxy mới cho …, nhưng acc đang bận việc khác nên chưa áp ngay: proxy tự áp ở lần mở profile tới…"*
+
+## Sửa riêng một trường
+
+<Steps>
+
+1. Tích acc (một hoặc nhiều), chuột phải, chọn **✏️ Sửa**.
+
+2. Chọn trường cần đổi, ví dụ **Sửa mật khẩu**. Hộp nhỏ **Sửa mật khẩu — …** mở ra.
+
+3. Gõ giá trị mới rồi bấm <kbd>Lưu</kbd>. Với nhiều acc, giá trị đó **ghi đè cho tất cả**. Nếu các acc đang có giá trị khác nhau, hộp nhắc *"Các acc đang có giá trị khác nhau — lưu là thay hết."*
+
+4. Chờ thông báo ở đầu màn hình, ví dụ **Đã sửa mật khẩu cho 3 acc.** Không có gì khác đi thì báo *"Không có gì thay đổi (… vẫn như cũ)."*
+
+</Steps>
+
+Các mục trong **✏️ Sửa**:
+
+| Mục | Làm gì |
+| --- | --- |
+| **Sửa tất cả...** | Mở hộp đầy đủ như trên. Chỉ dùng cho **một** acc. |
+| **Sửa nhiều trường cùng lúc (hàng loạt)...** | Chỉ hiện khi chọn từ 2 acc. Xem phần dưới. |
+| **Sửa custom (hàng loạt)...** | Dán danh sách, mỗi acc một giá trị riêng. Xem [Thêm acc hàng loạt](/tai-khoan/nhap-hang-loat/). |
+| **Sửa ID acc** | Đổi ID. Chỉ một acc mỗi lần, vì ID là khoá phân biệt từng acc. |
+| **Sửa mật khẩu**, **Sửa 2FA**, **Sửa cookie...** | Đổi từng thứ. Hộp cookie là ô nhiều dòng. |
+| **Sửa proxy...** | Mở hộp đổi proxy, xem [Gán và đổi proxy](/tai-khoan/proxy/). |
+| **Sửa email khôi phục**, **Sửa pass email khôi phục**, **Sửa email KP của email KP** | Đổi ba thông tin mail. |
+| **Sửa nhóm**, **Sửa trạng thái** | Đổi nhóm hoặc trạng thái (**Chưa rõ**, **Live**, **Checkpoint**, **Die**). |
+| **Chuyên nghiệp (cột)** | **Đánh dấu ĐÃ bật** hoặc **Đánh dấu CHƯA bật**: chỉ sửa chữ ở cột **Chuyên nghiệp**, không bật gì trên Facebook. |
+| **Sửa ghi chú...** | Hộp ghi chú, xem phần dưới. |
+| **Ngôn ngữ Facebook** | Đổi giao diện Facebook sang **Tiếng Việt** hoặc **English (US)**. Xem [User Agent, múi giờ và ngôn ngữ](/tai-khoan/user-agent/). |
+| **Xoá cookie đã lưu** | Xoá cookie trong bảng. Profile trên đĩa vẫn giữ phiên đăng nhập. Tool hỏi trước, báo *"Các acc đã chọn vốn không có cookie."* nếu không có gì để xoá. |
+
+Để trống ô rồi bấm **Lưu** là **xoá giá trị** của trường đó (hộp ghi rõ: *"Để trống rồi bấm Lưu là xoá giá trị này."*).
+
+<Aside type="caution" title="Đổi ID acc đã có profile">
+Thư mục profile đặt tên theo ID. Đổi ID của acc đã có profile, tool hỏi: *"Đổi ID thành '…' thì tool sẽ tìm profile ở thư mục mới và coi như acc này chưa có profile. Thư mục cũ vẫn còn nguyên trên đĩa. Vẫn đổi?"* Nghĩa là đăng nhập cũ trong thư mục cũ không đi theo. Lỗi thường gặp: *"Đã có acc mang ID '…'."* và *"ID acc không được để trống."*
+</Aside>
+
+## Sửa nhiều trường cùng lúc
+
+Dùng khi nhiều acc cần **cùng một giá trị**, ví dụ cùng nhóm, cùng ghi chú.
+
+<Steps>
+
+1. Tích từ hai acc trở lên, bấm <kbd>Sửa</kbd> ở hàng nút thứ ba. Hộp **Sửa hàng loạt — N acc** mở ra.
+
+2. Với mỗi trường muốn đổi, gõ hoặc chọn giá trị. Ô tích bên trái tự bật khi bạn gõ. Trường nào **không tích** thì giữ nguyên.
+
+3. Bấm <kbd>Lưu cho N acc</kbd>. Chờ thông báo **Đã sửa Nhóm, Ghi chú cho N acc.**
+
+</Steps>
+
+Các trường có trong hộp: **Nhóm** (chọn **(Không nhóm)** để bỏ khỏi nhóm), **Trạng thái**, **Mật khẩu FB**, **Mail khôi phục**, **Pass mail khôi phục**, **Mail KP của mail KP**, **Ghi chú**. Với **Ghi chú** có ô **Thêm vào cuối**: tích thì thêm vào sau ghi chú cũ, bỏ tích thì ghi đè.
+
+ID, cookie và 2FA **không có** trong hộp này vì mỗi acc một khác. Hãy dùng **Sửa custom (hàng loạt)**.
+
+<Aside type="caution">
+- Bấm lưu mà chưa tích trường nào: *"Chưa tích trường nào để sửa."*
+- Tích một trường nhưng để trống: tool hỏi *"Ô … đang để trống — sẽ XOÁ giá trị này của N acc. Vẫn làm?"* Bấm **Đồng ý** nghĩa là xoá thật.
+- Chọn **Thêm vào cuối** mà chưa gõ ghi chú: *"Chưa nhập ghi chú để thêm vào."*
+</Aside>
+
+## Ghi chú
+
+Chuột phải, **✏️ Sửa**, **Sửa ghi chú...** mở hộp **Ghi chú — …**. Chọn nhiều acc thì có hai chế độ ở trên khung: **Ghi đè** (thay hết) và **Thêm vào cuối**. Hộp cho biết các acc đang dùng chung hay khác nhau ghi chú.
+
+Kết quả: **Đã lưu ghi chú cho …**, **Đã thêm ghi chú cho N acc.** hoặc **Đã cập nhật ghi chú của a/b acc.** Ghi đè bằng ô trống cho nhiều acc thì tool hỏi *"Ô ghi chú đang để trống. Xoá ghi chú của N acc?"*
+
+<Aside type="tip">
+Ghi chú tìm được bằng ô tìm kiếm, nên đặt ghi chú dễ nhớ (ví dụ "via nuôi 10/2026") để lọc về sau cho nhanh.
+</Aside>

@@ -1,0 +1,60 @@
+---
+title: Add X accounts
+description: Bulk-import X accounts (user, pass, Gmail, cookie) into the account manager for use in Auto posting on X and X Scenarios.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+X accounts are managed separately in the **📋 Quản lý acc** (*Account manager*) tab, under the **🐦 X.com** sub-tab. Each X account has its own Firefox profile, and the fastest way to add them is to paste a whole list into the **Nhập hàng loạt** (*Bulk import*) box.
+
+<TutorialVideo id="auto-x-them-acc" />
+
+## Step by step
+
+<Steps>
+
+1. In the left sidebar click **📋 Quản lý acc**, then the **🐦 X.com** sub-tab.
+
+2. Click <kbd>Nhập hàng loạt</kbd>. The **Nhập hàng loạt acc X** (*Bulk import X accounts*) box opens.
+
+3. Paste the list into the **Danh sách acc** (*Account list*) field, one account per line. Example (sample values, replace them with your own):
+
+   ```text
+   ten_acc_x|mat_khau_x|mail@example.com|mat_khau_gmail
+   ten_acc_x2|auth_token=GIA_TRI_AUTH_TOKEN
+   ```
+
+4. The tool guesses the separator and the meaning of each column. Check the **Xem trước** (*Preview*) table: an empty **Lỗi** (*Error*) cell means a valid line. If the guess is wrong, click <kbd>🔍 Tự đề xuất</kbd> (*Auto-suggest*), or change **Dấu phân cách** (*Separator*) and each **Cột 1, Cột 2...** (*Column*) box by hand.
+
+5. (Optional) Type a name into **Đưa vào nhóm** (*Put into group*) to place the accounts in a group. Tick a User Agent type if you want each new account to get a random UA.
+
+6. Click <kbd>Nhập N acc</kbd> (*Import N accounts*). The box reports **Đã thêm N acc X** (*Added N X accounts*) and lists skipped lines, if any.
+
+</Steps>
+
+## Columns you can import
+
+| Column | Meaning |
+| --- | --- |
+| **User X** | The X username. Required. A leading `@` is fine, the tool removes it. |
+| **Pass X** | The X password. Can be left out if the line already has a cookie. |
+| **Gmail**, **Pass Gmail**, **Mail KP Gmail** (*Gmail recovery mail*), **2FA Gmail** | Used by the log in with Google method. |
+| **Cookie X** | The login cookie, see [Log in X accounts](/en/auto-x/dang-nhap-cookie-x/). |
+| **(bỏ qua)** (*skip*) | A column you do not want to import. |
+
+The tool recognizes fields by shape: the first two fields are User X and Pass X, the first field with `@` is Gmail, the field right after it is Pass Gmail, a string that looks like a 2FA code is 2FA Gmail, and a string with `auth_token=` is Cookie X. Accepted separators are **|**, **,**, **;**, **Tab** or a space.
+
+<Aside type="caution">
+Skipped lines and their usual reasons:
+- `trường đầu phải là user X` (the first field must be the X user): the first column is an email or contains a space.
+- `thiếu pass X` (missing X password): the line has no X password and no cookie.
+- `đã có trong danh sách` (already in the list): this User X already exists.
+- The box says **Phải có ít nhất một cột là “User X”.** (at least one column must be "User X"): you did not set any column to **User X**.
+</Aside>
+
+<Aside type="tip">
+No list yet? You can still create an account from a cookie alone: see the paste cookie part of [Log in X accounts](/en/auto-x/dang-nhap-cookie-x/), the tool creates the new account for you.
+</Aside>
+
+After importing, accounts appear in the table under the **🐦 X.com (N tk)** label. The next step is to [log the accounts in](/en/auto-x/dang-nhap-cookie-x/).

@@ -1,0 +1,53 @@
+---
+title: The Settings page
+description: The tool's setting groups, how to edit, save and undo, and which items save at once and which need Lưu cài đặt.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The **Cài đặt** (*Settings*) page gathers all the tool's options into four groups in the left menu. Each group is its own compact page, so you only open the group you need.
+
+<TutorialVideo id="cai-dat-tong-quan" />
+
+## Step by step
+
+<Steps>
+
+1. In the tool's left sidebar, click **⚙ Cài đặt**.
+
+2. In the left menu of the Settings page, choose a group (see the table below). The first time you open it, the tool shows the **Trình duyệt & profile** (*Browser & profile*) group.
+
+3. Edit the fields or tick the option you want to change. When there are unsaved changes, the top of the page shows **● Có thay đổi chưa lưu** (*Unsaved changes*) and the group's name gets a gold dot.
+
+4. Click <kbd>💾 Lưu cài đặt</kbd> (*Save settings*) at the top right. A floating message **Đã lưu cài đặt.** (*Settings saved*) means it worked. If you changed nothing, it reads **Cài đặt không đổi.** (*Settings unchanged*).
+
+5. To drop the edits you just made, click <kbd>Hoàn tác</kbd> (*Undo*) before saving. The fields return to the saved values.
+
+</Steps>
+
+## The setting groups
+
+| Group | What is in it | Need to click Lưu cài đặt? | Guide |
+| --- | --- | --- | --- |
+| **🦊 Trình duyệt & profile** | Where profiles are stored, the Firefox installer file, the add-on, how profiles open, the start page. | **Yes** | [Browser & profile](/en/cai-dat/trinh-duyet-profile/) |
+| **🎨 Giao diện & hiệu năng** (*Appearance & performance*) | Light/Dark, parallel thread count, browser window style. | **Yes** | [Appearance & threads](/en/cai-dat/giao-dien-hieu-nang/) |
+| **🎨 Giao diện & hiệu năng** (last card) | **🙈 Ẩn trình duyệt theo tab** (*Hide browser per tab*). | No, switching saves at once | [Hide the browser](/en/cai-dat/an-trinh-duyet/) |
+| **🖥 Windows & tắt máy** (*Windows & shutdown*) | **🚀 Khởi động cùng Windows**, **⏻ Hẹn giờ tắt máy**, **🤖 Cổng MCP**. | No, a switch or click applies at once | [Start with Windows](/en/cai-dat/khoi-dong-windows/), [Shutdown timer](/en/cai-dat/hen-gio-tat-may/), [MCP gateway](/en/cai-dat/cong-mcp/) |
+| **⬆ Cập nhật & giấy phép** (*Updates & license*) | **⬆ Cập nhật tool**, **Giấy phép**, **📦 Chuyển máy**. | No | [Updates & license](/en/cai-dat/cap-nhat-giay-phep/), [Transfer to a new computer](/en/cai-dat/chuyen-may/) |
+
+## Buttons at the top of the page
+
+| Button / label | What it does |
+| --- | --- |
+| **● Có thay đổi chưa lưu** | Tells you that you edited something and have not saved. |
+| <kbd>Hoàn tác</kbd> | Drops unsaved changes. Greyed out when there is nothing to undo. |
+| <kbd>💾 Lưu cài đặt</kbd> | Saves the fields you edited. Greyed out when there is nothing to save. |
+
+<Aside type="tip" title="The tool only saves the fields you edited">
+When you save, the tool writes only the fields you actually changed. So the light/dark button in the top bar, or the switches in other groups, are not overwritten by older values on the Settings page.
+</Aside>
+
+<Aside type="caution" title="Leaving the page loses unsaved changes">
+Switching back and forth between groups inside Settings keeps your unsaved changes. But if you click to another page (for example Quản lý acc) before clicking <kbd>💾 Lưu cài đặt</kbd>, those changes are lost.
+</Aside>

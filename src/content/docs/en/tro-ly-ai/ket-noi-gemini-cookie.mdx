@@ -1,0 +1,57 @@
+---
+title: Connect Gemini Cookie
+description: Connect Gemini Cookie so the AI assistant understands free sentences, by getting the cookie through Chrome or pasting it into the chat.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+For the built-in commands (`báo cáo`, `cần chú ý`...) you do not need to connect anything. But if you want to type a **free sentence**, for example "which schedule has the most errors today?", the assistant needs **Gemini** to understand it. The tool uses **Gemini Cookie**, which is your Google login session, so **no API key is needed**.
+
+<TutorialVideo id="tro-ly-ai-gemini-cookie" />
+
+How it works: the tool sends your sentence to Gemini **exactly once**, asking it to pick exactly one command from the list. The tool formats the result itself, with no second AI call, so each sentence costs exactly one turn. If information is missing (for example you did not give the group link), Gemini asks you back instead of guessing.
+
+## Way 1: get the cookie with Chrome
+
+<Steps>
+
+1. In the chat type `lấy cookie chrome` or click <kbd>🌐 Lấy cookie bằng Chrome</kbd> (*Get the cookie with Chrome*; this button appears automatically when you type `kết nối` and it could not connect).
+
+2. The assistant shows a confirmation card **Mở Chrome để lấy cookie Gemini (bạn đăng nhập Google tại trang Gemini, chờ tối đa 4 phút)** (*Open Chrome to get the Gemini cookie: log in to Google on the Gemini page, wait up to 4 minutes*). Click <kbd>▶ Chạy</kbd>.
+
+3. Chrome opens the Gemini page. **Log in to your Google account** there.
+
+4. Wait for the tool to take the cookie by itself (up to 4 minutes). When done, the bubble shows **✅** and a list of threads, each marked **✓ live**.
+
+</Steps>
+
+## Way 2: paste the cookie
+
+<Steps>
+
+1. Get your Gemini cookie as JSON (from the Cookie-Editor extension) or as a `name=value; ...` string.
+
+2. In the chat type the word `cookie`, one space, then paste the whole cookie after it. Click <kbd>Gửi</kbd> (*Send*).
+
+3. Your message appears as **cookie ••••• (đã dán N ký tự)** (*cookie ••••• (N characters pasted)*); the real cookie is **not shown** in the chat. The tool connects the newly pasted thread by itself.
+
+</Steps>
+
+The tool puts the cookie into a broken thread first, then an empty one, otherwise it creates a new thread named like **Luồng #N — Acc Cookie N** (*Thread #N*).
+
+## Check and reconnect
+
+Type `kết nối` (or click <kbd>🔌 Kết nối</kbd>) to reconnect the saved cookies. The result lists each thread: **✓ live** works, **✖ ...** with a reason is broken.
+
+<Aside type="caution">
+Common messages:
+- **🍪 Chưa có cookie Gemini nào.** (no Gemini cookie yet) Follow way 1 or way 2 above.
+- **Cookie quá ngắn — dán nguyên cookie (JSON từ Cookie-Editor hoặc chuỗi name=value; …).** (cookie too short, paste the whole cookie) What you pasted is incomplete, copy the whole thing again.
+- **Cookie có thể đã hết hạn / chưa đăng nhập. Gõ lấy cookie chrome để lấy cookie mới.** (the cookie may have expired or not be logged in) The old cookie is no longer valid.
+- **Không hiểu lệnh này và chưa nhờ được Gemini (...)** (did not understand this command and could not ask Gemini) Not connected, or the cookie has expired.
+</Aside>
+
+<Aside type="danger">
+A Gemini cookie is like the login password of your Google account. Do not send it to strangers and do not screenshot it.
+</Aside>

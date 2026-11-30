@@ -1,0 +1,68 @@
+---
+title: Managing groups
+description: Create groups to organise accounts by purpose, move accounts into a group, rename and delete groups without losing accounts.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+A group is a label that gathers accounts with the same purpose, for example **Marketing** or **Nuôi via** (*Seasoning accounts*). Once you have groups, you can filter the table by group with one click.
+
+{/* ANH:BEGIN */}
+![The Quản lý Nhóm (Group management) sub-tab: group list, the add-group box and the Sửa and Xoá buttons](../../../../assets/shots/tk-tab-nhom.png)
+{/* ANH:END */}
+
+## Create a new group
+
+<Steps>
+
+1. On the **📋 Quản lý acc** tab, click the sub-tab **📁 Quản lý Nhóm** (*Group manager*).
+
+2. Type a name into **Tên nhóm mới (VD: Marketing, Fanpage BM, Nuôi via…)** (*New group name*).
+
+3. Click <kbd>+ Thêm nhóm</kbd> (*Add group*). The new group appears as a row in the table below.
+
+</Steps>
+
+A name that already exists (not case sensitive) gives *"Nhóm '…' đã có rồi."* (Group already exists.) An empty name gives *"Tên nhóm không được để trống."* (The group name cannot be empty.)
+
+## Move accounts into a group
+
+Three ways:
+
+- **When adding accounts:** pick or type a group in the **Nhóm** box of [Create profile](/en/tai-khoan/tao-profile/), or in the **Đưa vào nhóm** box of [Bulk import](/en/tai-khoan/nhap-hang-loat/).
+- **Right-click menu:** tick the accounts, right-click, choose **🗂 Chuyển vào nhóm** (*Move to group*). The sub-menu has **➕ Nhóm mới...** (asks for a name and moves them straight away), **✖ Bỏ khỏi nhóm** (*Remove from group*), and the list of existing groups. The current group of the selected account is marked with **●**.
+- **Edit several fields:** see [Editing account details](/en/tai-khoan/sua-acc/).
+
+When done, a message shows at the top of the screen: **Đã chuyển N acc vào nhóm “…”.** (*N accounts moved to group*) or **Đã bỏ N acc khỏi nhóm.** If they were already in that group: **Các acc đã chọn vốn đã ở nhóm “…”.**
+
+## The group table
+
+| Column | Meaning |
+| --- | --- |
+| Tick box | Select the group for bulk edit or delete. |
+| **Tên nhóm** (*Group name*) | The group name, with a coloured dot. |
+| **Profile** | Number of accounts in the group. |
+| **Đang mở** (*Open*) | Number of accounts in the group whose Firefox is open. |
+| **Proxy sống / chết** (*Proxy alive / dead*) | Two numbers: accounts with a proxy not dead / accounts with a dead proxy. |
+| **Lịch chạy gắn** (*Attached schedules*) | Shows the text **Tự động đồng bộ** (*Auto-synced*). This column is for viewing only. |
+| **Thao tác** (*Actions*) | Three buttons: **→ Xem profile**, **✏️ Sửa**, **🗑 Xoá**. |
+
+- <kbd>→ Xem profile</kbd> (*View profiles*) jumps to the **🌐 Tất cả** sub-tab already filtered by this group.
+- <kbd>✏️ Sửa</kbd> renames the group. The **Đổi tên nhóm** (*Rename group*) window asks **Tên mới cho nhóm “…”:** (*New name for group*). Type the name, click **OK**. Every account in the group follows. Success message: **Đã đổi tên. N acc được cập nhật.**
+- <kbd>🗑 Xoá</kbd> (*Delete*) opens a confirmation. Click **🗑 Xoá nhóm** to delete, or **← Quay lại** (*Back*) to cancel.
+
+### Edit or delete several groups at once
+
+Tick the boxes at the start of the groups. The <kbd>✏️ Sửa</kbd> button above the table only works when **exactly one** group is ticked. The <kbd>🗑 Xoá N nhóm</kbd> button works for one or more. The box in the header row selects all.
+
+<Aside type="note" title="Deleting a group does not delete accounts">
+The confirmation says clearly **Acc KHÔNG bị xoá.** (*Accounts are NOT deleted.*) Accounts in the deleted group simply become **no group**, and the window tells you how many are affected.
+</Aside>
+
+<Aside type="caution">
+Renaming to a name that already exists gives *"Nhóm '…' đã có rồi."* and nothing changes. Choose another name.
+</Aside>
+
+<Aside type="tip">
+Groups are shared by Facebook and X accounts. The counts in the group table cover all platforms.
+</Aside>

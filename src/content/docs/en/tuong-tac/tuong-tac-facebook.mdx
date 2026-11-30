@@ -1,0 +1,70 @@
+---
+title: Facebook interaction
+description: Let Facebook accounts watch Reels and like videos for the amounts and time you set, running round after round until you click Stop.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The **🤝 Tương tác** (*Interaction*) tab makes accounts "act like real people" so they stay healthy. For Facebook, the tool opens the account's profile, goes back to the personal page, then enters **Reels**, watches videos, likes them (and reads notifications if you want). Every watched video is recorded in a per-post history.
+
+<TutorialVideo id="tuong-tac-facebook" />
+
+The tab has two sub-tabs: **📘 Facebook** (this article) and **𝕏 X.com** (see the [X Scenario](/en/auto-x/kich-ban-x-mau-node/)).
+
+## Step by step
+
+<Steps>
+
+1. In the left sidebar click **🤝 Tương tác**. The **📘 Facebook** sub-tab is shown.
+
+2. Click <kbd>👤 Chọn acc</kbd> (*Choose accounts*). The **Chọn acc tương tác** (*Choose interaction accounts*) box opens; tick the Facebook accounts to run and click <kbd>✔ Chọn N acc</kbd> (N is the number ticked).
+
+3. Fill the number fields in the top panel (see the table below). Each field **saves itself** once you finish typing.
+
+4. Or pick quickly in the **Mẫu tương tác** (*Interaction template*) box and click <kbd>✓ Áp dụng</kbd> (*Apply*). See [Interaction templates](/en/tuong-tac/mau-tuong-tac/).
+
+5. Click <kbd>▶ Bắt đầu</kbd> (*Start*). A question box restates the number of accounts, videos, likes, the seconds limit per account, and that it repeats **until you click Stop**. Confirm.
+
+6. Watch the account table: the **Trạng thái** (*Status*) column goes from **chờ chạy** (*waiting*) to **đang chạy** (*running*), then **xong: xem N, like M** (*done: watched N, liked M*). A **Đang chạy** chip shows above.
+
+7. To stop, click <kbd>⏹ Dừng</kbd> (*Stop*).
+
+</Steps>
+
+## The number fields
+
+| Field | Meaning |
+| --- | --- |
+| **Số video muốn xem** (*Videos to watch*) | Number of Reel videos each account watches per round. |
+| **Số like** (*Likes*) | How many videos get a like. |
+| **Số thông báo đọc** (*Notifications to read*) | How many notifications the account opens. 0 means none. |
+| **Luồng** (*Threads*) | How many accounts run at once. Each account has its own Firefox. |
+| **Delay 1 lượt (phút)** (*Delay per round, minutes*) | After a round for the whole table, wait this many minutes, then run the next round. |
+| **Giới hạn tương tác 1 acc: từ ... đến ... giây** (*Interaction limit per account: from ... to ... seconds*) | The **total time** each account may interact. The tool picks a random number in this range for each account; when it runs out the account stops. |
+
+A blank field uses the default (10 videos, 5 likes, 600 minutes delay, 1 thread, limit 60 to 180 seconds).
+
+The limit is **total seconds per account**, not seconds per video. With 60 seconds and **Số video muốn xem** set to 10, the account stops when time is up even if it has not watched them all.
+
+## The account table
+
+| Column | Meaning |
+| --- | --- |
+| **UID acc**, **Tên**, **Nhóm** | Account info. **(mất)** means the account was deleted from the account manager. |
+| **Đã xem**, **Đã like**, **TB đọc** (*Watched, Liked, Notifications read*) | Results of the latest round. |
+| **Trạng thái** | **chờ chạy**, **đang chạy**, **xong: ...** or **lỗi: ...** (*error*). |
+| **Lịch sử xem / like** (*Watch / like history*) | <kbd>📜 Xem bài (N)</kbd> (*View posts*) opens the history for that account only, see [Interaction history](/en/tuong-tac/lich-su-tuong-tac/). |
+
+Below the button row there is also a **⏳ Lượt kế sau m:ss** (*Next round in*) countdown while the tool waits between rounds. <kbd>🗑 Xoá acc đã chọn</kbd> (*Delete selected accounts*) removes the ticked accounts from this table (they stay in the account manager).
+
+<Aside type="note">
+If an account is logged out midway, the tool logs it in again and reruns once. An account busy with other work (for example posting) is **skipped for that round**; the tool never runs two jobs on the same profile at once.
+</Aside>
+
+<Aside type="caution">
+- **Chọn ít nhất một acc.** (pick at least one account) The table has no accounts; click <kbd>👤 Chọn acc</kbd>.
+- **Tương tác đang chạy — bấm Dừng trước.** (interaction is running, stop first) A round is already running.
+- **Ô “...” phải là số nguyên ≥ 0.** (the field must be a whole number, 0 or more) A number field contains letters or symbols; fix it.
+- **Chọn dòng trong bảng rồi bấm Xoá acc đã chọn.** (select rows first) You ticked no row.
+</Aside>

@@ -1,0 +1,77 @@
+---
+title: Tiêu đề & caption (có AI)
+description: "Quyết định chữ đi kèm mỗi bài đăng: file .txt, tiêu đề chung, tên file, làm sạch tên file hoặc nhờ AI viết tiêu đề, kèm nút Xem thử."
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mỗi bài đăng cần chữ đi kèm (tiêu đề / caption). Tool có thể lấy chữ từ file `.txt`, từ ô tiêu đề chung, hoặc **từ tên file video**. Khi lấy từ tên file, bạn có thể **giữ nguyên**, **làm sạch** (bỏ mã số, `#tag`, `[1080p]`...) hoặc **nhờ AI viết lại** cho hấp dẫn.
+
+<TutorialVideo id="auto-dang-tieu-de" />
+
+## Chữ lấy từ đâu (thứ tự ưu tiên)
+
+| Thứ tự | Nguồn | Ghi chú |
+| --- | --- | --- |
+| 1 | Chữ bạn gõ khi **đăng lẻ** (ô tiêu đề cạnh nút **Chọn video...**) | Chỉ cho lần đăng đó. |
+| 2 | File `.txt` **cùng tên** video, ví dụ `clip1.mp4` đi với `clip1.txt` | Soạn bằng Notepad cũng được (tool tự nhận các bảng mã thường gặp). Bài đã **xào AI** thì dùng bản xào. |
+| 3 | Ô **Tiêu đề video** chung của trang | Dùng cho video không có `.txt` riêng. |
+| 4 | **Tên file** video | Fanpage luôn dùng được. Nhóm chỉ dùng khi tích **Lấy tên file làm tiêu đề**, nếu không bài nhóm đăng **không có chữ**. |
+
+Tiêu đề và file `.txt` hỗ trợ **mẫu xoay** `{a|b}`: mỗi lần đăng tool chọn ngẫu nhiên một phương án, ví dụ `Xem ngay {nhé|đi|luôn}`. Tiện khi đăng nhiều nhóm để nội dung không giống hệt nhau.
+
+Cách làm sạch / AI **chỉ áp dụng khi chữ đang lấy từ tên file** (mức 4). Bài có `.txt` riêng, tiêu đề chung hoặc tiêu đề gõ tay thì giữ nguyên.
+
+## Làm từng bước: để AI viết tiêu đề từ tên file
+
+<Steps>
+
+1. Mở bảng cấu hình trang, bước **3. Nội dung**.
+   - Trang fanpage: chọn **Cách thêm nội dung** là **📂 Quét thư mục video**.
+   - Trang nhóm: chọn **🎬 Đăng video** và tích **Lấy tên file làm tiêu đề**.
+
+2. **Xoá trống** ô **Tiêu đề video** chung. Nếu ô này có chữ, tool dùng nó và hiện nhắc `Đang có “Tiêu đề video” chung nên tool dùng tiêu đề đó, không dùng tên file`.
+
+3. Ở ô **Tiêu đề từ tên file** chọn **✨ AI viết lại tiêu đề hay**. Hiện thêm các ô **AI dùng**, **Ngôn ngữ tiêu đề**, **Yêu cầu thêm cho AI** và khung nhập khoá / cookie.
+
+4. Chọn **AI dùng**: **🔑 Gemini API key (nhiều key, tự xoay model)** hoặc **🍪 Gemini Cookie (tài khoản Google)**. Chọn **Ngôn ngữ tiêu đề**.
+
+5. Nhập API key hoặc cookie nếu chưa có. Xem [Cấu hình AI](/auto-dang/cau-hinh-ai/).
+
+6. (Tuỳ chọn) gõ **Yêu cầu thêm cho AI**, ví dụ `giọng hài hước, kết thúc bằng #reviewphim #phimhay`.
+
+7. Bấm <kbd>👁 Xem thử</kbd>. Chờ khung hiện `Video kế tiếp: <tên file>` và dòng `→ tiêu đề AI viết`. Chưa lưu cấu hình vẫn xem thử được.
+
+8. Hài lòng thì bấm <kbd>💾 Lưu cấu hình</kbd> (các ô kiểu tiêu đề, AI, ngôn ngữ lưu ngay khi chọn).
+
+</Steps>
+
+## Ba kiểu xử lý tên file
+
+| Kiểu | Kết quả |
+| --- | --- |
+| **Giữ nguyên tên file** | Dùng đúng tên file (không đuôi). |
+| **🧹 Làm sạch tên file (bỏ _ , [1080p], #tag, mã số…)** | Bỏ `#hashtag`, cụm kỹ thuật trong ngoặc như `[1080p]`, `(Full HD)`, hậu tố `- Copy`, `(1)`, mã số dài ở cuối, ID YouTube 11 ký tự, tiền tố kiểu `VID_20240101_`; đổi `_` thành dấu cách; viết hoa chữ đầu; tên viết HOA hết thì hạ thường. |
+| **✨ AI viết lại tiêu đề hay** | AI viết **một** tiêu đề ngắn, hấp dẫn dựa trên tên file, giữ đúng chủ đề và tên riêng, không bịa thêm. Tối đa khoảng 220 ký tự. |
+
+<Aside type="note">
+AI chưa cài, chưa nhập khoá, hết lượt hoặc lỗi thì tool **tự dùng tên file đã làm sạch**, bài **vẫn được đăng**. Nhật ký ghi `AI không viết được tiêu đề (…) → dùng tên file đã làm sạch`. Kết quả AI được nhớ theo từng file, nên **Xem thử** và lần đăng thật ra **cùng một tiêu đề**, và đăng lại cùng bài bằng acc khác không tốn thêm lượt gọi AI.
+</Aside>
+
+## Các ô tuỳ chọn
+
+| Ô / nút | Làm gì |
+| --- | --- |
+| **AI dùng** | **🔑 Gemini API key** hoặc **🍪 Gemini Cookie**. Mỗi trang chọn riêng. |
+| **Ngôn ngữ tiêu đề** | AI viết tiêu đề bằng ngôn ngữ này dù tên file là tiếng gì: Tiếng Việt, English, 中文 (giản thể / phồn thể), ไทย (Thái), Bahasa Indonesia, Español, Português, Français, Deutsch, 日本語 (Nhật), 한국어 (Hàn), हिन्दी (Hindi), العربية (Ả Rập), Русский (Nga), Filipino, hoặc **Giữ ngôn ngữ của tên file**. |
+| **Yêu cầu thêm cho AI** | Dặn thêm giọng văn, hashtag cuối bài... Lưu khi bạn rời khỏi ô. |
+| <kbd>👁 Xem thử</kbd> | Hiện tiêu đề sẽ đăng cho **video kế tiếp** trong thư mục. Nếu video đó có `.txt` / bài xào riêng thì hiện dòng `Lưu ý: video này có file .txt / bài xào riêng nên khi đăng sẽ dùng nội dung đó.` Thư mục chưa có video thì báo `Thư mục chưa có video nào để xem thử.` |
+
+<Aside type="tip">
+Chưa chắc AI viết có hợp không? Chạy **Xem thử** vài lần với video khác nhau (đổi thứ tự file) trước khi bật tự động đăng. Muốn giọng văn ổn định cho cả kênh, dùng ô **Yêu cầu thêm cho AI** thay vì sửa từng bài.
+</Aside>
+
+<Aside type="caution">
+Nếu để trống **Tiêu đề video** mà cũng không tích **Lấy tên file làm tiêu đề** ở trang **nhóm**, video không có `.txt` sẽ đăng **không có chữ**. Fanpage thì luôn có tiêu đề vì tool tự lấy tên file.
+</Aside>

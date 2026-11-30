@@ -1,0 +1,77 @@
+---
+title: Browser & profile
+description: Choose where profiles are stored, the Firefox Portable installer file, the add-on, and the options used when opening a profile such as proxy, cookies, WebRTC and time zone.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The **🦊 Trình duyệt & profile** (*Browser & profile*) group decides where each account's Firefox profile lives and how it opens. Usually you **do not need to change anything**: the tool already found the Firefox installer in the `extension` folder. Come here only to change where profiles are stored, or to switch some behaviors on or off when opening.
+
+<TutorialVideo id="cai-dat-trinh-duyet" />
+
+## Step by step: change where profiles are stored
+
+<Steps>
+
+1. Click **⚙ Cài đặt** (*Settings*), choose the group **🦊 Trình duyệt & profile**.
+
+2. In the **Thư mục chứa profile** (*Profile folder*) box, click <kbd>Chọn…</kbd> (*Choose…*) and pick the new folder (preferably on a drive with plenty of free space). To go back to the default (the `profile` folder next to the tool), click <kbd>Mặc định</kbd> (*Default*).
+
+3. Click <kbd>💾 Lưu cài đặt</kbd>.
+
+4. If the folder does not exist, a confirmation box asks *"Thư mục chưa tồn tại: … Tạo mới?"* (*The folder does not exist. Create it?*). Click <kbd>Đồng ý</kbd>.
+
+5. If you already have profiles in the old place, a confirmation box asks *"Chuyển N profile hiện có sang chỗ mới? Trình duyệt nào đang mở sẽ bị đóng trước khi chuyển."* (*Move your N existing profiles to the new place? Any open browser will be closed first.*) Click <kbd>Đồng ý</kbd> to let the tool move them, or <kbd>Huỷ bỏ</kbd> if you want to copy the folders by hand.
+
+6. If you chose to move, the **📋 Nhật ký tác vụ** bar at the bottom shows a **Chuyển profile** (*Move profiles*) job. Wait for **Đã chuyển X/Y profile.** (*Moved X of Y profiles*).
+
+</Steps>
+
+<Aside type="note">
+Each account lives in a subfolder named after the account ID. X.com accounts use a folder with the same name plus `_x` at the end, next to this one.
+</Aside>
+
+## The Firefox & profile folder card
+
+The status line at the top of the card tells you whether the tool has what it needs to create profiles:
+
+| Status line | What it means |
+| --- | --- |
+| **● Có file cài Firefox** (green) | The tool found the Firefox Portable installer. Normal. |
+| **● Đang dùng thư mục mẫu Firefox** (green) | The tool installed the sample Firefox and copies from it. |
+| **⚠ Chưa thấy file .paf.exe** (yellow) | The installer is not found. Check that the `extension` folder next to the tool still has the installer, or click <kbd>Chọn…</kbd> on the **File FirefoxPortable .paf.exe** box. |
+
+| Field / button | What it does | Notes |
+| --- | --- | --- |
+| **Thư mục chứa profile** | Where the accounts' Firefox folders live. Has <kbd>Chọn…</kbd> and <kbd>Mặc định</kbd> buttons. | After you change it, the tool asks whether to move the old profiles. |
+| **File FirefoxPortable .paf.exe** | The Firefox Portable installer file. | The tool finds it in `extension` by itself. Change only when told to. |
+| **Thư mục FirefoxPortable mẫu** (*Sample FirefoxPortable folder*) | The ready-made Firefox folder copied for each account. | It must contain `FirefoxPortable.exe`, otherwise the tool reports an error on save. Leave empty and the tool creates it. |
+| **Extension .xpi (đã ký)** (*signed*) | The add-on the tool installs into each profile when creating it. | It must be a signed file. The tool uses the bundled one. |
+| **Nhân bản từ thư mục mẫu thay vì chạy installer** (*Copy from the sample folder instead of running the installer*) | Creates a profile by copying the sample folder instead of reinstalling Firefox for every account. | Much faster. With the installer present, the tool installs Firefox once as a sample and always uses this way. |
+
+## The "How profiles open" card
+
+| Option | What it does | Default |
+| --- | --- | --- |
+| **Cho phép mở nhiều profile cùng lúc (AllowMultipleInstances)** | Lets you open several accounts at once. Turned off, you can only open one at a time. | On |
+| **Tự nạp cookie để đăng nhập khi mở (nếu profile chưa đăng nhập)** | If the profile is not signed in, the tool loads the account's saved cookie to get in directly. | On |
+| **Hỏi xác nhận khi mở acc chưa có proxy** | Asks before opening an account with no proxy, since opening with your computer's IP often gets bounced to the Facebook login page. | On |
+| **Mở tool thì tự lấy ngày sinh acc (phải mở trình duyệt từng acc)** | Each time the tool opens, it fills in missing birthdays for accounts. | **Off** |
+| **Giả múi giờ theo IP proxy** | Makes the browser's time match the proxy's IP. Turned off, proxies outside the US reveal your real computer time. | On |
+| **Chặn WebRTC để không lộ IP thật** | Stops the browser from leaking your real IP. Reopen the profile to apply. | On |
+| **Trang mở khi bấm “Mở”** (*Page opened when you click Open*) | The address of the first page the browser opens. Empty means Firefox's default home page. | `https://www.facebook.com/` |
+
+<Aside type="caution" title="Turning on auto birthday makes Firefox pop up by itself">
+A birthday can only be read by opening each account's browser. Turn this on and each time the tool opens you will see Firefox windows pop up one after another. Turn it on only when needed.
+</Aside>
+
+## Common errors
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| Chưa chọn thư mục chứa profile. | The **Thư mục chứa profile** box is empty. | Choose a folder or click <kbd>Mặc định</kbd>. |
+| Không tạo được thư mục: … | The folder you typed could not be created (wrong drive, no permission). | Choose another folder, or create it in File Explorer first and choose it again. |
+| Thư mục mẫu phải chứa FirefoxPortable.exe. | Copying from a sample is ticked but the sample folder has no Firefox. | Choose the folder that has `FirefoxPortable.exe`, or leave the sample box empty and keep the installer in `extension`. |
+| N acc đang chạy tác vụ khác: … — đợi xong rồi bấm Lưu lại để chuyển. | Some accounts are busy so the profiles cannot be moved yet. | Wait for the running job to finish, then click <kbd>💾 Lưu cài đặt</kbd> again. |
+| Không còn profile nào ở thư mục cũ. | Nothing is left to move. | Nothing to do. |

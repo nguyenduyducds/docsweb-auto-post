@@ -1,0 +1,101 @@
+---
+title: X Scenario, templates and nodes
+description: Create scenario templates for warming up X accounts made of steps (nodes) like scrolling the newsfeed, following channels, quote reposting and resting, then tune each setting.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The **Kịch bản X** (*X Scenario*) makes an X account behave like a real user: scroll the newsfeed, like posts, follow more channels, quote-repost other channels' posts. A **scenario template** (*mẫu kịch bản*) is a **chain of nodes** that run one after another from top to bottom. Each account is assigned its own template.
+
+<TutorialVideo id="auto-x-kich-ban-mau-node" />
+
+The Scenario screen lives in the **🤝 Tương tác** (*Interaction*) tab, under the **𝕏 X.com** sub-tab. At the top it reads: "Kịch bản X: chuỗi bước gán cho từng acc." (*X Scenario: a chain of steps assigned to each account.*)
+
+## Create a new template
+
+<Steps>
+
+1. In the left sidebar click **🤝 Tương tác**, then the **𝕏 X.com** sub-tab.
+
+2. In the **MẪU KỊCH BẢN** (*SCENARIO TEMPLATES*) panel on the left click <kbd>➕ Mới</kbd> (*New*). The **Mẫu kịch bản mới** box opens.
+
+3. Type the **Tên mẫu** (*Template name*, for example `Nuôi acc sáng`).
+
+4. Tick the nodes you want, **in the order you want them to run**. The **Chuỗi:** (*Chain*) line below shows the order, for example **① 📜 Lướt newfeed → ② ➕ Follow kênh**. The first three nodes are ticked by default.
+
+5. Click <kbd>➕ Tạo mẫu</kbd> (*Create template*). The new template appears in the list and is opened.
+
+</Steps>
+
+The other buttons of the **MẪU KỊCH BẢN** panel:
+
+| Button / action | What it does |
+| --- | --- |
+| Click a template name | Opens that template. The open one has a `●`, with `(N acc)` if accounts are assigned to it. |
+| Double-click a name, or <kbd>✏️ Đổi tên</kbd> (*Rename*) | Renames the template. |
+| <kbd>📄 Nhân bản</kbd> (*Duplicate*) | Copies the open template into a new one (the suggested name gets a `(2)`). |
+| <kbd>🗑 Xoá</kbd> (*Delete*) | Deletes the template. Accounts assigned to it move to the open template. At least one template must remain. |
+
+## Edit the chain of nodes
+
+The middle panel is named **CHUỖI NODE — mẫu "..."** (*NODE CHAIN — template*). **Editing saves itself**: the tool saves in under a second, and the small line under the template list shows **✓ đã lưu** (*saved*) with the time.
+
+| Action | What it does |
+| --- | --- |
+| **+ Thêm node** (*Add node*) box | Pick a node type to add at the end of the chain. |
+| Checkbox at the start of a node | Turns the node on or off. A turned-off node is skipped when running. |
+| **▾** / **▸** | Collapse or expand the node. A collapsed node shows a one-line summary. |
+| <kbd>Lên</kbd> (*Up*), <kbd>Xuống</kbd> (*Down*) | Change the order of nodes. |
+| <kbd>Xoá</kbd> | Deletes the node, with a confirmation. |
+
+If you enter unreasonable numbers the tool fixes them and shows a yellow warning on the node, for example "bị ngược — đã đổi chỗ" (*reversed, swapped*) or "Số like ... > số bài tương tác ... — đã giảm" (*likes more than interacted posts, reduced*).
+
+## The four node types
+
+### 📜 Lướt newfeed (*Scroll newsfeed*)
+
+| Field | Meaning | Default |
+| --- | --- | --- |
+| **Thời gian lướt** (from – to, seconds) | The tool picks randomly within this range for each run. From 10 to 7200 seconds. | 60 – 180 |
+| **Dừng mỗi bài** (*Pause on each post*, from – to, seconds) | How long it stops to read each post. | 5 – 10 |
+| **Số bài tương tác** (*Posts to interact with*) | Total number of posts to interact with. | 8 |
+| **├ Like**, **├ Comment**, **├ Xem video** (*Watch video*) | How many posts get a like, how many are opened to take the first comment and repost it with a few icons, how many videos are played. Each number cannot exceed **Số bài tương tác**. | 5, 2, 3 |
+
+### ➕ Follow kênh (*Follow channels*)
+
+| Field | Meaning |
+| --- | --- |
+| **Tối đa mỗi lượt** (*Max per run*) | Maximum channels to follow in one run, counted across the three sources below. Default 5. |
+| **Theo list kênh RIÊNG của acc** (*From the account's own channel list*) | Follows the channels in the account's own list. Once followed, or already followed, the channel is **removed** from the list automatically. |
+| **Theo từ khoá RIÊNG của acc** (*By the account's own keywords*) + **mỗi từ khoá mở ... bài** (*open ... posts per keyword*) | Searches the keyword, opens that many posts, then follows their authors. Keywords are set in <kbd>📝 List kênh riêng</kbd>. |
+| **Trang gợi ý của X (Who to follow)** | Follows from X's suggestions page. |
+
+### 🔁 Đăng lại trích dẫn (*Quote repost*)
+
+| Field | Meaning |
+| --- | --- |
+| **Nguồn** (*Source*) | **📺 List kênh** (posts from each account's own quote channel list) or **🎲 Newfeed** (random pick from the newsfeed). |
+| **Số bài** (*Posts*) | Number of posts to quote per run (default 3). |
+| **Nghỉ giữa 2 bài** (*Rest between 2 posts*, from – to, seconds) | Default 20 – 60. |
+| **Không cho 2 acc trích dẫn cùng 1 bài** (*Do not let 2 accounts quote the same post*) | On by default, so several accounts do not quote the same post. |
+
+The quote text is the **first comment of the post** (or the post's caption if none) plus 3 to 5 icons. The tool **never quotes an old post again**. With source **List kênh**, an account that has no list skips the node.
+
+### ⏸ Nghỉ (*Rest*)
+
+| Field | Meaning |
+| --- | --- |
+| **Nghỉ từ ... đến ... giây** (*Rest from ... to ... seconds*) | Rests a while, then moves to the next node. Default 30 – 90 seconds. |
+
+<Aside type="tip">
+Try a short template first: turn on a few nodes, set a low **Thời gian lướt**, then use **Chạy thử** from [Run an X Scenario](/en/auto-x/kich-ban-x-chay/) to see what the tool does without really posting.
+</Aside>
+
+<Aside type="caution">
+- **Nhập tên mẫu.** (enter a template name): you did not type a name.
+- **Đã có mẫu "..."** (template already exists): the name is taken (case-insensitive).
+- **Chọn ít nhất một node.** (pick at least one node): a new template needs at least one node.
+- **Phải còn ít nhất một mẫu.** (at least one template must remain): the last template cannot be deleted.
+- **Không lưu được chuỗi node.** or **Không còn mẫu "..." — không lưu được.** (the template was just deleted or renamed): reopen the template list.
+</Aside>

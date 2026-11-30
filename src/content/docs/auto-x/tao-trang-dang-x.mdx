@@ -1,0 +1,72 @@
+---
+title: Tạo trang đăng X
+description: Thêm một trang đăng X, chọn acc đăng bài (một hoặc nhiều acc luân phiên) và hiểu bảng cấu hình năm bước.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Một **trang đăng X** là một cấu hình hoàn chỉnh: acc nào đăng, lấy video ở thư mục nào, đăng vào giờ nào. Bài này hướng dẫn tạo trang và chọn acc. Thư mục video và giờ đăng xem hai bài kế tiếp.
+
+<TutorialVideo id="auto-x-tao-trang" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Ở thanh bên trái bấm **🐦 Auto đăng X**. Đứng ở tab muốn dùng (ví dụ **Mặc định - Công khai**).
+
+2. Bấm <kbd>➕ Thêm trang X</kbd>. Hộp **Thêm trang X** mở ra.
+
+3. Gõ tên vào ô **Tên trang X** (tên gợi nhớ, tuỳ bạn). Ô **Thêm vào nhóm** để **— Chưa phân nhóm —**, hoặc chọn nhóm có sẵn, hoặc **➕ Nhóm mới...**.
+
+4. Bấm <kbd>Thêm</kbd>. Dòng mới hiện trong bảng và **bảng cấu hình** của trang tự mở, tiêu đề bắt đầu bằng **⚙ Cấu hình:** kèm tên trang. Trang mới đang **TẮT**.
+
+5. Ở bước **1. Tài khoản đăng**, bấm <kbd>👤 Quản lý acc</kbd>, rồi <kbd>➕ Thêm acc</kbd>.
+
+6. Tích các acc X sẽ đăng bài (danh sách chỉ hiện acc X). Bấm <kbd>Lưu danh sách acc (N tk)</kbd>. Bảng acc cập nhật, cột **Tình trạng acc** cho biết acc nào còn dùng được.
+
+7. Bấm <kbd>Đóng</kbd>. Ở góc dưới bảng cấu hình bấm <kbd>💾 Lưu cấu hình</kbd>.
+
+</Steps>
+
+## Bảng cấu hình có năm bước
+
+Cột bên trái liệt kê năm bước, bước nào còn thiếu có dấu **!**, đủ thì **✓**. Thanh phía trên cho biết **Còn N việc cần xử lý trước khi đăng**, bấm vào từng nút để nhảy tới bước đó.
+
+| Bước | Nội dung |
+| --- | --- |
+| **1. Tài khoản đăng** | Chọn acc. Xem bên dưới. |
+| **2. Nơi đăng** | Với X luôn là **Tường acc X** (trang cá nhân x.com của acc). Nút <kbd>🌐 Mở x.com</kbd> mở x.com bằng acc của trang để bạn xem. |
+| **3. Nội dung** | Thư mục video, tiêu đề. Xem [Thư mục video và nội dung bài X](/auto-x/noi-dung-bai-x/). |
+| **4. Lịch & tương tác** | Mốc giờ đăng. Xem [Mốc giờ và lịch đăng X](/auto-x/lich-gio-dang-x/). |
+| **5. Nhật ký** | Kết quả các lần đăng gần nhất của trang này. |
+
+## Nhiều acc đăng luân phiên
+
+Một trang có thể có nhiều acc. Khi có từ 2 acc trở lên, ô **Kịch bản** hiện ra:
+
+| Lựa chọn | Cách đăng |
+| --- | --- |
+| **Luân phiên mỗi bài** | Mỗi bài đổi sang acc kế tiếp. |
+| **Mỗi acc đăng 1 ngày** | Mỗi ngày dùng một acc. |
+
+Muốn tạo nhanh nhiều trang cho nhiều acc, bấm <kbd>👤 Acc đăng bài</kbd> ở thanh công cụ của tab, tích các acc, rồi chọn:
+
+- <kbd>➕ Tạo lịch cho acc đã chọn</kbd>: **Mỗi acc 1 lịch riêng** hoặc **Gộp thành 1 lịch đăng luân phiên**. Có thể chọn nhóm và sao chép cấu hình từ một trang mẫu. Lịch mới ở trạng thái **TẮT**.
+- <kbd>📥 Thêm vào lịch có sẵn</kbd>: nối thêm acc vào một trang đã có.
+
+## Khi acc gặp lỗi
+
+Acc lỗi **3 lần liên tiếp** thì tool tự bỏ acc đó khỏi lượt đăng. Acc bị đăng xuất, bị X khoá hoặc chạm giới hạn đăng cũng bị tạm dừng. Sau khi xử lý xong, bấm <kbd>↺ Mở lại acc</kbd> ở bước **1. Tài khoản đăng**.
+
+<Aside type="caution">
+- **Chưa chọn acc nào** / **acc X đăng bài**: bước 1 chưa có acc, trang chưa bật được.
+- **acc không còn trong bảng X: ...**: acc đã bị xoá khỏi Quản lý acc. Bỏ acc đó khỏi trang hoặc nhập lại acc.
+- **Chưa chọn acc X cho trang này.** Trang chưa có acc nào để đăng.
+- **(tên trang) còn thiếu: ...** khi bấm bật: tool liệt kê việc còn thiếu (acc, thư mục video, giờ đăng).
+</Aside>
+
+<Aside type="tip">
+Trước khi bật tự động, hãy chắc acc đã [đăng nhập X](/auto-x/dang-nhap-cookie-x/). Acc chưa đăng nhập sẽ báo **ĐĂNG XUẤT: acc ... chưa đăng nhập x.com** và bị tạm dừng.
+</Aside>

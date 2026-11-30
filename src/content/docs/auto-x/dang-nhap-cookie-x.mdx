@@ -1,0 +1,86 @@
+---
+title: Đăng nhập acc X
+description: Đăng nhập acc X bằng cookie (dán auth_token hoặc cả bộ cookie) hoặc bằng Google, kiểm tra và lưu cookie.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Muốn đăng bài hoặc tương tác trên X, acc phải **đã đăng nhập x.com** trong profile của nó. Cách chắc nhất là dùng **cookie**: tool nạp cookie vào profile Firefox của acc, mở x.com/home, kiểm tra phiên còn sống rồi **lưu lại cookie mới**.
+
+<TutorialVideo id="auto-x-dang-nhap-cookie" />
+
+Các nút dưới đây nằm ở tab **📋 Quản lý acc**, mục con **🐦 X.com**. Việc nào cũng cần bạn **tích chọn acc trước** trong bảng.
+
+## Đăng nhập bằng cookie
+
+<Steps>
+
+1. Vào **📋 Quản lý acc**, bấm mục con **🐦 X.com**.
+
+2. Tích chọn các acc cần đăng nhập. Muốn tạo acc mới từ cookie thì không cần tích acc nào.
+
+3. Bấm <kbd>🍪 Đăng nhập Cookie</kbd>. Hộp **🍪 Đăng nhập X.com bằng Cookie** mở ra.
+
+4. Dán cookie vào ô **Dán Cookie X**. Nhận được các dạng sau:
+   - Cả bộ cookie dạng Netscape (dòng bắt đầu `.x.com TRUE ...`) hoặc JSON.
+   - Chuỗi `auth_token=...; ct0=...`.
+   - Chỉ mã `auth_token` gồm 40 ký tự.
+   - Nhiều acc: mỗi dòng `user_x | cookie_x`, hoặc mỗi dòng một cookie riêng.
+
+5. Chọn cách làm:
+   - <kbd>🍪 Đăng nhập & Xác minh Cookie</kbd>: tool mở x.com/home, kiểm tra phiên sống, lấy đủ cookie tươi (`auth_token`, `ct0`, `twid`) lưu vào acc, rồi đóng Firefox.
+   - <kbd>🔑 Nạp & Mở trình duyệt</kbd>: chỉ nạp cookie rồi mở x.com/home và **giữ trình duyệt mở** để bạn dùng tay.
+
+6. Theo dõi ở thanh **Tác vụ** phía dưới. Xong thì tóm tắt ghi dạng **Đăng nhập cookie X: N/M acc vào (Live), đã lưu cookie tươi.**
+
+</Steps>
+
+## Tuỳ chọn trong hộp cookie
+
+| Ô / nút | Làm gì |
+| --- | --- |
+| Dòng **Đang chọn N acc X (a/N acc đã có cookie)** | Cho biết acc đang chọn và bao nhiêu acc đã có cookie lưu sẵn. |
+| **Cookie này là của acc X riêng mới** | Tích thì tạo acc mới, **không ghi đè** vào acc đang chọn. Không chọn acc nào thì ô này mặc định bật. |
+| **Tên / User acc X mới** | Tên cho acc mới. Để trống thì tool lấy theo `twid` hoặc `auth_token` trong cookie. |
+| **Giữ trình duyệt Firefox mở sau khi xác minh đăng nhập Cookie** | Tích nếu muốn Firefox không tự đóng sau khi xác minh. |
+
+## Các nút nạp, kiểm tra, lưu cookie
+
+| Nút | Làm gì |
+| --- | --- |
+| <kbd>🔑 Nạp cookie</kbd> | Nạp cookie **đã lưu** của acc vào profile rồi mở x.com/home. Firefox đang mở của acc sẽ bị đóng. Acc chưa lưu cookie bị bỏ qua. |
+| **Cookie ▾** → **🔍 Check cookie X đã lưu** | Đọc cookie đã lưu và báo acc nào có `auth_token`. Chỉ đọc, **không** kiểm tra acc còn sống hay không. Bấm <kbd>Chép</kbd> để chép kết quả. |
+| **Cookie ▾** → **💾 Lưu cookie từ profile vào acc** | Lấy cookie đang có trong profile ghi vào acc (cookie cũ bị thay). Acc chưa đăng nhập trong profile thì giữ nguyên. |
+| **Luồng** | Số acc chạy cùng lúc (1 đến 8) cho nạp cookie, đăng nhập, NordVPN. |
+
+Bấm chuột phải một acc trong bảng cũng có sẵn **🍪 Dán & Đăng nhập Cookie X...**, **🔑 Nạp cookie & mở x.com/home** và **🟢 Đăng nhập Google (lấy cookie X)**.
+
+## Đăng nhập bằng Google
+
+Dùng khi acc X được tạo bằng nút "Đăng nhập bằng Google" và bạn có sẵn Gmail.
+
+<Steps>
+
+1. Nhập **Gmail** và **Pass Gmail** cho acc (cột Gmail / Pass Gmail, có thể kèm 2FA Gmail).
+
+2. Tích chọn acc, bấm <kbd>🟢 Đăng nhập Google</kbd>, rồi xác nhận hộp hỏi.
+
+3. Tool mở Firefox, vào x.com, chọn đăng nhập bằng Google, điền Gmail, mật khẩu, 2FA rồi lưu cookie X mới. Acc thiếu Gmail hoặc Pass Gmail bị bỏ qua.
+
+</Steps>
+
+<Aside type="caution">
+Các thông báo hay gặp:
+- **Hãy chọn ít nhất một acc X.com trong bảng.** Bạn chưa tích acc nào.
+- **Chỉ dùng cho acc X.com — hãy bỏ chọn: ...** Trong số đã tích có acc không thuộc mục X.com.
+- **Acc đang chạy việc khác — đợi xong rồi chạy lại: ...** Acc đang bận một tác vụ khác, chờ xong rồi thử lại.
+- **Cookie dán vào thiếu auth_token của X.com** Hãy copy đủ cookie, phải có dòng `auth_token`.
+- **Các acc đã chọn chưa lưu cookie X.** Dán cookie vào hộp rồi bấm Đăng nhập.
+- Kết quả từng acc **cookie X hết hạn hoặc bị văng phiên**: lấy cookie mới. **tài khoản X bị khoá/treo**: acc bị X khoá, cần xử lý trên X.
+- Đăng nhập Google báo **Google đòi xác minh (SĐT/thiết bị) — làm tay 1 lần**, **sai mật khẩu Gmail** hoặc **mã 2FA Gmail sai**: sửa thông tin acc hoặc xác minh tay một lần.
+</Aside>
+
+<Aside type="tip">
+Cookie và mật khẩu là thông tin riêng tư. Đừng chụp màn hình hộp dán cookie rồi gửi cho người khác.
+</Aside>

@@ -1,0 +1,74 @@
+---
+title: Tìm, lọc và chọn acc
+description: Tìm acc theo ID, mail, nhóm, ghi chú, lọc theo nhóm và trạng thái, và các cách chọn nhiều dòng nhanh.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Khi bảng có hàng chục hay hàng trăm acc, hãy tìm và lọc trước rồi mới chọn. Mọi nút hành động chỉ chạy trên acc **đang được tích chọn**.
+
+{/* ANH:BEGIN */}
+![Ô tìm kiếm lọc acc theo chữ gõ vào](../../../assets/shots/tk-tim-kiem.png)
+
+![Ba acc đang được chọn, các nút hiện số acc đã chọn](../../../assets/shots/tk-chon-dong.png)
+{/* ANH:END */}
+
+## Tìm acc
+
+<Steps>
+
+1. Bấm vào ô tìm ở hàng nút thứ ba, ô có chữ **🔎 Tìm ID / mail / nhóm / ghi chú — dán nhiều UID cũng được**.
+
+2. Gõ một phần ID, mail khôi phục, tên nhóm hoặc ghi chú. Bảng lọc ngay khi bạn gõ.
+
+3. Muốn bỏ lọc, bấm nút <kbd>✕ Hiện tất cả acc (đang lọc: …)</kbd> vừa hiện cạnh ô tìm, hoặc xoá chữ trong ô.
+
+</Steps>
+
+Ô tìm so với: ID, tên acc, nhóm, ghi chú, mail khôi phục, proxy và IP. Không phân biệt chữ hoa, chữ thường.
+
+### Tìm nhiều acc một lượt
+
+Có danh sách UID chép từ Excel? **Dán thẳng** cả cột vào ô tìm. Tool gộp các dòng thành danh sách ngăn bằng dấu phẩy và chỉ hiện các acc khớp với **một trong số** các UID đó. Ngăn cách được nhận là xuống dòng, dấu phẩy, chấm phẩy, Tab, dấu `|`. Dán các số cách nhau bằng khoảng trắng (mỗi số từ 5 chữ số trở lên) cũng được.
+
+Khi tìm từ hai từ khoá trở lên, dòng đếm ở góc phải ghi thêm, ví dụ **· tìm 20 từ khoá, 3 không thấy**. Rê chuột vào dòng đếm để xem **Không thấy: …** là những UID nào.
+
+<Aside type="tip">
+Gõ **đúng nguyên một ID** của một acc thì bảng chỉ hiện đúng acc đó, kể cả khi ID khác chứa chuỗi này.
+</Aside>
+
+## Lọc theo nhóm và trạng thái
+
+Hai ô chọn nằm cạnh ô tìm:
+
+| Ô chọn | Các lựa chọn |
+| --- | --- |
+| Nhóm | **Tất cả nhóm**, rồi từng nhóm bạn đã tạo. |
+| Trạng thái | **Tất cả trạng thái**, **Đang mở** (acc có Firefox đang mở), **Đang chạy luồng** (acc đang bận một tác vụ), rồi **Chưa rõ**, **Live**, **Checkpoint**, **Die**. |
+
+Tìm và hai ô lọc **cộng dồn**: chọn nhóm A, trạng thái Live và gõ chữ "marketing" thì chỉ còn acc thoả cả ba. Lọc xong, dòng đếm ở góc phải ghi **a/b profile** (đang hiện a trên tổng b).
+
+Bộ lọc không được nhớ khi đóng tool.
+
+## Chọn acc
+
+| Thao tác | Kết quả |
+| --- | --- |
+| Bấm vào một dòng | Chọn đúng dòng đó, bỏ chọn các dòng khác. |
+| <kbd>Ctrl</kbd> + bấm | Thêm hoặc bớt một dòng mà không mất các dòng đã chọn. |
+| <kbd>Shift</kbd> + bấm | Chọn cả đoạn từ dòng bấm trước đến dòng này. |
+| Bấm ô vuông đầu dòng | Tích hoặc bỏ tích dòng đó. |
+| Giữ chuột và rê qua nhiều dòng | Chọn cả đoạn vừa rê. Bắt đầu rê từ **ô vuông** thì tích thêm (hoặc bỏ tích, nếu dòng đầu đang tích). |
+| Ô vuông ở dòng tiêu đề | Chọn hoặc bỏ chọn tất cả acc đang hiện. |
+| Bấm vào bảng rồi nhấn <kbd>Ctrl</kbd> + <kbd>A</kbd> | Chọn tất cả acc đang hiện. |
+| Chuột phải vào một dòng chưa chọn | Tool chọn đúng dòng đó rồi mở menu. |
+
+Dòng đã chọn được tô nền. Số acc đã chọn hiện ở góc phải, ví dụ **3 đã chọn · 12/40 profile**.
+
+<Aside type="note" title="Chỉ acc đang hiện mới được chọn">
+Khi bạn lọc hoặc tìm mà một acc đã tích bị ẩn đi, tool **tự bỏ chọn** acc đó. Nhờ vậy lệnh không bao giờ chạy ngầm trên acc bạn không nhìn thấy. Tương tự, đổi sang tab con khác cũng bỏ chọn hết.
+</Aside>
+
+<Aside type="caution">
+Bấm một nút hành động mà chưa tích acc nào, tool báo *"Chưa chọn acc nào — hãy tích chọn acc trong bảng rồi chạy lại."* Hãy tích acc rồi bấm lại.
+</Aside>

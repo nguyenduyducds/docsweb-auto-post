@@ -1,0 +1,60 @@
+---
+title: Thêm acc X
+description: Nhập hàng loạt acc X (user, pass, Gmail, cookie) vào tab Quản lý acc để dùng cho Auto đăng X và Kịch bản X.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Acc X được quản lý riêng trong tab **📋 Quản lý acc**, mục con **🐦 X.com**. Mỗi acc X có một profile Firefox riêng, cách nhập nhanh nhất là dán cả danh sách vào hộp **Nhập hàng loạt**.
+
+<TutorialVideo id="auto-x-them-acc" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Ở thanh bên trái bấm **📋 Quản lý acc**, rồi bấm mục con **🐦 X.com**.
+
+2. Bấm <kbd>Nhập hàng loạt</kbd>. Hộp **Nhập hàng loạt acc X** mở ra.
+
+3. Dán danh sách vào ô **Danh sách acc**, mỗi dòng một acc. Ví dụ (đây là giá trị mẫu, bạn thay bằng acc của mình):
+
+   ```text
+   ten_acc_x|mat_khau_x|mail@example.com|mat_khau_gmail
+   ten_acc_x2|auth_token=GIA_TRI_AUTH_TOKEN
+   ```
+
+4. Tool tự đoán dấu ngăn cách và ý nghĩa từng cột. Nhìn bảng **Xem trước**: cột **Lỗi** để trống là dòng hợp lệ. Đoán sai thì bấm <kbd>🔍 Tự đề xuất</kbd>, hoặc chọn lại **Dấu phân cách** và từng ô **Cột 1, Cột 2...**.
+
+5. (Tuỳ chọn) Gõ tên vào ô **Đưa vào nhóm** để gom acc vào một nhóm. Tích loại User Agent nếu muốn mỗi acc mới nhận một UA ngẫu nhiên.
+
+6. Bấm <kbd>Nhập N acc</kbd>. Hộp báo **Đã thêm N acc X** và liệt kê các dòng bị bỏ qua (nếu có).
+
+</Steps>
+
+## Các cột có thể nhập
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| **User X** | Tên acc X. Bắt buộc. Có dấu `@` ở đầu cũng được, tool tự bỏ. |
+| **Pass X** | Mật khẩu X. Có thể bỏ nếu dòng đã có cookie. |
+| **Gmail**, **Pass Gmail**, **Mail KP Gmail**, **2FA Gmail** | Dùng cho cách đăng nhập bằng Google. |
+| **Cookie X** | Cookie đăng nhập, xem [Đăng nhập acc X](/auto-x/dang-nhap-cookie-x/). |
+| **(bỏ qua)** | Cột bạn không muốn nhập. |
+
+Tool nhận diện theo hình dạng: hai trường đầu là User X và Pass X, trường có `@` đầu tiên là Gmail, trường ngay sau là Pass Gmail, chuỗi giống mã 2FA là 2FA Gmail, chuỗi có `auth_token=` là Cookie X. Dấu ngăn cách nhận **|**, **,**, **;**, **Tab** hoặc khoảng trắng.
+
+<Aside type="caution">
+Các dòng bị bỏ qua và lý do thường gặp:
+- `trường đầu phải là user X`: cột đầu tiên là email hoặc có khoảng trắng.
+- `thiếu pass X`: dòng không có mật khẩu X và cũng không có cookie.
+- `đã có trong danh sách`: User X này đã tồn tại.
+- Hộp báo **Phải có ít nhất một cột là “User X”.**: bạn chưa chọn cột nào là **User X**.
+</Aside>
+
+<Aside type="tip">
+Chưa có danh sách? Bạn vẫn tạo được acc chỉ từ cookie: xem phần dán cookie ở bài [Đăng nhập acc X](/auto-x/dang-nhap-cookie-x/), tool tự tạo acc mới.
+</Aside>
+
+Sau khi nhập, acc hiện trong bảng với nhãn **🐦 X.com (N tk)**. Bước kế tiếp là [đăng nhập acc](/auto-x/dang-nhap-cookie-x/).

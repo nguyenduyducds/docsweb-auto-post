@@ -1,0 +1,100 @@
+---
+title: Mốc giờ & Tạo giờ đăng bài
+description: Đặt giờ đăng theo danh sách mốc hoặc cách nhau N phút, hiểu cách tool chạy bù mốc đã qua, và sinh giờ lệch dần cho nhiều trang.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Với trang **Công khai** (fanpage) và trang **nhóm**, tool đăng theo **đồng hồ máy tính của bạn**. Bạn chọn một trong hai kiểu: đăng theo **danh sách mốc giờ**, hoặc cứ **cách nhau N phút** thì đăng một bài. (Trang **Đặt lịch** có cách đặt giờ riêng, xem [Đặt lịch fanpage](/auto-dang/dat-lich-fanpage/).)
+
+<TutorialVideo id="auto-dang-moc-gio" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Mở bảng cấu hình của trang, chọn bước **4. Lịch & tương tác**.
+
+2. Ở dòng **Đặt lịch**, chọn **Kiểu lập lịch**: **Theo danh sách giờ** hoặc **Cách nhau N phút**.
+
+3. Kiểu **Theo danh sách giờ**: gõ các mốc vào ô **Giờ đăng**, ngăn bằng dấu phẩy. Ví dụ `7:00, 9:00, 11:00, 20:00`. Hoặc bấm <kbd>Mặc định</kbd> để điền sẵn 10 mốc `07:00, 09:00, 11:00, 13:00, 15:00, 18:00, 19:00, 20:00, 21:00, 22:00`.
+
+4. Kiểu **Cách nhau N phút**: ở ô **Cứ cách … phút đăng 1 bài**, gõ số phút (từ 1 trở lên).
+
+5. (Tuỳ chọn) ở dòng **Khung giờ gợi ý**, mở ô **🌍 Chọn khung giờ đăng…** và chọn một thị trường hoặc một khung giờ chung. Tool tự điền vào ô **Giờ đăng**.
+
+6. Bấm <kbd>💾 Lưu cấu hình</kbd>. Nếu gõ sai giờ, tool báo `Giờ không hợp lệ: … Hãy nhập dạng HH:MM.` và **không lưu gì**.
+
+</Steps>
+
+Ô **Giờ đăng** nhận nhiều cách gõ: `8:5`, `08.05`, `0805`, `8h05` đều thành `08:05`. Mốc trùng được gộp, mốc được xếp theo giờ trong ngày.
+
+## Hai kiểu chạy khác nhau thế nào
+
+| | **Theo danh sách giờ** | **Cách nhau N phút** |
+| --- | --- | --- |
+| Mỗi lần tới giờ | Đăng **1 bài** | Đăng **1 bài** |
+| Đồng hồ tính từ | Giờ trên đồng hồ máy | **Sau khi đăng xong** bài trước (và đã đóng trình duyệt) |
+| Mốc mỗi ngày | Mỗi mốc chỉ chạy **1 lần trong ngày**; tắt tool rồi mở lại cũng không đăng lại mốc đã chạy | Không có mốc cố định |
+| Bật công tắc | Chờ đúng mốc giờ mới đăng (xem **chạy bù** bên dưới) | Đăng bài đầu **ngay** (`đã bật — sẽ đăng bài đầu ngay bây giờ`) |
+| Mở lại tool | Xem **chạy bù** | **Đếm ngược lại từ đầu**, không đăng ngay |
+| Thư mục hết video | Ghi nhật ký `Mốc 07:00: thư mục không có video nào.` rồi chờ mốc sau | Ghi `Đến lượt đăng nhưng thư mục không có video nào.` |
+
+Cột **Trạng thái** của trang cho biết tool đang chờ gì, ví dụ `N bài · mốc kế tiếp 09:00` hoặc `N bài · bài kế tiếp 14:30`. Kiểu **Cách nhau N phút** còn hiện đồng hồ đếm ngược `mm:ss` cạnh trạng thái.
+
+## Chạy bù mốc đã qua (kiểu danh sách giờ)
+
+Khi bạn **mở tool** hoặc **bấm Bật** một trang, tool xét các mốc hôm nay đã qua mà chưa chạy:
+
+- Mốc **gần nhất vừa qua chưa quá 60 phút** thì tool **đăng bù đúng 1 bài** cho mốc đó.
+- **Mọi mốc cũ hơn** bị bỏ qua (coi như đã xong), tool **không đăng dồn** một loạt bài cũ cùng lúc.
+
+Ví dụ: trang có các mốc 09:00, 11:00, 13:00. Bật lúc 13:20: mốc 13:00 mới qua 20 phút nên đăng bù 1 bài, hai mốc kia bỏ. Bật lúc 15:00: mốc gần nhất (13:00) đã qua 120 phút nên cả ba mốc bị bỏ, tool chờ mốc kế tiếp (hoặc ngày mai).
+
+Nhật ký của trang ghi rõ, ví dụ `Bật lúc 13:20: mốc 13:00 vừa qua 20 phút — chạy BÙ 1 bài cho mốc này; bỏ qua mốc cũ hơn (09:00, 11:00).` hoặc `Bật lúc 15:00: bỏ qua mốc đã qua (…) — chờ mốc 18:00.`
+
+<Aside type="note">
+Con số 60 phút là mặc định của tool và **không có ô nhập** trên giao diện. Chạy bù chỉ áp dụng cho kiểu danh sách giờ. Trang **Đặt lịch** không dùng chạy bù, nó có hai cửa kiểm tra riêng.
+</Aside>
+
+## Khi một mốc đăng lỗi
+
+- Mỗi mốc tool thử **tối đa 3 bài** liên tiếp: bài nào lỗi thì tắt trình duyệt, thử bài kế tiếp. Đăng được một bài là xong mốc.
+- Cả 3 bài đều lỗi thì ghi `đã thử 3 bài đều lỗi — hãy kiểm tra lại: …` và chờ mốc sau.
+- **3 mốc liên tiếp** không đăng được bài nào thì tool **tự tắt trang** và ghi `ĐÃ DỪNG trang này…`. Cách phân biệt lỗi do tool hay do acc xem ở bài [Acc lỗi & Mở lại acc](/auto-dang/acc-loi/).
+
+## Khung giờ gợi ý theo thị trường
+
+Ô **🌍 Chọn khung giờ đăng…** có hai nhóm:
+
+- **Giờ cao điểm theo thị trường nước ngoài**: Mỹ (miền Đông, Trung, Tây), Canada, Brazil, Mexico, Pháp, Anh, Đức, Tây Ban Nha, Bồ Đào Nha, Ý, Thổ Nhĩ Kỳ, UAE, Ấn Độ, Thái Lan, Indonesia, Philippines, Việt Nam, Nhật Bản, Hàn Quốc, Úc. Tool **quy đổi giờ cao điểm của nước đó ra giờ máy** rồi điền vào ô. Có dòng giải thích, ví dụ giờ New York ra sáng hôm sau ở Việt Nam thì có ghi chú `có mốc rơi sang hôm sau`.
+- **Khung giờ chung**: **📆 Cả ngày – 10 mốc**, **⭐ 3 mốc vàng (7h – 12h – 20h)**, **☀️ Buổi sáng**, **🌤 Buổi trưa**, **🌇 Buổi chiều**, **🌙 Buổi tối**, **🦉 Đêm khuya**, **⏱ Mỗi 2 giờ**, **⏱ Mỗi 3 giờ**.
+
+<Aside type="caution">
+Giờ cao điểm chỉ là **gợi ý chung** theo thói quen dùng mạng xã hội, không phải số liệu chính thức. Chuyển mùa giờ có thể làm lệch 1 giờ. Chọn xong bạn vẫn sửa tự do trong ô **Giờ đăng**.
+</Aside>
+
+## Tạo giờ đăng bài lệch dần
+
+Khi nhiều trang (nhiều acc) cùng đăng, dùng **🕒 Tạo giờ đăng bài** để mỗi trang có giờ lệch nhau vài phút, tránh trùng giờ.
+
+<Steps>
+
+1. Ở thanh công cụ của tab, bấm <kbd>🕒 Tạo giờ đăng bài</kbd>. Hộp **Tạo giờ đăng bài (lệch giờ tránh trùng)** mở ra.
+
+2. Ở ô **List mốc giờ gốc**, gõ các mốc gốc (mặc định `7:00, 10:00, 19:00`).
+
+3. Điền **Số phút lệch** (mặc định 3) và **Số dòng cần tạo** (mặc định 10). Bấm <kbd>🕒 Tạo</kbd>. Dòng thứ i bằng mỗi mốc gốc cộng `i × số phút lệch`. Với lệch 3 phút: dòng 1 là `7:03, 10:03, 19:03`, dòng 2 là `7:06, 10:06, 19:06`...
+
+4. Mỗi dòng có ô chọn trang ở bên phải (**— (không gửi)** hoặc `1. tên trang`). Bấm <kbd>↕ Gán theo thứ tự</kbd> để dòng 1 gán trang 1, dòng 2 gán trang 2...
+
+5. Bấm <kbd>📨 Gửi vào các tab</kbd>. Tool hỏi xác nhận vì **giờ đăng hiện có của các trang đó sẽ bị thay bằng giờ mới**. Xong có thông báo `Đã gửi list giờ vào N trang`.
+
+</Steps>
+
+Các nút khác trong hộp: <kbd>📋 Copy hết</kbd> (chép cả bảng), nút **Copy** từng dòng, <kbd>📤 Xuất TXT</kbd> (lưu file `gio-dang-bai.txt`).
+
+<Aside type="tip">
+Với trang thường, giờ gửi vào sẽ thành danh sách mốc và kiểu lập lịch tự chuyển thành **Theo danh sách giờ**. Với trang **Đặt lịch**, giờ gửi vào thành các **Giờ đặt lịch video**; nếu trang đó ở kiểu danh sách mốc mà thiếu **Giờ tool chạy**, tool nhắc `thiếu N giờ`.
+</Aside>

@@ -1,0 +1,77 @@
+---
+title: Trình duyệt & profile
+description: Chọn nơi lưu profile, file bộ cài Firefox Portable, tiện ích, và các tuỳ chọn khi mở profile như proxy, cookie, WebRTC, múi giờ.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Nhóm **🦊 Trình duyệt & profile** quyết định profile Firefox của từng acc nằm ở đâu và được mở ra sao. Thường bạn **không cần đổi gì**: tool đã tự tìm bộ cài Firefox trong thư mục `extension`. Chỉ vào đây khi muốn đổi chỗ lưu profile hoặc bật, tắt một số hành vi khi mở.
+
+<TutorialVideo id="cai-dat-trinh-duyet" />
+
+## Làm từng bước: đổi nơi lưu profile
+
+<Steps>
+
+1. Bấm **⚙ Cài đặt**, chọn nhóm **🦊 Trình duyệt & profile**.
+
+2. Ở ô **Thư mục chứa profile**, bấm <kbd>Chọn…</kbd> rồi chọn thư mục mới (nên chọn ổ còn nhiều chỗ trống). Muốn quay về chỗ mặc định (thư mục `profile` cạnh tool), bấm <kbd>Mặc định</kbd>.
+
+3. Bấm <kbd>💾 Lưu cài đặt</kbd>.
+
+4. Nếu thư mục chưa có, hộp xác nhận hỏi *"Thư mục chưa tồn tại: … Tạo mới?"*. Bấm <kbd>Đồng ý</kbd>.
+
+5. Nếu bạn đã có profile ở chỗ cũ, hộp xác nhận hỏi *"Chuyển N profile hiện có sang chỗ mới? Trình duyệt nào đang mở sẽ bị đóng trước khi chuyển."* Bấm <kbd>Đồng ý</kbd> để tool chuyển giúp, hoặc <kbd>Huỷ bỏ</kbd> nếu bạn muốn tự chép thư mục bằng tay.
+
+6. Nếu chọn chuyển, thanh **📋 Nhật ký tác vụ** ở đáy cửa sổ hiện việc **Chuyển profile**. Chờ ghi **Đã chuyển X/Y profile.** là xong.
+
+</Steps>
+
+<Aside type="note">
+Mỗi acc nằm trong một thư mục con đặt tên theo ID acc. Acc X.com dùng thư mục cùng tên thêm đuôi `_x` ở cạnh thư mục này.
+</Aside>
+
+## Thẻ Firefox & thư mục profile
+
+Dòng trạng thái ở đầu thẻ cho biết tool có đủ đồ để tạo profile chưa:
+
+| Dòng trạng thái | Nghĩa là |
+| --- | --- |
+| **● Có file cài Firefox** (xanh) | Tool thấy file bộ cài Firefox Portable. Bình thường. |
+| **● Đang dùng thư mục mẫu Firefox** (xanh) | Tool đã cài Firefox mẫu và đang nhân bản từ đó. |
+| **⚠ Chưa thấy file .paf.exe** (vàng) | Không thấy bộ cài. Kiểm tra thư mục `extension` cạnh tool còn file bộ cài không, hoặc bấm <kbd>Chọn…</kbd> ở ô **File FirefoxPortable .paf.exe**. |
+
+| Ô / nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **Thư mục chứa profile** | Nơi chứa thư mục Firefox của các acc. Có nút <kbd>Chọn…</kbd> và <kbd>Mặc định</kbd>. | Đổi xong, tool hỏi có chuyển profile cũ sang chỗ mới không. |
+| **File FirefoxPortable .paf.exe** | File bộ cài Firefox Portable. | Tool tự tìm trong `extension`. Chỉ đổi khi có hướng dẫn. |
+| **Thư mục FirefoxPortable mẫu** | Thư mục Firefox đã cài sẵn để nhân bản cho từng acc. | Phải chứa `FirefoxPortable.exe`, nếu không khi lưu tool báo lỗi. Để trống thì tool tự tạo. |
+| **Extension .xpi (đã ký)** | Tiện ích tool cài vào mỗi profile khi tạo. | Phải là file đã được ký. Tool tự dùng file đi kèm. |
+| **Nhân bản từ thư mục mẫu thay vì chạy installer** | Tạo profile bằng cách chép thư mục mẫu thay vì cài lại Firefox mỗi acc. | Nhanh hơn rất nhiều. Có file bộ cài thì tool tự cài Firefox một lần làm mẫu và luôn dùng cách này. |
+
+## Thẻ Cách mở profile
+
+| Tuỳ chọn | Làm gì | Mặc định |
+| --- | --- | --- |
+| **Cho phép mở nhiều profile cùng lúc (AllowMultipleInstances)** | Cho mở nhiều acc cùng lúc. Tắt đi thì chỉ mở được từng acc một. | Bật |
+| **Tự nạp cookie để đăng nhập khi mở (nếu profile chưa đăng nhập)** | Profile chưa đăng nhập thì tool nạp cookie đã lưu của acc để vào thẳng. | Bật |
+| **Hỏi xác nhận khi mở acc chưa có proxy** | Hỏi lại trước khi mở acc không có proxy, vì mở bằng IP máy dễ bị Facebook đá về trang đăng nhập. | Bật |
+| **Mở tool thì tự lấy ngày sinh acc (phải mở trình duyệt từng acc)** | Mỗi lần mở tool, tự điền ngày sinh còn thiếu cho acc. | **Tắt** |
+| **Giả múi giờ theo IP proxy** | Làm giờ trong trình duyệt khớp với IP proxy. Tắt đi thì proxy ngoài Mỹ sẽ lộ giờ máy thật. | Bật |
+| **Chặn WebRTC để không lộ IP thật** | Ngăn trình duyệt để lộ IP thật của máy. Mở lại profile để áp dụng. | Bật |
+| **Trang mở khi bấm “Mở”** | Địa chỉ trang trình duyệt mở đầu tiên. Để trống thì dùng trang chủ mặc định của Firefox. | `https://www.facebook.com/` |
+
+<Aside type="caution" title="Bật tự lấy ngày sinh sẽ làm Firefox tự nhảy ra">
+Ngày sinh chỉ đọc được khi mở trình duyệt của từng acc. Bật ô này thì mỗi lần mở tool, bạn sẽ thấy lần lượt các cửa sổ Firefox tự bật lên. Chỉ bật khi cần.
+</Aside>
+
+## Lỗi hay gặp
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Chưa chọn thư mục chứa profile. | Ô **Thư mục chứa profile** để trống. | Chọn một thư mục hoặc bấm <kbd>Mặc định</kbd>. |
+| Không tạo được thư mục: … | Không tạo được thư mục bạn nhập (sai ổ, không có quyền). | Chọn thư mục khác, hoặc tạo sẵn thư mục bằng File Explorer rồi chọn lại. |
+| Thư mục mẫu phải chứa FirefoxPortable.exe. | Đã tích nhân bản nhưng thư mục mẫu không có Firefox. | Chọn đúng thư mục có `FirefoxPortable.exe`, hoặc để trống ô mẫu và giữ file bộ cài trong `extension`. |
+| N acc đang chạy tác vụ khác: … — đợi xong rồi bấm Lưu lại để chuyển. | Có acc đang bận nên chưa chuyển profile được. | Chờ việc đang chạy xong, rồi bấm <kbd>💾 Lưu cài đặt</kbd> lại. |
+| Không còn profile nào ở thư mục cũ. | Không còn gì để chuyển. | Không cần làm gì. |

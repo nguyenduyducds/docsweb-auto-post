@@ -1,0 +1,88 @@
+---
+title: Account table and columns
+description: What each column in the account table means, and how to sort, hide, show and reorder columns or switch to grid view.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The account table shows each account's password, proxy, status and group side by side. This article explains every column and how to adjust the table.
+
+{/* ANH:BEGIN */}
+![The Cột hiển thị (Visible columns) dialog: untick to hide a column, use Lên and Xuống to reorder](../../../../assets/shots/tk-cot-hien-thi.png)
+
+![The account table in Lưới (Grid) view](../../../../assets/shots/tk-dang-luoi.png)
+{/* ANH:END */}
+
+## The columns
+
+The small box at the start of each row **selects the account**. The box in the header row selects or deselects every visible account. Then come these columns (you can hide some, see below):
+
+| Column | What it shows |
+| --- | --- |
+| **#** | Row number. |
+| **ID acc** (*Account ID*) | A small square showing the platform (**f** is Facebook, **X** is X.com), then the account ID. A ⏳ next to the ID means the account is busy with a job. |
+| **Tên acc** (*Account name*) | The account's Facebook name. **—** when it has not been fetched. |
+| **Ngày sinh** (*Date of birth*) | Date of birth taken from Facebook. **—** when missing. |
+| **Mật khẩu FB** (*Facebook password*) | The password stored in the tool. |
+| **Mail khôi phục** (*Recovery mail*) | The recovery email. |
+| **Pass mail khôi phục** | The recovery email's password. |
+| **2FA** | **—** if the account has no 2FA key. With a key it shows a <kbd>🔑 Lấy mã</kbd> (*Get code*) button. Red **có (lỗi)** (*has, invalid*) means the 2FA key is not valid. |
+| **Nhóm** (*Group*) | A coloured group label, **—** if no group. |
+| **Profile** | **đã tạo** (*created*, green) or **chưa tạo** (*not created*). Tells you whether the account already has its own Firefox folder. |
+| **Cookie** | How many cookies are saved for the account. **—** means none. |
+| **Token** | The fetched token, always partly masked. **—** means none. |
+| **Đang chạy** (*Running*) | A blue **▶** while the account's Firefox is open. |
+| **Trạng thái** (*Status*) | The latest thing the tool knows about the account (Live, Checkpoint, Die, Cookie chết…). See [Account check and status](/en/tai-khoan/check-trang-thai/). |
+| **Chuyên nghiệp** (*Professional*) | **Bật** (*On*) or **Chưa bật** (*Not on*), the Facebook professional mode. |
+| **Proxy** | A coloured dot and the account's proxy: green is **Sống** (*alive*), red is **Chết** (*dead*), grey is unchecked. Hover to see the last check time. |
+| **Ghi chú** (*Notes*) | Your notes, shortened if long. Hover to read it all. |
+| **Múi giờ / Ngôn ngữ** (*Time zone / Language*) | **—** if the account has no proxy. With a proxy but not yet detected it says **chưa khớp** (*not matched*). Once detected it shows the time zone and language. |
+| **Thao tác** (*Actions*) | Three buttons: **▶ Mở** (or **Đóng**, **Đang chạy…**), **Sửa**, **Khác ▾** (opens the same menu as right-click). This column sits right after **Mật khẩu FB**, so it is easy to reach. |
+
+### Get the 2FA code right in the table
+
+In the **2FA** column click <kbd>🔑 Lấy mã</kbd>. That account's 6-digit code appears in the cell and is **copied to the clipboard automatically**. The message **Đã copy mã 2FA của … : …** (*2FA code copied*) shows at the top of the screen. The code hides itself when it expires (about 30 seconds); click again for a new one. Only the account you click generates a code, so the table stays fast with many accounts.
+
+<Aside type="caution">
+With no 2FA key, clicking gives no code. The tool says *"Profile này chưa có mã 2FA."* (This profile has no 2FA code.) Enter the key in the **Mã 2FA (Secret TOTP)** box, see [Create profile](/en/tai-khoan/tao-profile/).
+</Aside>
+
+## Sort by a column
+
+Click a column name to sort. Click again to reverse. An arrow **▲** (ascending) or **▼** (descending) appears next to the column in use. **#** and **Cookie** sort as numbers, the others as text. The sort order is not remembered: reopen the tool and it is back to normal.
+
+## Hide, show and reorder columns
+
+<Steps>
+
+1. Click <kbd>🧱 Cột hiển thị</kbd> on the second button row. The **Cột hiển thị** window opens and lists every column with a tick box.
+
+2. Untick a column to hide it. Tick it again to show it.
+
+3. To move a column, click a line in the list and then <kbd>▲ Lên</kbd> (*Up*) or <kbd>▼ Xuống</kbd> (*Down*).
+
+4. Click <kbd>Áp dụng</kbd> (*Apply*). Wait for the message **Đang hiện N/18 cột.** (*Showing N of 18 columns*)
+
+</Steps>
+
+| Button in the window | What it does |
+| --- | --- |
+| <kbd>Hiện hết</kbd> (*Show all*) | Tick every column again. |
+| <kbd>Mặc định</kbd> (*Default*) | Restore the original order and column list. |
+| <kbd>Huỷ</kbd> (*Cancel*) | Close without changing anything. |
+
+Hiding a column **does not delete data**, it just stops showing it. The choice is remembered the next time you open the tool. At least one column must stay; if you hide them all the tool says *"Phải chừa lại ít nhất một cột."* (At least one column must remain.)
+
+## Horizontal scroll and pinned columns
+
+With many columns the table scrolls sideways. The tick box, **#** and **ID acc** are pinned on the left when **ID acc** is first in the list (or right after **#**), so when you scroll right you still know which account you are looking at.
+
+## Table view and grid view
+
+At the right end of the third button row there are two buttons, **Bảng** (*Table*) and **Lưới** (*Grid*). **Lưới** shows each account as a card: name, group, proxy, status and a **▶ Mở** or **Đóng** button. Right-clicking a card opens the same menu as in the table.
+
+Next to those buttons is a counter, for example **2 đã chọn · 5/12 profile**: 2 selected, 5 shown out of 12.
+
+<Aside type="tip">
+To keep things private while recording your screen, untick **Hiện mật khẩu** (*Show passwords*) on the second button row. The **Mật khẩu FB**, **Pass mail khôi phục** and **Proxy** columns then show only dots (the proxy password shows only as `***`).
+</Aside>

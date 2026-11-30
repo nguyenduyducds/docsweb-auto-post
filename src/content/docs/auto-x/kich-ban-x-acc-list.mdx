@@ -1,0 +1,74 @@
+---
+title: Chọn acc và list kênh riêng cho Kịch bản X
+description: Chọn acc X chạy kịch bản, gán mẫu cho từng acc và nhập list kênh follow, từ khoá, kênh trích dẫn riêng của mỗi acc.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mẫu kịch bản chỉ nói **làm gì**. Còn **acc nào làm** và **follow ai, trích dẫn ai** là phần của từng acc. Mỗi acc có một mẫu được gán và ba list riêng: kênh cần follow, từ khoá follow, kênh để trích dẫn.
+
+<TutorialVideo id="auto-x-kich-ban-acc-list" />
+
+Màn này ở tab **🤝 Tương tác**, mục con **𝕏 X.com**. Cách tạo mẫu xem [Kịch bản X, mẫu và node](/auto-x/kich-ban-x-mau-node/).
+
+## Chọn acc và gán mẫu
+
+<Steps>
+
+1. Bấm <kbd>👤 Chọn acc</kbd>. Hộp **Chọn acc X chạy kịch bản** mở ra, chỉ hiện acc X.
+
+2. Tích các acc muốn chạy (có ô tìm, lọc theo nhóm, **Chọn tất cả** và **Bỏ hết**). Bấm <kbd>Lưu (N)</kbd>. Các acc hiện trong bảng ở dưới.
+
+3. Ở khung **MẪU KỊCH BẢN** bấm chọn mẫu muốn gán để mở nó.
+
+4. Trong bảng acc, tích các acc cần dùng mẫu đó, rồi bấm <kbd>🎯 Gán mẫu đang mở</kbd>. Tool báo **Gán mẫu "..." cho N acc.**
+
+</Steps>
+
+Acc **chưa được gán mẫu** sẽ chạy theo **mẫu đang mở** lúc bạn bấm chạy, cột **Mẫu** ghi thêm **(đang mở)**. Acc đã bị xoá khỏi Quản lý acc có chữ **(mất)** ở cột **UID acc**.
+
+Các thao tác khác với acc trong bảng:
+
+| Nút | Làm gì |
+| --- | --- |
+| <kbd>🗑 Bỏ acc</kbd> | Bỏ acc đã tích khỏi bảng (acc vẫn còn trong Quản lý acc). |
+| <kbd>▶ Mở profile</kbd> | Mở profile X để thao tác tay, vào thẳng x.com/home. |
+| <kbd>📋 Copy ID</kbd> | Chép UID các acc đã tích. |
+| Chuột phải một dòng | Menu **▶ Mở profile**, **📋 Copy ID acc**, **📝 List kênh riêng**, **🎯 Gán mẫu "..."**, **🗑 Bỏ khỏi bảng**. |
+
+Giữ chuột kéo qua nhiều dòng để tích nhanh, hoặc bấm <kbd>Ctrl</kbd> + <kbd>A</kbd> khi đang đứng trong bảng.
+
+## Nhập list kênh riêng
+
+<Steps>
+
+1. Tích một hoặc nhiều acc trong bảng, bấm <kbd>📝 List kênh riêng</kbd> (hoặc bấm đúp vào dòng acc). Hộp **List kênh riêng — ...** mở ra.
+
+2. Điền ba ô, mỗi dòng một mục:
+   - **➕ Kênh cần FOLLOW (follow xong tự xoá)**
+   - **🔎 Từ khoá FOLLOW (node Follow · Theo từ khoá)**
+   - **🔁 Kênh để TRÍCH DẪN (trống = bỏ qua node)**
+
+3. Bấm <kbd>💾 Lưu</kbd>. Tool báo **Đã lưu list kênh riêng cho N acc.** Các cột **Kênh follow còn**, **Từ khoá**, **Kênh trích dẫn** trong bảng cập nhật số lượng.
+
+</Steps>
+
+Cách viết:
+
+| List | Cách viết |
+| --- | --- |
+| Kênh | Mỗi dòng một kênh, dạng `@ten`, `ten` hoặc `x.com/ten`. |
+| Từ khoá | Mỗi dòng một từ khoá, hoặc cách nhau bằng dấu phẩy. |
+
+**Một acc**: ô để trống nghĩa là **xoá list** đó. **Nhiều acc cùng lúc**: ô để trống nghĩa là **giữ nguyên** list cũ của từng acc, còn ô có chữ thì ghi đè cho tất cả acc đã chọn.
+
+<Aside type="tip">
+Mỗi acc nên có list kênh khác nhau để các acc không follow và trích dẫn giống hệt nhau. Kênh follow xong được tool **tự xoá** khỏi list, nhìn cột **Kênh follow còn** để biết còn bao nhiêu.
+</Aside>
+
+<Aside type="caution">
+- **Chọn acc X trong bảng...**, **Chọn acc trong bảng rồi bấm ...**: bạn chưa tích acc nào trong bảng.
+- **Bỏ qua (không phải acc X): ...** khi lưu danh sách acc: acc đó không thuộc mục X.com nên không được thêm.
+- **Chưa có acc nào — bấm 👤 Chọn acc.** Bảng đang trống.
+</Aside>

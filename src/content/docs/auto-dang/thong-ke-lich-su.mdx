@@ -1,0 +1,87 @@
+---
+title: Thống kê, lịch sử & nhật ký
+description: Xem trang nào còn bao nhiêu video, đăng thành công / lỗi bao nhiêu, acc nào đã đăng bài gì, và đọc nhật ký từng trang.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Có ba nơi để theo dõi kết quả đăng: **📊 Thống kê** (số liệu tổng hợp), **📜 Lịch sử acc** (acc nào đã đăng bài nào) và **Nhật ký** (từng dòng việc tool đã làm của một trang). Ngoài ra có **🤝 Lịch sử tương tác** cho các lần acc xem Reel và like trước khi đăng.
+
+<TutorialVideo id="auto-dang-thong-ke" />
+
+## Xem một tab hay tất cả các tab
+
+Mỗi chức năng có **hai nút**:
+
+| Nút | Phạm vi |
+| --- | --- |
+| <kbd>📊 Thống kê tab này</kbd>, <kbd>📜 Lịch sử acc tab này</kbd>, <kbd>🤝 Lịch sử tương tác tab này</kbd> (hàng công cụ của tab) | Chỉ **tab đang mở**. Nhẹ, mở nhanh. |
+| <kbd>📊 Thống kê các tab</kbd>, <kbd>📜 Lịch sử acc các tab</kbd>, <kbd>🤝 Lịch sử tương tác các tab</kbd> (hàng ngay dưới tên trang) | **Tổng mọi tab** của mục. Nhiều dữ liệu nên mở chậm hơn. |
+
+## Làm từng bước: xem thống kê
+
+<Steps>
+
+1. Ở thanh công cụ của tab, bấm <kbd>📊 Thống kê tab này</kbd>. Hộp tiêu đề dạng **Thống kê tab này — Auto đăng fanpage** mở ra.
+
+2. Nhìn năm ô tổng ở đầu: **Số tab**, **Video còn lại**, **Đăng thành công**, **Đăng lỗi** (đỏ nếu có lỗi), **Đang chạy**.
+
+3. Xem bảng bên dưới: mỗi dòng là **một trang** với **Video còn lại**, **Đăng thành công**, **Đăng lỗi**, **Trạng thái**. Bảng **tự làm mới** mỗi 5 giây (20 giây khi xem tổng các tab); bấm <kbd>⟳ Làm mới</kbd> để tải ngay.
+
+4. Bấm <kbd>← Quay lại trang</kbd> để đóng.
+
+</Steps>
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| **Video còn lại** | Số video / bài còn trong thư mục của trang (nhóm: tính cả thư mục bài chờ đăng). |
+| **Đăng thành công**, **Đăng lỗi** | Bộ đếm cộng dồn của trang. |
+| **Trạng thái** | **Đang chạy** nghĩa là trang đang **bật tự động đăng**; **Đã dừng** là đang tắt. Không có nghĩa là đang đăng ngay lúc này. |
+| **Thuộc tab** | Chỉ có khi xem tổng các tab. |
+
+Để xoá bộ đếm lỗi, tích các dòng rồi bấm <kbd>Reset lỗi về 0 (N tab chọn)</kbd> (không tích = tất cả), hoặc bấm **Reset lỗi** ở cuối dòng. Tool hỏi xác nhận và nhắc `Chỉ xoá con số đếm, không đụng tới video hay trạng thái acc.` Nút **Reset lỗi** mờ nếu không có lỗi nào.
+
+## Lịch sử acc đã đăng
+
+Hộp **📜 Lịch sử & Quản lý Acc đã đăng** gồm hai bảng:
+
+1. **Thống kê theo từng Tài khoản (Acc)**: **UID Acc**, **Tên Facebook**, **Nhóm Acc**, **Lịch đã đăng**, **Đã đăng**, **Lỗi**, **Lần đăng gần nhất**, **Tình trạng**. Bấm một dòng acc để **lọc** bảng dưới theo acc đó (bấm lại hoặc **✕ Bỏ lọc acc** để bỏ). Nút <kbd>📋 Xem acc</kbd> chuyển sang tab **Quản lý acc**.
+2. **Chi tiết từng bài đã đăng**: **Thời gian**, **Acc đã đăng**, **Lịch / Nhóm đích**, **Bài đã đăng / Nội dung**, **Kết quả** (**✔ Đã đăng** hoặc **✖ Lỗi**). Lọc bằng ô tìm (tên acc, UID, tên bài, nội dung, nhóm) và ba ô **Lọc theo Acc**, **Lọc theo Lịch**, **Lọc theo Kết quả**.
+
+Nút <kbd>📋 Chép lịch sử (N dòng)</kbd> chép các dòng đang hiện (đã lọc) vào bộ nhớ tạm để dán vào bảng tính. <kbd>🔄 Làm mới</kbd> tải lại, bảng cũng tự làm mới mỗi 5 giây.
+
+Mở lịch sử từ trong bảng cấu hình một trang (bước **1**, nút <kbd>📜 Lịch sử đăng</kbd>) thì lịch sử tự lọc sẵn theo trang đó.
+
+## Nhật ký của một trang
+
+Mở bảng cấu hình trang, bước **5. Nhật ký**.
+
+| Nút / mục | Làm gì |
+| --- | --- |
+| **▸ Mở nhật ký (N dòng)** / **▾ Ẩn nhật ký** | Mở hoặc ẩn khung nhật ký (hiện 200 dòng mới nhất). |
+| Dòng chữ xanh bên cạnh | Tổng kết dạng `đã đăng N video, lỗi N, còn N bài trong thư mục`. |
+| <kbd>📋 Chép</kbd> | Chép nhật ký vào bộ nhớ tạm. |
+| <kbd>⛶ Phóng to</kbd> (hoặc bấm đúp khung) | Mở khung lớn: **🔄 Làm mới**, **📋 Chép hết**, **Đóng**. |
+| <kbd>Xoá nhật ký</kbd> | Xoá toàn bộ dòng nhật ký của trang, **không khôi phục được**. Tool hỏi xác nhận. Không xoá bộ đếm thành công / lỗi và danh sách bài đã đăng. |
+
+Mỗi dòng có dạng `ngày giờ  OK  nội dung` hoặc `ngày giờ  LỖI  nội dung`. Một số dòng hay gặp:
+
+| Dòng | Ý nghĩa |
+| --- | --- |
+| `Mốc 07:00: acc …: đang đăng …` | Tool bắt đầu đăng một bài. |
+| `ĐÃ ĐĂNG … bằng acc … — đã đăng N video, lỗi N, còn N bài…` | Đăng thành công. |
+| `acc … đăng … HỎNG — …` | Một lần đăng lỗi, kèm lý do. Xem [Acc lỗi & Mở lại acc](/auto-dang/acc-loi/). |
+| `BÀI THỨ N (…) LỖI — đã tắt trình duyệt, thử bài kế tiếp.` | Bài đó không đăng được, tool thử bài kế tiếp. |
+| `Thư mục video KHÔNG TỒN TẠI: …` | Ổ đĩa mất hoặc thư mục bị đổi chỗ. Chọn lại thư mục. |
+| `Khám sáng: composer bình thường` | Kiểm tra buổi sáng trước mốc đăng đầu tiên thấy giao diện Facebook ổn. |
+
+<Aside type="note">
+Nhật ký chỉ giữ **hôm nay và hôm qua** (tối đa 500 dòng mỗi trang), nên **Lịch sử acc** (xây từ nhật ký) cũng chỉ cho thấy khoảng đó. Bộ đếm **Đăng thành công / Đăng lỗi** ở **Thống kê** thì cộng dồn lâu hơn cho tới khi bạn bấm **Reset lỗi** (chỉ reset phần lỗi).
+</Aside>
+
+## Lịch sử tương tác (Xem & Like)
+
+Nếu trang có gắn mẫu **🤝 Tương tác trước khi đăng**, hộp **📜 Lịch sử tương tác (Xem & Like)** cho biết acc nào đã xem Reel nào, like bài nào. Phần đầu có ba chip: **👁 Đã xem: N video**, **❤️ Đã Like: N bài**, **👤 Số phiên: N**. Có thể lọc theo tài khoản, chọn **❤️ Chỉ bài Đã Like**, hoặc tìm theo tiêu đề / link Reel / UID. Mỗi dòng có <kbd>📋 Copy link</kbd> và <kbd>🌐 Mở Acc</kbd>.
+
+Bản **tab này** chỉ hiện acc nằm trong các trang của tab. Chưa có dữ liệu thì hộp báo `Chưa có lịch sử tương tác nào…`. Mẫu tương tác được tạo ở tab **🤝 Tương tác** của tool.

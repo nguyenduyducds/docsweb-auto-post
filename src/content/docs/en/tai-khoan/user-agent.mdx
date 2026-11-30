@@ -1,0 +1,90 @@
+---
+title: User Agent, time zone and language
+description: Change the User Agent, match a profile's time zone and language to its proxy, and change the Facebook interface language per account.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Every profile has its own "fingerprint": the User Agent (how the browser introduces itself), the time zone and the language. Making them **match the proxy** and differ between accounts helps each account look like a real user in its own place.
+
+{/* ANH:BEGIN */}
+![The Đổi UA button in the second button row](../../../../assets/shots/tk-nut-dang-nhap.png)
+{/* ANH:END */}
+
+## Change the User Agent
+
+A User Agent (UA) is a line of text describing the browser and device. By default an account uses Firefox's own UA.
+
+<Steps>
+
+1. Tick the accounts to change.
+
+2. Click the <kbd>Đổi UA ▾</kbd> (*Change UA*) drop-down on the first button row, then choose **UA ngẫu nhiên loại …** (*Random UA of type …*, for example **TV**). Or right-click, **🕶 Đổi user agent**, then pick a type.
+
+3. The tool asks: *"Đổi User Agent ngẫu nhiên loại "TV" cho N acc? Acc đang mở trình duyệt phải mở lại mới nhận UA mới."* (Change to a random "TV" User Agent for N accounts? Open browsers must be reopened to get the new UA.) Click **Đồng ý**.
+
+4. Wait for the job to finish. The result reads, for example, **UA “TV”, 5 profile áp dụng — acc đang mở phải mở lại mới thấy** (*UA "TV", applied to 5 profiles, open accounts must reopen to see it*).
+
+</Steps>
+
+- Each account gets a **different random UA** from the chosen type.
+- To go back to Firefox's own UA, choose **Xoá UA (dùng UA gốc Firefox)** (in the right-click menu it is **Xoá User Agent (dùng mặc định)**). The tool asks *"XOÁ User Agent của N acc (dùng UA gốc của Firefox)?"* (Remove the User Agent of N accounts, using Firefox's own?)
+- The UA shows in the **User-Agent** box of the **Vân tay** tab when editing an account (see [Create profile](/en/tai-khoan/tao-profile/)). You can also type it there by hand.
+- If the account's cookie carries a UA, the tool updates it to match the new UA.
+- You can assign UAs while adding accounts, in the **Gán User Agent** box of [Bulk import](/en/tai-khoan/nhap-hang-loat/).
+
+Common errors: if a type has no UA at all, the tool says *"category “…” chưa có UA nào"* (the category has no UA yet). With no account ticked: *"Chưa chọn acc nào — hãy tích chọn acc ở tab Quản lý acc rồi chạy lại."*
+
+<Aside type="note" title="Where UA types come from">
+The list of types comes from the `.txt` files in the `useragent` folder next to the tool (one UA per line). The installed copy has a **TV** type. Drop more `.txt` files into the folder to get more types: a file name containing `ios`, `android`, `tv`, `mac`, `win` or `linux` becomes the type **iOS**, **Android**, **TV**, **Mac**, **Win** or **Linux**, otherwise the file name is used.
+</Aside>
+
+## Match time zone and language to the proxy
+
+Facebook can see the computer's clock and the browser's language. An account on a foreign proxy that still reports Vietnam time gives itself away. **Khớp múi giờ** (*Match time zone*) sets the time zone and language to fit the proxy's country.
+
+<Steps>
+
+1. Tick accounts that **already have a proxy**.
+
+2. Click <kbd>Khớp múi giờ</kbd> on the first button row, or right-click, **🕒 Múi giờ theo proxy**, **Khớp múi giờ + ngôn ngữ theo proxy**.
+
+3. Wait for the job to finish. The result reads, for example, **khớp 4/4 acc có proxy** (*matched 4/4 accounts with a proxy*). The **Múi giờ / Ngôn ngữ** column shows the new time zone and language.
+
+</Steps>
+
+Accounts without a proxy are skipped with the reason **chưa gán proxy nên không có gì để dò** (no proxy assigned, nothing to detect), and the tool says *"N acc chưa có proxy, bỏ qua."* (N accounts have no proxy, skipped.) The tool needs to go online to detect the proxy's country; if detection fails the account reports an error and **keeps** its old time zone.
+
+You do not need to press it by hand in two cases: when you **change the proxy** (the tool re-detects by itself), and when a new account is created with a proxy. In the **Múi giờ / Ngôn ngữ** column, **chưa khớp** (*not matched*) means the account has a proxy but has not been detected yet.
+
+### Unmatch
+
+Right-click, **🕒 Múi giờ theo proxy**, **Bỏ khớp (về múi giờ của máy)**. The profile goes back to the computer's default time zone and language. Message: **đã bỏ khớp múi giờ cho N acc** (*time zone unmatched for N accounts*).
+
+### Set the time zone yourself
+
+In the account edit window, **Vân tay** tab, the **Múi giờ (IANA, vd Asia/Ho_Chi_Minh)** box. Leave it empty to let the tool match it to the proxy.
+
+<Aside type="tip">
+In **⚙ Cài đặt** (*Settings*), section **Cách mở profile**, keep the boxes **Giả múi giờ theo IP proxy** (*Fake the time zone from the proxy IP*) and **Chặn WebRTC để không lộ IP thật** (*Block WebRTC so the real IP is not exposed*) switched on. After changing them, reopen the profile for them to take effect.
+</Aside>
+
+## Change the Facebook interface language
+
+Let some accounts use Facebook in Vietnamese and others in English.
+
+<Steps>
+
+1. Tick Facebook accounts (the accounts must have a saved cookie).
+
+2. Right-click, **✏️ Sửa**, **Ngôn ngữ Facebook**, then choose **Tiếng Việt** or **English (US)**. The current language of the selected account is marked with **●**.
+
+3. Wait for the message, for example **Đã đổi 3 acc sang Tiếng Việt (3 profile áp dụng ngay).** (*3 accounts changed to Vietnamese, 3 profiles applied right away*) Open accounts must be closed and reopened to see it.
+
+</Steps>
+
+<Aside type="caution">
+- **Ngôn ngữ Facebook chỉ dùng cho acc Facebook — hãy bỏ chọn: …** (The Facebook language is only for Facebook accounts, untick: …) You also selected X accounts.
+- **Các acc đã chọn chưa lưu cookie.** (The selected accounts have no saved cookie.) Accounts need a cookie to change it.
+- If an account fails, the message says *"N acc lỗi: …"* (N accounts failed) and the other accounts are still changed.
+</Aside>

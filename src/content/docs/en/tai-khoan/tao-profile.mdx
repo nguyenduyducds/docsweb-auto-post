@@ -1,0 +1,95 @@
+---
+title: Create profile (add one account)
+description: Use the yellow Tạo profile button to add a new account to the table, with password, 2FA, proxy and cookie if you have them.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The yellow **Tạo profile** (*Create profile*) button in the left sidebar adds **one** account. To add many at once, see [Bulk add](/en/tai-khoan/nhap-hang-loat/).
+
+{/* ANH:BEGIN */}
+![The Create profile dialog, Cơ bản (Basic) tab](../../../../assets/shots/tk-tao-profile-co-ban.png)
+
+![The Create profile dialog, Vân tay (Fingerprint) tab](../../../../assets/shots/tk-tao-profile-van-tay.png)
+
+![The Create profile dialog, Cookie & 2FA tab](../../../../assets/shots/tk-tao-profile-cookie-2fa.png)
+
+![The Create profile dialog, Bảo vệ (Protection) tab](../../../../assets/shots/tk-tao-profile-bao-ve.png)
+{/* ANH:END */}
+
+## Step by step
+
+<Steps>
+
+1. Click the yellow **Tạo profile** button in the left sidebar. The **Tạo profile** window opens on the **Cơ bản** (*Basic*) tab.
+
+2. Type the **UID / Mã profile** field (marked with a star, yellow border). It is required. For Facebook, type the account's UID, for example `61500000000000`.
+
+3. The **Nền tảng** (*Platform*) field is preset from the sub-tab you are on (**Facebook** or **X.com**). Change it if needed.
+
+4. Fill in whatever else you have: **Mật khẩu tài khoản** (*Account password*), **Mã 2FA (Secret TOTP)**, **Mail khôi phục** (*Recovery email*), **Proxy (HTTP / SOCKS5)**. Leave the rest empty.
+
+5. Click <kbd>Kiểm</kbd> (*Check*) next to the proxy box to test the proxy. Wait for the green line **● Sống · IP ra ngoài: …** (*Alive · outgoing IP*) to appear below.
+
+6. Click <kbd>Tạo</kbd> (*Create*) to only add it to the table, or <kbd>Tạo và mở</kbd> (*Create and open*) to add it and open its Firefox right away. The window closes and **Đã lưu profile …** (*Profile saved*) shows at the top of the screen.
+
+</Steps>
+
+<Aside type="note" title="Creating a profile is not yet creating the Firefox folder">
+**Tạo** only adds a row to the table, and the **Profile** column reads **chưa tạo** (*not created*). The account's own Firefox folder is created automatically the first time you open the account, or when you run commands such as Đăng nhập cookie. The **Profile** column then changes to **đã tạo** (*created*). To pre-create it for many accounts, right-click and choose **🧩 Tạo profile** (see [Right-click menu](/en/tai-khoan/menu-chuot-phai/)).
+</Aside>
+
+## The four tabs in the window
+
+### Cơ bản (Basic)
+
+| Field | What to enter |
+| --- | --- |
+| **UID / Mã profile** | Required. One unique code per account. The profile folder name uses this code too. |
+| **Tên hiển thị** (*Display name*) | A friendly label, for example `FB - Marketing 01`. Can be empty. |
+| **Nền tảng** (*Platform*) | **Facebook** or **X.com**. |
+| **Nhóm** (*Group*) | Pick an existing group or type a new group name. See [Managing groups](/en/tai-khoan/nhom/). |
+| **Mật khẩu tài khoản** | The Facebook or X password. |
+| **Mã 2FA (Secret TOTP)** | The 2FA secret string (about 16 to 32 capital letters and digits), not the 6-digit code. |
+| **Mail khôi phục** | The account's recovery email. |
+| **Mật khẩu mail khôi phục** | The password of that email. |
+| **Mail khôi phục của mail khôi phục** | A second-level backup email. |
+| **Proxy (HTTP / SOCKS5)** | One line, leave empty to use the computer's own network. See [Assigning and changing proxies](/en/tai-khoan/proxy/). |
+| **Ghi chú** (*Notes*) | Your own notes for the account. |
+
+### Vân tay (Fingerprint)
+
+| Field | What to enter |
+| --- | --- |
+| **Múi giờ (IANA, vd Asia/Ho_Chi_Minh)** (*Time zone*) | Leave empty to let the tool match it to the proxy. |
+| **Trạng thái tài khoản** (*Account status*) | **Chưa rõ**, **Live**, **Checkpoint** or **Die**. Usually left to the tool to update after a check. |
+| **User-Agent** | Leave empty to use Firefox's own UA. To change many at once, use the **Đổi UA** button. |
+
+The **Vân tay trình duyệt** (*Browser fingerprint*) box underneath is read-only: the browser core is Firefox Portable, and WebRTC and time zone sync automatically with the proxy's IP.
+
+### Cookie & 2FA
+
+One large box, **Chuỗi Cookie (c_user=...; xs=...; hoặc JSON / Netscape)**. Paste the account's cookie here if you have one. How to use cookies: [Signing in with a cookie](/en/tai-khoan/dang-nhap-cookie/). The 2FA box is on the **Cơ bản** tab.
+
+### Bảo vệ (Protection)
+
+Information only (Canvas and WebGL noise, WebRTC leak protection, automatic time zone and language match). There is nothing to edit here.
+
+## The three buttons at the bottom
+
+| Button | What it does |
+| --- | --- |
+| <kbd>Huỷ</kbd> (*Cancel*) | Close the window without saving. |
+| <kbd>Tạo</kbd> | Add the account to the table. When editing an existing account this is <kbd>Lưu thay đổi</kbd> (*Save changes*). |
+| <kbd>Tạo và mở</kbd> | Add it, then open Firefox. When editing it is <kbd>Lưu và mở</kbd> (*Save and open*). If the account is already open, it only saves. |
+
+<Aside type="caution" title="Common errors when you click Tạo">
+- **Vui lòng nhập UID hoặc Tên profile.** (Please enter a UID or profile name.) You left the required box empty. Type the UID and click again.
+- **ID '…' đã tồn tại trong danh sách.** (ID already exists in the list.) An account with this code already exists. Use another code, or find the old account in the table and edit it.
+- **Proxy không hợp lệ: Sai định dạng proxy. Ví dụ: 1.2.3.4:8080:user:pass.** (Invalid proxy: wrong format.) The proxy is typed in the wrong form. See the valid forms in [Assigning and changing proxies](/en/tai-khoan/proxy/).
+- **✕ Lỗi: …** under the proxy box after clicking **Kiểm** means the proxy cannot reach the internet. Use another proxy.
+</Aside>
+
+<Aside type="tip">
+Double-clicking a row in the table, or clicking <kbd>Sửa</kbd> at the end of the row, reopens this same window titled **Sửa profile · UID** (*Edit profile*). An existing account cannot change its **Nền tảng**.
+</Aside>

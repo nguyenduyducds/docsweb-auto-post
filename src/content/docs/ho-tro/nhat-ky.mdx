@@ -1,0 +1,87 @@
+---
+title: Nhật ký hoạt động
+description: Xem lại mọi việc tool đã làm, lọc theo chữ, mức độ hay mô-đun, chép nhật ký để gửi hỗ trợ, và theo dõi tiến độ các tác vụ đang chạy.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Tool ghi lại việc nó làm: đăng nhập, mở profile, đăng bài, lỗi, cập nhật… Khi có gì lạ, bạn xem **Nhật ký hoạt động** là biết chuyện gì vừa xảy ra, và chép nhật ký gửi cho hỗ trợ.
+
+<TutorialVideo id="ho-tro-nhat-ky" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Bấm **chuông** ở thanh trên cùng, hoặc **📜 Nhật ký** ở thanh bên trái. Trang **Nhật ký hoạt động** hiện ra, dòng mới nhất nằm trên cùng.
+
+2. Muốn tìm nhanh, gõ chữ vào ô **Lọc theo chữ: profile, mô-đun, nội dung…** Bảng lọc theo từng ký tự bạn gõ.
+
+3. Muốn chỉ xem lỗi, mở ô lọc **Mọi mức** và chọn **Lỗi**. Muốn xem một chức năng, mở ô **Mọi luồng / mô-đun** và chọn tên chức năng đó.
+
+4. Bấm vào một dòng trong bảng. Khung bên phải **LƯỢT ĐANG XEM** hiện đầy đủ nội dung dòng đó.
+
+5. Bấm <kbd>📋 Chép</kbd> để chép các dòng đang hiện (sau khi lọc) vào bộ nhớ tạm, rồi dán vào Zalo gửi hỗ trợ. Thông báo **Đã chép N dòng nhật ký.** là xong.
+
+</Steps>
+
+## Các cột trong bảng
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| **Lúc** | Ngày giờ ghi dòng đó, dạng `ngày/tháng giờ:phút:giây`. |
+| **Profile** | Acc liên quan. Việc chung của tool ghi **Hệ thống**. |
+| **Luồng / Mô-đun** | Chức năng đã ghi dòng này (ví dụ Bản quyền, Cài đặt, Auto đăng FB). |
+| **Dấu hiệu** | Kết quả ngắn gọn, ví dụ **OK**, **Lỗi**, **Hẹn giờ**. Màu xanh là bình thường, vàng là cảnh báo, đỏ là lỗi. |
+| **Chi tiết** | Nội dung dòng nhật ký. |
+| **Thời gian** | Thời gian xử lý. Cột này ẩn khi cửa sổ hẹp. |
+
+## Các nút và ô lọc
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **Lọc nhật ký** | Chỉ giữ dòng có chữ bạn gõ ở bất kỳ cột nào. | Không phân biệt chữ hoa, chữ thường. |
+| **Mọi mức** | Lọc theo mức: **OK**, **Cảnh báo**, **Lỗi**. | |
+| **Mọi luồng / mô-đun** | Lọc theo chức năng đã ghi dòng. | Danh sách tự lấy từ các dòng nhật ký hiện có. |
+| **N dòng** hoặc **a / b dòng** | Số dòng đang hiện. | Có lọc thì hiện dạng *đang hiện / tổng*. |
+| <kbd>📋 Chép</kbd> | Chép các dòng đang hiện vào bộ nhớ tạm. | Mờ đi khi không có dòng nào. |
+| <kbd>🗑 Xoá</kbd> | Xoá hết nhật ký. | Không hỏi lại. Thông báo **Đã xoá N dòng nhật ký.** |
+
+Khi nhật ký trống, bảng ghi **(chưa có hoạt động nào)**. Khi bộ lọc không khớp dòng nào, bảng ghi **Không có dòng nào khớp bộ lọc.**
+
+<Aside type="note" title="Nhật ký chỉ lưu theo phiên làm việc">
+Nhật ký nằm trong bộ nhớ của tool và **mất khi bạn đóng tool**. Tool giữ tối đa 2000 dòng gần nhất, dòng quá dài được cắt bớt. Gặp lỗi thì chép nhật ký **trước khi đóng tool**. Chấm đỏ nhỏ trên chuông và con số cạnh **📜 Nhật ký** cho biết nhật ký đang có dòng.
+</Aside>
+
+<Aside type="tip" title="Gửi hỗ trợ cho nhanh">
+Khi gặp lỗi, bấm ô lọc mức chọn **Lỗi**, bấm <kbd>📋 Chép</kbd>, rồi dán vào nhóm hỗ trợ kèm số phiên bản ở cuối thanh bên trái. Xem [Liên hệ hỗ trợ](/ho-tro/lien-he/).
+</Aside>
+
+## Nhật ký tác vụ (việc đang chạy)
+
+Một số việc chạy lâu và có nhiều acc: đăng nhập hàng loạt, tạo profile, chuyển profile, xuất và nhập gói chuyển máy… Khi đó một thanh nhỏ **📋 Nhật ký tác vụ (N tác vụ)** hiện ở **đáy cửa sổ** (trên mọi trang). Cạnh nút có chữ **● N đang chạy** và dòng việc mới nhất.
+
+<Steps>
+
+1. Bấm <kbd>📋 Nhật ký tác vụ (N tác vụ)</kbd>. Hộp **Nhật ký tác vụ (N)** liệt kê từng tác vụ.
+
+2. Mỗi tác vụ có nhãn trạng thái: **Đang chạy**, **Đang dừng…**, **Xong**, **Đã dừng**, **Lỗi**, hoặc **Có lỗi** (tác vụ xong nhưng có acc lỗi, dòng được tô đỏ). Cạnh đó là tiến độ dạng `xong/tổng acc`, kèm số lỗi và số acc bỏ qua.
+
+3. Muốn dừng một việc đang chạy, bấm <kbd>■ Dừng</kbd> ở dòng đó.
+
+4. Muốn xem kết quả từng acc, bấm <kbd>Kết quả</kbd>. Bảng có ba cột **Acc**, **Kết quả**, **Chi tiết**. Tích **Chỉ hiện dòng lỗi** để lọc, bấm <kbd>Chép bảng</kbd> để chép cả bảng.
+
+5. Việc đã xong thì bấm <kbd>Bỏ</kbd> để gỡ khỏi danh sách, hoặc <kbd>Xoá đã xong</kbd> để gỡ tất cả. Bấm <kbd>← Quay lại trang</kbd> để đóng hộp.
+
+</Steps>
+
+| Nút | Làm gì |
+| --- | --- |
+| <kbd>■ Dừng</kbd> | Dừng tác vụ đang chạy. Tool dừng sau bước đang làm. |
+| <kbd>Kết quả</kbd> | Mở bảng kết quả từng acc, tự làm mới khi tác vụ còn chạy. |
+| <kbd>Bỏ</kbd> | Gỡ một tác vụ đã xong khỏi danh sách. |
+| <kbd>Xoá đã xong</kbd> | Gỡ mọi tác vụ đã xong. |
+| <kbd>Chép bảng</kbd> | Chép bảng kết quả (Acc, Kết quả, Chi tiết) vào bộ nhớ tạm. |
+
+Tool giữ lại khoảng 30 tác vụ đã xong gần nhất để bạn xem kết quả.

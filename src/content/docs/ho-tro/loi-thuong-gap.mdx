@@ -1,0 +1,83 @@
+---
+title: Lỗi thường gặp
+description: Các thông báo lỗi khách hay gặp trong LVC Auto Post, ý nghĩa và cách xử lý.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Câu thông báo dưới đây chép đúng từ tool. Chỗ `…` là phần thay đổi theo từng trường hợp (tên acc, tên trang, số lượng). Mỗi lỗi có cách xử lý ngắn, bấm vào bài liên quan nếu cần xem kỹ.
+
+<Aside type="tip" title="Gặp lỗi lạ?">
+Mở chuông thông báo trên đầu cửa sổ để xem nhật ký, lọc mức **Lỗi** và chép dòng lỗi gửi hỗ trợ. Xem [Nhật ký hoạt động](/ho-tro/nhat-ky/) và [Liên hệ hỗ trợ](/ho-tro/lien-he/).
+</Aside>
+
+## Mở tool và đăng nhập bản quyền
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại. | Mất mạng, hoặc VPN, proxy, phần mềm diệt virus chặn đường tới máy chủ bản quyền. | Kiểm tra Internet, tắt VPN và proxy, cho phép tool trong phần mềm diệt virus rồi thử lại. |
+| Sai tài khoản hoặc mật khẩu. | Máy chủ từ chối tên đăng nhập hoặc mật khẩu LVC. | Gõ lại, tích ô **Hiện** để kiểm tra. Vẫn lỗi thì liên hệ LVC Media. |
+| Key tool không hợp lệ cho máy này. | Key không dùng được trên máy này. | Kiểm tra key, liên hệ LVC Media. |
+| Cần đăng nhập lại: … hoặc Cần kích hoạt lại: … | Lúc tự đăng nhập, phiên đã hết hạn, đổi mật khẩu hoặc key hết hạn. | Đăng nhập bằng tay rồi nhập key lại. Xem [Đăng nhập bản quyền](/bat-dau/dang-nhap/). |
+| … Tự thử lại sau 30 giây... | Mất mạng lúc mở tool. Tool giữ phiên và tự thử lại. | Không cần làm gì, chờ có mạng. |
+| Lvc Auto Post đang chạy rồi — mỗi máy chỉ mở được MỘT cửa sổ tool. | Đã có một cửa sổ tool đang chạy. | Chuyển sang cửa sổ đó. Không thấy cửa sổ thì kết thúc tiến trình trong Task Manager rồi mở lại. |
+
+## Cập nhật tool
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| LVC Auto Post.exe ĐANG CHẠY. Hãy đóng tool rồi chạy lại bộ cập nhật. | Tool chưa đóng hẳn nên không thay file được. | Đóng tool, kiểm tra Task Manager rồi chạy lại bộ cập nhật. |
+| Tải thiếu … Mạng đứt giữa chừng — thử lại. | Mạng đứt khi đang tải bản mới. | Chạy lại bộ cập nhật. |
+| File tải về KHÔNG khớp mã kiểm tra … KHÔNG thay bản đang dùng. | File tải về không đúng bản gốc. Bản cũ vẫn nguyên. | Thử lại. Vẫn lỗi thì báo hỗ trợ. |
+| Không thấy LVCAutoPostUpdate.exe cạnh tool | Thiếu file bộ cập nhật, thường do phần mềm diệt virus xoá. | Chép lại `LVCAutoPostUpdate.exe` cạnh `LVC Auto Post.exe`. Xem [Cập nhật tool](/bat-dau/cap-nhat/). |
+
+## Tài khoản và proxy
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Chưa chọn acc nào — hãy tích chọn acc trong bảng rồi chạy lại. | Bấm nút hành động khi chưa tích acc. | Tích ô vuông đầu dòng của acc rồi bấm lại. |
+| Các acc này đang chạy tác vụ khác: … | Acc đang bận một việc khác. | Chờ việc đó xong rồi thao tác lại. Xem [Thanh tác vụ và acc đang bận](/tai-khoan/tac-vu/). |
+| Proxy không hợp lệ: Sai định dạng proxy. | Proxy gõ sai dạng. | Sửa theo các dạng được nhận ở [Gán và đổi proxy](/tai-khoan/proxy/). |
+| N acc chưa có proxy — sẽ mở bằng IP của máy: … | Mở acc không có proxy nên dùng IP của máy, dễ bị Facebook huỷ phiên. | Gán proxy (chuột phải, **Đổi proxy**) rồi mới mở. |
+| Proxy … die hoặc đã hết hạn … vui lòng thay proxy mới. | Không kết nối được tới proxy. | Đổi proxy khác rồi mở lại. |
+| Proxy … sai user/pass hoặc đã hết hạn (407) | Sai tài khoản hoặc mật khẩu proxy. | Sửa lại hoặc đổi proxy. |
+| Các acc đã chọn chưa lưu cookie. | Không acc nào có cookie. | Dán cookie (**Sửa cookie…** hoặc **Nhập hàng loạt**) rồi thử lại. |
+| Facebook đòi mã 2 bước — dùng Đăng nhập web … | Cần mã 2FA. | Dùng **Đăng nhập Web** (acc cần có khoá 2FA). Xem [Đăng nhập Web](/tai-khoan/dang-nhap-web/). |
+| Facebook đã huỷ phiên này … cần Đăng nhập web | Cookie bị huỷ (đổi mật khẩu, đăng xuất mọi thiết bị hoặc IP đổi). | Chuột phải acc, chọn đăng nhập Web. |
+| acc bị CHECKPOINT … gỡ checkpoint bằng tay | Facebook giữ acc lại để xác minh. | Mở acc, xác minh bằng tay rồi đăng nhập lại. |
+| Khởi tạo profile không thành công (chưa thấy cookies.sqlite). | Firefox không khởi tạo xong profile. | Thử lại và thêm thư mục tool vào danh sách bỏ qua của phần mềm diệt virus. |
+
+## Auto đăng fanpage và nhóm
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| tên trang còn thiếu: … | Bật hoặc đăng ngay khi cấu hình chưa đủ. | Xem danh sách thiếu (thư mục video, giờ đăng, acc, ID fanpage…) rồi điền đủ. Xem [Bảng điều khiển một trang](/auto-dang/bang-dieu-khien/). |
+| Giờ không hợp lệ: … Hãy nhập dạng HH:MM. | Gõ sai giờ, tool không lưu gì. | Sửa lại, ví dụ `07:30`. Xem [Mốc giờ](/auto-dang/moc-gio/). |
+| Thư mục video KHÔNG TỒN TẠI: … | Ổ đĩa mất hoặc thư mục bị đổi chỗ. | Cắm lại ổ hoặc chọn lại thư mục, rồi lưu cấu hình. |
+| ACC … BỊ CHECKPOINT … / ACC … ĐÃ BỊ ĐĂNG XUẤT … | Facebook đòi xác minh, hoặc cookie hết dùng được. Acc này tạm dừng, acc khác vẫn đăng. | Đăng nhập tay gỡ checkpoint rồi bấm **↺ Mở lại acc**. Xem [Acc lỗi & Mở lại acc](/auto-dang/acc-loi/). |
+| ACC … BỊ FACEBOOK CHẶN VÌ SPAM — TẠM DỪNG N ngày … | Facebook hạn chế tần suất đăng. Bài này chưa lên, video giữ nguyên. | Acc tự nghỉ đủ số ngày rồi đăng lại. Muốn đỡ bị chặn thì giãn giờ, giảm số bài, thêm acc. |
+| ĐÃ DỪNG trang này: … | Tất cả acc đều lỗi hoặc nhiều mốc liên tiếp không đăng được. | Thử đăng tay một video: đăng được thì báo hỗ trợ, tay cũng không được thì acc bị Facebook chặn. Xử lý xong bấm **▶ Bật tự động đăng**. |
+| Trình duyệt đã đóng giữa chừng … Bài này chưa đăng. | Cửa sổ trình duyệt bị tắt tay hoặc treo. | Đừng tắt cửa sổ khi tool đang đăng. |
+| đã bấm Đăng rồi mới lỗi … coi như ĐÃ ĐĂNG, không đăng lại. | Lỗi xảy ra sau khi đã bấm Đăng nên bài có thể đã lên. | Kiểm tra trên Facebook. Tool cố ý không thử lại để tránh đăng trùng. |
+| NGÔN NGỮ LẠ: giao diện đang là '…' | Facebook của acc ở ngôn ngữ tool không đọc được. | Đổi ngôn ngữ Facebook của acc sang tiếng Anh hoặc tiếng Việt. |
+| TIÊU ĐỀ QUÁ DÀI: … | Tên file dùng làm tiêu đề quá dài (Facebook chỉ nhận khoảng 255 byte). Bài bị bỏ qua. | Rút ngắn tên file trong Windows. |
+| ACC CHƯA VÀO NHÓM — … nhóm CẦN DUYỆT | Acc chưa là thành viên của nhóm cần duyệt. | Chờ nhóm duyệt, hoặc cho acc vào nhóm bằng tay. |
+| AI không viết được tiêu đề (…) → dùng tên file đã làm sạch | AI lỗi hoặc chưa cấu hình. Bài vẫn đăng bằng tên file đã làm sạch. | Kiểm tra khoá hoặc cookie ở [Cấu hình AI](/auto-dang/cau-hinh-ai/). |
+
+## Auto đăng X
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Hãy chọn ít nhất một acc X.com trong bảng. | Chưa tích acc X. | Tích acc ở mục **X.com** rồi bấm lại. |
+| Cookie dán vào thiếu auth_token của X.com … | Cookie dán không có `auth_token`. | Copy lại đủ cookie, hoặc dán mã `auth_token` 40 ký tự. Xem [Đăng nhập acc X (cookie)](/auto-x/dang-nhap-cookie-x/). |
+| cookie X hết hạn hoặc bị văng phiên | Cookie đã chết. | Lấy cookie mới và đăng nhập lại. |
+| VPN CHƯA NỐI: … không vào X. | Acc đã cài NordVPN nhưng VPN không nối, tool không vào X bằng IP thật. | Chạy lại **🛡 NordVPN** để chọn vị trí và kiểm tra tài khoản NordVPN. Xem [NordVPN cho acc X](/auto-x/nordvpn/). |
+
+## Cài đặt, chuyển máy
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Thư mục mẫu phải chứa FirefoxPortable.exe. | Đã tích nhân bản nhưng thư mục mẫu không có Firefox. | Chọn đúng thư mục mẫu, hoặc để trống ô mẫu và giữ file bộ cài trong thư mục `extension`. Xem [Trình duyệt & profile](/cai-dat/trinh-duyet-profile/). |
+| Gói được tạo bằng bản tool MỚI hơn — hãy cập nhật tool máy này. | Máy nhận đang chạy bản cũ hơn máy gói. | Cập nhật tool ở máy nhận rồi nhập lại. Xem [Chuyển máy](/cai-dat/chuyen-may/). |
+| File này không phải gói chuyển máy của Lvc Auto Post | Chọn nhầm file. | Chọn đúng file `.zip` do tool xuất ở chức năng **Chuyển máy**. |
+| Lỗi không mong muốn: … | Một chức năng gặp lỗi lạ, tool ghi vào Nhật ký. | Mở Nhật ký, lọc mức **Lỗi**, chép gửi hỗ trợ. |

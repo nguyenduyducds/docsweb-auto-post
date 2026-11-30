@@ -1,0 +1,68 @@
+---
+title: Mẫu tương tác
+description: Lưu bộ thông số tương tác dạng "X phút · Y like · Z video", áp dụng nhanh khi chạy và xoá mẫu không dùng.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+**Mẫu tương tác** là bộ thông số đặt tên sẵn, có dạng **X phút · Y like · Z video**. Thay vì gõ lại từng ô mỗi lần, bạn chọn mẫu rồi bấm một nút.
+
+<TutorialVideo id="tuong-tac-mau" />
+
+Mẫu nằm ở tab **🤝 Tương tác**, mục con **📘 Facebook**, hàng **Mẫu tương tác**. Tool có sẵn ba mẫu mặc định:
+
+- **1 phút · 1 like · 10 video**
+- **3 phút · 3 like · 20 video**
+- **5 phút · 5 like · 10 video**
+
+## Áp dụng một mẫu
+
+<Steps>
+
+1. Mở **🤝 Tương tác** → **📘 Facebook**.
+
+2. Ở ô **Mẫu tương tác** chọn một mẫu trong danh sách.
+
+3. Bấm <kbd>✓ Áp dụng</kbd>. Tool báo **Đã áp mẫu '...'.** và điền sẵn các ô **Số video muốn xem**, **Số like**, **Giới hạn tương tác 1 acc**.
+
+4. Bấm <kbd>▶ Bắt đầu</kbd> như bình thường. Xem [Tương tác Facebook](/tuong-tac/tuong-tac-facebook/).
+
+</Steps>
+
+Mẫu quy đổi như sau: số phút của mẫu nhân 60 thành số giây, điền vào **cả hai** ô **Giới hạn từ** và **đến**. Ví dụ mẫu 3 phút ra giới hạn 180 đến 180 giây.
+
+## Lưu mẫu của riêng bạn
+
+<Steps>
+
+1. Chỉnh các ô **Số video muốn xem**, **Số like** và **Giới hạn tương tác 1 acc ... đến ... giây** theo ý bạn.
+
+2. Bấm <kbd>💾 Lưu mẫu</kbd>. Hộp **Lưu mẫu tương tác** hiện ra, ô **Tên mẫu:** đã điền sẵn gợi ý theo số bạn đặt, ví dụ `5 phút · 5 like · 10 video`.
+
+3. Sửa tên nếu muốn, bấm <kbd>OK</kbd>. Tool báo **Đã lưu mẫu '...'.** và mẫu được chọn sẵn trong ô **Mẫu tương tác**.
+
+</Steps>
+
+Số phút của mẫu lấy từ ô **Giới hạn ... đến** (chia 60, làm tròn, tối thiểu 1 phút). Lưu trùng tên thì mẫu cũ bị thay bằng mẫu mới.
+
+## Xoá mẫu
+
+Chọn mẫu ở ô **Mẫu tương tác**, bấm <kbd>🗑 Xoá mẫu</kbd> và xác nhận **Xoá mẫu tương tác '...'?**. Tool báo **Đã xoá mẫu '...'.**
+
+## Gắn mẫu vào lịch đăng
+
+Mẫu dùng chung với các trang Auto đăng. Trong bảng cấu hình của một trang, bước **Lịch & tương tác** có ô **🤝 Tương tác trước khi đăng**: chọn một mẫu để acc tương tác trước rồi mới đăng, hoặc để **Tắt (không tương tác)**. Dòng tóm tắt của bước ghi **tương tác: tên mẫu** hoặc **không tương tác**.
+
+{/* CẦN XÁC NHẬN: với trang Auto đăng X, bộ đăng X (ui/react_api/_uploader.py, _wire_uploader_x) không gọi tương tác trước khi đăng; chỉ trang Facebook gọi. Bài này vì vậy chỉ nói gắn mẫu cho trang Facebook. */}
+
+Việc tương tác xảy ra **trước khi làm việc của trang** và **không dùng delay**. Dòng nhật ký có dạng **tương tác trước (tên mẫu): xem N video, like M, ≤P phút...**
+
+<Aside type="caution">
+- **Chưa đặt tên mẫu.** Bạn bấm OK khi ô **Tên mẫu** đang trống.
+- **Không còn mẫu tương tác '...' (xem tab Tương tác).** Mẫu gắn vào trang đã bị xoá. Chọn lại mẫu khác hoặc **Tắt**.
+</Aside>
+
+<Aside type="tip">
+Muốn một mẫu cho acc nhẹ nhàng thì chọn ít video, ít like và giới hạn ngắn. Acc mới nên bắt đầu bằng mẫu **1 phút · 1 like · 10 video** rồi tăng dần.
+</Aside>

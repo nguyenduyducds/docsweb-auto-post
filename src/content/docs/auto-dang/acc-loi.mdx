@@ -1,0 +1,84 @@
+---
+title: Acc lỗi, checkpoint & Mở lại acc
+description: Hiểu vì sao một acc bị tách khỏi lượt đăng (lỗi, checkpoint, đăng xuất, spam), đọc thông báo trong nhật ký và xử lý bằng nút Mở lại acc.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Tool luôn cố giữ cho trang chạy: acc nào gặp sự cố thì bị **tách riêng**, các acc khác vẫn đăng. Khi bạn đã xử lý xong sự cố, bấm **↺ Mở lại acc** để cho acc đó đăng tiếp.
+
+<TutorialVideo id="auto-dang-acc-loi" />
+
+## Nhận biết acc đang bị dừng
+
+Ở bảng cấu hình trang, bước **1. Tài khoản đăng** hiện dòng tóm tắt màu đỏ / cam, ví dụ `3 acc · ⛔ 1 checkpoint/đăng xuất · ⏸ 1 bỏ`. Trong hộp **Quản lý acc**, cột **Tình trạng acc** ghi rõ từng acc:
+
+| Chip | Ý nghĩa |
+| --- | --- |
+| `⛔ checkpoint` | Facebook giữ acc lại để xác minh. |
+| `⛔ đăng xuất` | Cookie của acc không còn dùng được. |
+| `⛔ bỏ (lỗi N lần)` | Acc lỗi liên tiếp, tool tạm bỏ khỏi lượt đăng. |
+| `⏳ giới hạn đăng — đăng lại HH:MM dd/mm` | Acc đang nghỉ (ví dụ bị chặn vì spam), tới giờ đó tự đăng lại. |
+| `⚠ lỗi N lần` | Mới lỗi, chưa tới mức bị bỏ. |
+
+Nút <kbd>↺ Mở lại acc</kbd> chỉ hiện khi có acc cần mở lại.
+
+## Làm từng bước
+
+<Steps>
+
+1. Mở **5. Nhật ký** của trang, tìm dòng đỏ gần nhất để biết lý do (xem bảng bên dưới).
+
+2. Xử lý **ngoài tool**: ví dụ mở acc ở tab **Quản lý acc**, đăng nhập tay, gỡ checkpoint hoặc đăng nhập lại.
+
+3. Quay lại trang, ở bước **1. Tài khoản đăng** bấm <kbd>↺ Mở lại acc</kbd> (mở lại tất cả acc đang dừng). Hoặc bấm <kbd>👤 Quản lý acc</kbd>, tích đúng acc rồi bấm <kbd>↺ Mở lại N acc</kbd>.
+
+4. Chờ thông báo `Đã mở lại N acc.` và chip lỗi biến mất. `Không có acc nào đang bị dừng.` nghĩa là không có gì cần mở.
+
+5. Nếu cả trang đã tự tắt vì hết acc dùng được, bấm <kbd>▶ Bật tự động đăng</kbd> lại: bật lại sẽ **tự mở lại mọi acc** bị dừng.
+
+</Steps>
+
+<Aside type="note">
+Nút **Reset lỗi** ở **📊 Thống kê** khác với **Mở lại acc**: **Reset lỗi** chỉ xoá con số đếm ở cột **Đăng lỗi**, không đụng tới trạng thái acc.
+</Aside>
+
+## Quy tắc tách acc
+
+- Acc lỗi thường **2 mốc giờ liên tiếp** (tính theo mốc, không theo từng bài) thì bị bỏ.
+- **Checkpoint** hoặc **đăng xuất** thì dừng ngay riêng acc đó.
+- Chặn vì **spam** (đăng nhóm) thì nghỉ **số ngày** bạn đặt ở ô **Bị chặn spam → nghỉ … ngày**, rồi tự đăng lại.
+- Nếu **mọi acc đều bị bỏ chỉ vì lỗi thường** (không phải checkpoint / đăng xuất), đầu mốc kế tiếp tool tự mở lại các acc để thử tiếp.
+- Hết acc dùng được vì checkpoint / đăng xuất thì **trang tự tắt**.
+- Một mốc thử tối đa 3 bài. **3 mốc liên tiếp** không đăng được bài nào thì trang tự tắt.
+
+## Thông báo trong nhật ký và cách xử lý
+
+| Thông báo | Ý nghĩa | Cách xử lý |
+| --- | --- | --- |
+| `ACC … BỊ CHECKPOINT — Facebook giữ acc lại để xác minh. ĐÃ DỪNG acc này; các acc khác vẫn đăng.` | Facebook đòi xác minh acc. | Đăng nhập acc thủ công, làm theo yêu cầu xác minh, rồi **Mở lại acc**. |
+| `ACC … ĐÃ BỊ ĐĂNG XUẤT — cookie không còn dùng được. ĐÃ DỪNG acc này` | Phiên đăng nhập hết hạn (tool đã thử tự đăng nhập lại một lần mà không được). | Đăng nhập lại acc ở **Quản lý acc**, rồi **Mở lại acc**. |
+| `acc … lỗi lần 1/2 — lỗi đủ 2 lần sẽ bỏ qua acc này.` | Cảnh báo lỗi lần đầu. | Xem dòng `… HỎNG — …` ngay trước đó. |
+| `acc … lỗi 2 lần — BỎ QUA acc này, chỉ đăng bằng acc còn lại.` | Acc lỗi liên tiếp. | Kiểm tra acc rồi **Mở lại acc**. |
+| `ACC … BỊ FACEBOOK CHẶN VÌ SPAM — TẠM DỪNG N ngày, sẽ đăng lại lúc …. Bài này CHƯA lên, video giữ nguyên.` | Facebook hạn chế tần suất đăng của acc. | Không cần làm gì, acc tự đăng lại. Muốn đỡ bị chặn thì giãn giờ, giảm số bài, thêm acc. Có thể chỉnh số ngày nghỉ. |
+| Cột **Trạng thái** ghi `⏳ Bị giới hạn đăng — đăng lại lúc …` | Mọi acc của trang đang nghỉ. | Chờ tới giờ đó. |
+| `ĐÃ DỪNG trang này: TẤT CẢ acc đều bị checkpoint / đăng xuất.` | Hết acc dùng được. | Gỡ checkpoint / đăng nhập lại rồi bật lại trang. |
+| `ĐÃ DỪNG trang này: … mốc giờ liên tiếp đều không đăng được bài nào` hoặc `tất cả acc đều lỗi` | Đăng liên tục thất bại. | **Thử đăng tay** một video lên đích. Đăng tay **được** thì lỗi nằm ở tool: nhắn bên hỗ trợ, kèm thư mục hồ sơ lỗi của tool. Đăng tay cũng **không được** thì acc bị Facebook chặn đăng. |
+| `Trang bị lỗi, không tải lên được phần trăm nào — …` | Trang đăng treo ở 0%. Sau **3 lần liên tiếp** trang tự tắt (`ĐÃ DỪNG tự động đăng`). | Thử up tay một video xem trang có vào được không, rồi bật lại. |
+| `đã bấm Đăng rồi mới lỗi (…) — coi như ĐÃ ĐĂNG, không đăng lại. Nên kiểm tra thủ công.` | Lỗi xảy ra sau khi đã bấm Đăng, bài có thể đã lên. | Kiểm tra trên Facebook. Tool cố ý **không thử lại** để tránh đăng trùng. |
+| `Trình duyệt đã đóng giữa chừng — … Bài này chưa đăng.` | Cửa sổ trình duyệt bị tắt tay hoặc treo. | Đừng tắt cửa sổ khi tool đang đăng. |
+| `Trang Business Suite không phản hồi.` / `Trang nhóm không phản hồi.` | Trang tải quá lâu. | Kiểm tra mạng và proxy của acc, thử lại. |
+| `NGÔN NGỮ LẠ: giao diện đang là '…' — phải đổi sang tiếng Anh rồi mới đăng được.` | Facebook của acc đang ở một ngôn ngữ tool không đọc được. | Đổi ngôn ngữ Facebook của acc sang tiếng Anh (hoặc tiếng Việt), rồi thử lại. |
+| `TIÊU ĐỀ QUÁ DÀI: Facebook báo "…" — nút Đăng không bật.` rồi `BỎ QUA …` | Tên file làm tiêu đề quá dài cho fanpage. | Rút ngắn tên file video (đổi tên trong Windows). Bài đó bị bỏ qua, tool sang bài kế. |
+| `ACC CHƯA VÀO NHÓM — đã tự bấm 'Tham gia nhóm' nhưng nhóm CẦN DUYỆT` | Acc chưa là thành viên và nhóm cần duyệt. | Chờ nhóm duyệt hoặc cho acc vào nhóm bằng tay. |
+| `Thư mục video KHÔNG TỒN TẠI: …` | Ổ đĩa mất hoặc thư mục đổi chỗ. | Cắm lại ổ hoặc chọn lại thư mục video, bấm **Lưu cấu hình**. |
+| `Tới lượt nhưng chưa đăng được — … Khung vẫn còn, chưa tính là bỏ lỡ.` | Trang đặt lịch tới giờ nhưng hết acc dùng được / chưa cài xong. | Xử lý acc rồi **Mở lại acc**; khung giờ vẫn còn nên sẽ chạy ở nhịp sau. |
+
+## Kiểm tra buổi sáng ("Khám sáng")
+
+Khi có trang **fanpage** đang bật, mỗi ngày một lần, trước mốc đăng đầu tiên khoảng 20 phút (hoặc ngay lúc mở tool nếu đã muộn hơn), tool mở khung soạn bài bằng một acc để **kiểm tra, không đăng gì**. Nhật ký ghi `Khám sáng: composer bình thường (…)`, hoặc `KHÁM SÁNG THẤY KHÁC LẠ — Facebook có thể vừa đổi giao diện`: khi thấy dòng này, các mốc đăng hôm đó có thể hỏng, hãy báo bên hỗ trợ.
+
+<Aside type="tip">
+Phòng ngừa: dùng nhiều acc luân phiên, mỗi acc một proxy, giãn giờ giữa các trang bằng **🕒 Tạo giờ đăng bài**, và đừng đặt **Chạy cùng lúc** quá cao.
+</Aside>

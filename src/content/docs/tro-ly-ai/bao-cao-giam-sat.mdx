@@ -1,0 +1,66 @@
+---
+title: Báo cáo và giám sát lịch đăng
+description: Dùng lệnh báo cáo, cần chú ý, soi lịch để biết hôm nay đăng được bao nhiêu bài, lịch nào lỗi, lỗi vì sao và cách sửa.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Đây là việc Trợ lí AI làm tốt nhất: đọc nhật ký đăng bài của **Facebook, X và YouTube** rồi tóm tắt ngắn gọn. Mọi lệnh ở bài này **chỉ đọc**, không thay đổi gì trong tool.
+
+<TutorialVideo id="tro-ly-ai-bao-cao" />
+
+## Xem báo cáo trong ngày
+
+<Steps>
+
+1. Mở **🤖 Trợ lí AI** và bấm <kbd>📊 Báo cáo</kbd> (hoặc gõ `báo cáo`, `tình hình`, `tổng kết`).
+
+2. Đọc dòng đầu: ngày, số bài **✅ thành công**, số bài **❌ thất bại** và tỉ lệ thành công.
+
+3. Đọc dòng **Theo loại** để biết bài nằm ở loại nào (`fanpage`, `nhom`, `dat_lich`), mỗi loại bao nhiêu bài thành công hoặc lỗi. Bài đăng X thuộc loại `fanpage` hoặc `dat_lich` tuỳ tab bạn dùng.
+
+4. Đọc phần **Vì sao thất bại**. Mỗi lý do ghi số lần, lịch nào, acc nào, và dòng **↳ Sửa:** là gợi ý cách xử lý.
+
+5. Đọc phần **Cần chú ý** (nếu có): các lịch đang bật mà có vấn đề.
+
+6. Nếu có lịch lỗi nhiều, dưới báo cáo hiện tối đa ba nút **🔎 Soi ...**. Bấm để xem chi tiết lịch đó.
+
+</Steps>
+
+## Các lệnh giám sát
+
+| Lệnh | Làm gì |
+| --- | --- |
+| `báo cáo` | Báo cáo hôm nay. |
+| `báo cáo hôm qua` | Báo cáo hôm qua. Tool chỉ giữ nhật ký **hôm nay và hôm qua**. |
+| `báo cáo cuối ngày` | Như báo cáo thường, và **lưu thêm file `.txt`** theo ngày. Cuối báo cáo ghi dòng **💾 Đã lưu:** kèm đường dẫn file. |
+| `cần chú ý` | Chỉ liệt kê lịch **đang bật** mà có vấn đề: thiếu cấu hình, acc checkpoint hoặc đăng xuất, acc bị bỏ, lỗi liên tiếp. Không có thì trả lời **✅ Mọi lịch đang bật đều ổn.** |
+| `soi <tên lịch>` hoặc `soi <mã lịch>` | Các lần lỗi gần nhất của một lịch: lúc nào, acc nào, bài nào, lý do và cách sửa. |
+
+Mã lịch có dạng `fb:3`, `x:2`, `yt:1` (chữ cái là nền tảng, số là lịch). Bạn cũng có thể gõ **một phần tên lịch**, không cần dấu. Nếu tên khớp nhiều lịch, tool liệt kê các lịch khớp để bạn gõ rõ hơn.
+
+## Gợi ý sửa lỗi tool đưa ra
+
+Dòng **↳ Sửa:** được tool đoán theo nội dung lỗi, ví dụ:
+
+| Khi lỗi có dấu hiệu | Gợi ý |
+| --- | --- |
+| checkpoint, xác minh | Mở profile xác minh hoặc đăng nhập tay. |
+| đăng xuất, cookie | Phiên acc hết hạn, đăng nhập lại hoặc nạp lại cookie. Với acc X xem [Đăng nhập acc X](/auto-x/dang-nhap-cookie-x/). |
+| chặn, giới hạn | Nền tảng giới hạn đăng, cho acc nghỉ vài ngày và giảm tần suất. |
+| proxy, timeout, kết nối | Lỗi mạng hoặc proxy, kiểm tra proxy của acc. |
+| hết bài, thư mục | Hết bài hoặc sai thư mục, bổ sung bài và kiểm tra thư mục. |
+
+<Aside type="caution">
+Thông báo hay gặp:
+- **Không có lượt đăng nào trong ngày này (tool chỉ giữ nhật ký hôm nay + hôm qua).** Ngày đó chưa có bài, hoặc quá cũ.
+- **Chưa nói rõ lịch nào.** Bạn gõ `soi` mà quên tên lịch.
+- **Không thấy lịch nào tên '...'. Gõ 'lịch' để xem danh sách.** Tên sai. Lưu ý lệnh `lịch` chỉ liệt kê lịch nhóm Facebook, lịch X hãy dùng mã dạng `x:2` lấy từ báo cáo hoặc `cần chú ý`.
+- **Có nhiều lịch khớp: ... — gõ rõ hơn hoặc dùng mã.** Gõ thêm cho khớp đúng một lịch.
+- **Lịch ... chưa có lần lỗi nào trong nhật ký.** Lịch đó chạy tốt.
+</Aside>
+
+<Aside type="tip">
+Cuối mỗi ngày bấm <kbd>🧾 Báo cáo cuối ngày</kbd> để có file lưu lại. Sáng hôm sau bấm <kbd>⚠ Cần chú ý</kbd> trước khi để tool chạy cả ngày.
+</Aside>

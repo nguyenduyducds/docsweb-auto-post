@@ -1,0 +1,74 @@
+---
+title: Search, filter and select accounts
+description: Find accounts by ID, mail, group or note, filter by group and status, and the quick ways to select many rows.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+When the table holds dozens or hundreds of accounts, search and filter first, then select. Every action button only runs on the accounts that are **ticked**.
+
+{/* ANH:BEGIN */}
+![The search box filtering accounts by what you type](../../../../assets/shots/tk-tim-kiem.png)
+
+![Three accounts selected, with the buttons showing the selected count](../../../../assets/shots/tk-chon-dong.png)
+{/* ANH:END */}
+
+## Search for accounts
+
+<Steps>
+
+1. Click the search box on the third button row, the one that reads **🔎 Tìm ID / mail / nhóm / ghi chú — dán nhiều UID cũng được** (*Search ID / mail / group / note, pasting many UIDs is fine*).
+
+2. Type part of an ID, a recovery mail, a group name or a note. The table filters as you type.
+
+3. To clear the filter, click the <kbd>✕ Hiện tất cả acc (đang lọc: …)</kbd> (*Show all accounts, filtering by …*) button that appeared next to the box, or delete the text in the box.
+
+</Steps>
+
+The search box looks at: ID, account name, group, note, recovery mail, proxy and IP. It is not case sensitive.
+
+### Search many accounts at once
+
+Have a list of UIDs copied from Excel? **Paste the whole column** straight into the search box. The tool joins the lines into a comma-separated list and shows only the accounts matching **any one** of those UIDs. Recognised separators are new line, comma, semicolon, Tab and `|`. Numbers separated by spaces (each with 5 or more digits) work too.
+
+When you search for two or more keywords, the counter at the right adds something like **· tìm 20 từ khoá, 3 không thấy** (*20 keywords searched, 3 not found*). Hover over the counter to see **Không thấy: …** (*Not found*) and which UIDs they are.
+
+<Aside type="tip">
+Type **exactly one full ID** of an account and the table shows only that account, even if another ID contains the same string.
+</Aside>
+
+## Filter by group and status
+
+Two drop-downs sit next to the search box:
+
+| Drop-down | Choices |
+| --- | --- |
+| Group | **Tất cả nhóm** (*All groups*), then each group you created. |
+| Status | **Tất cả trạng thái** (*All statuses*), **Đang mở** (accounts whose Firefox is open), **Đang chạy luồng** (accounts busy with a job), then **Chưa rõ**, **Live**, **Checkpoint**, **Die**. |
+
+The search and the two filters **add up**: choose group A, status Live and type "marketing" and only accounts matching all three remain. While filtering, the counter at the right reads **a/b profile** (a shown out of b in total).
+
+Filters are not remembered when you close the tool.
+
+## Selecting accounts
+
+| Action | Result |
+| --- | --- |
+| Click a row | Select exactly that row, deselect the others. |
+| <kbd>Ctrl</kbd> + click | Add or remove one row without losing the selected ones. |
+| <kbd>Shift</kbd> + click | Select the whole range from the previously clicked row to this one. |
+| Click the box at the start of a row | Tick or untick that row. |
+| Hold the mouse and drag over many rows | Select the dragged range. Starting the drag on a **box** ticks more (or unticks, if the first row was ticked). |
+| The box in the header row | Select or deselect every visible account. |
+| Click into the table, then press <kbd>Ctrl</kbd> + <kbd>A</kbd> | Select every visible account. |
+| Right-click a row that is not selected | The tool selects just that row, then opens the menu. |
+
+Selected rows are shaded. The number of selected accounts shows at the right, for example **3 đã chọn · 12/40 profile** (*3 selected*).
+
+<Aside type="note" title="Only visible accounts can be selected">
+When you filter or search and a ticked account gets hidden, the tool **deselects** it automatically. That way a command never runs silently on an account you cannot see. In the same way, switching to another sub-tab clears the whole selection.
+</Aside>
+
+<Aside type="caution">
+If you click an action button with no account ticked, the tool says *"Chưa chọn acc nào — hãy tích chọn acc trong bảng rồi chạy lại."* (No account selected, tick some in the table and run again.) Tick accounts and click again.
+</Aside>

@@ -1,0 +1,67 @@
+---
+title: Giới thiệu Trợ lí AI
+description: Trợ lí AI là ô chat ra lệnh ngay trong tool để xem báo cáo đăng bài, lịch cần chú ý và các việc nhanh, không cần mở từng tab.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Tab **🤖 Trợ lí AI** là một **ô chat ra lệnh** nằm ngay trong tool. Bạn gõ một lệnh ngắn như `báo cáo` hoặc bấm một nút lệnh nhanh, trợ lí trả lời gọn: hôm nay đăng được bao nhiêu bài, lịch nào đang lỗi, lỗi vì sao và cách sửa. Nó chủ yếu để **giám sát** việc đăng bài, không phải để trò chuyện tự do.
+
+<TutorialVideo id="tro-ly-ai-gioi-thieu" />
+
+Dòng mô tả trên đầu tab tóm tắt cách trợ lí hiểu lệnh:
+
+| Cách | Ý nghĩa |
+| --- | --- |
+| **Lệnh quen chạy thẳng (không tốn token)** | Các lệnh có sẵn như `báo cáo`, `cần chú ý`, `soi ...` được tool xử lý trực tiếp, nhanh và không dùng AI. Gõ không dấu cũng được. |
+| **Câu tự do nhờ Gemini Cookie** | Câu không khớp lệnh nào thì tool nhờ Gemini chọn một lệnh phù hợp. Cần đã [kết nối Gemini Cookie](/tro-ly-ai/ket-noi-gemini-cookie/). |
+| **Việc nhạy cảm luôn hỏi xác nhận** | Quét bài, gửi bài, bật hoặc tắt lịch chỉ chạy sau khi bạn bấm **▶ Chạy**. Xem [Lệnh cần xác nhận](/tro-ly-ai/lenh-can-xac-nhan/). |
+
+## Làm từng bước
+
+<Steps>
+
+1. Ở thanh bên trái bấm **🤖 Trợ lí AI**. Khung chat hiện lời chào của trợ lí, nhắc bạn bấm nút lệnh nhanh hoặc gõ `báo cáo`, `cần chú ý`, `soi <tên lịch>`, và gõ `help` để xem hết lệnh.
+
+2. Bấm một nút ở hàng nút lệnh nhanh phía dưới khung chat, ví dụ <kbd>📊 Báo cáo</kbd>.
+
+3. Chờ vài giây: bong bóng trả lời hiện chữ mờ **Đang xử lý…** rồi đổi thành kết quả.
+
+4. Muốn gõ lệnh, bấm vào ô **Ra lệnh cho trợ lí AI**, gõ rồi bấm <kbd>Gửi</kbd> hoặc nhấn <kbd>Enter</kbd>.
+
+5. Gõ `help` bất cứ lúc nào để xem toàn bộ lệnh.
+
+</Steps>
+
+## Các nút lệnh nhanh
+
+| Nút | Lệnh tương ứng | Cho bạn thấy |
+| --- | --- | --- |
+| <kbd>📊 Báo cáo</kbd> | `báo cáo` | Tình hình đăng bài hôm nay. |
+| <kbd>⚠ Cần chú ý</kbd> | `cần chú ý` | Các lịch đang bật nhưng có vấn đề. |
+| <kbd>📅 Hôm qua</kbd> | `báo cáo hôm qua` | Báo cáo của hôm qua. |
+| <kbd>🧾 Báo cáo cuối ngày</kbd> | `báo cáo cuối ngày` | Báo cáo kèm lưu thành file. |
+| <kbd>🔌 Kết nối</kbd> | `kết nối` | Nối lại Gemini Cookie và cho biết luồng nào hỏng. |
+| <kbd>👥 Lịch</kbd> | `lịch` | Danh sách lịch Auto đăng nhóm Facebook. |
+| <kbd>👤 Acc</kbd> | `acc` | Danh sách acc Facebook trong tool. |
+| <kbd>🗂 Bảng bài</kbd> | `bảng bài` | Các bài đã quét về bảng bài. |
+| <kbd>❓ Trợ giúp</kbd> | `help` | Danh sách lệnh. |
+
+Báo cáo và `cần chú ý` tính cả lịch **Facebook, X và YouTube**. Các lệnh `lịch`, `acc`, `bật`, `tắt`, `gửi bài`, `quét` chỉ nói về phần **Facebook** (nhóm và bài quét).
+
+## Dọn hội thoại
+
+Hội thoại được giữ khi bạn chuyển sang tab khác rồi quay lại (tối đa 80 tin gần nhất). Bấm <kbd>🧹 Xoá hội thoại</kbd> để xoá và quay về lời chào. Đóng tool thì hội thoại cũng mất.
+
+<Aside type="caution">
+Các thông báo hay gặp:
+- Nút <kbd>Gửi</kbd> bị mờ: ô lệnh đang trống, hoặc trợ lí còn đang xử lý lệnh trước.
+- **Không hiểu lệnh này và chưa nhờ được Gemini (...)**: câu của bạn không khớp lệnh nào và Gemini Cookie chưa kết nối. Gõ `kết nối`, xem [Kết nối Gemini Cookie](/tro-ly-ai/ket-noi-gemini-cookie/).
+- **Gemini không chọn được lệnh phù hợp.** Hãy gõ đúng một lệnh trong danh sách `help`.
+- Bong bóng nền đỏ là kết quả báo lỗi, đọc nội dung để biết lý do.
+</Aside>
+
+<Aside type="tip">
+Muốn báo cáo mỗi tối, tạo thói quen bấm <kbd>🧾 Báo cáo cuối ngày</kbd>. Tool chỉ giữ nhật ký **hôm nay và hôm qua**, nên báo cáo xa hơn sẽ trống.
+</Aside>

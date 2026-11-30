@@ -1,0 +1,92 @@
+---
+title: Assigning and changing proxies
+description: How to type a proxy in the right form, assign a proxy to one or many accounts, remove a proxy and handle accounts that are open.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+A proxy is each account's own "network address". When each account goes through a different proxy, Facebook sees the accounts coming from different places, which is much safer than letting them all share the computer's network. Leaving the proxy box empty means the account connects directly with the computer's network.
+
+{/* ANH:BEGIN */}
+![The bulk proxy assignment dialog](../../../../assets/shots/tk-doi-proxy.png)
+{/* ANH:END */}
+
+## Accepted proxy forms
+
+One proxy per line. The tool accepts these forms (replace with your own proxy):
+
+```text
+1.2.3.4:8080
+1.2.3.4:8080:user:pass
+user:pass@1.2.3.4:8080
+http://user:pass@1.2.3.4:8080
+socks5://user:pass@1.2.3.4:1080
+```
+
+- Without a prefix the tool treats it as **HTTP**. Accepted prefixes: `http://`, `https://`, `socks5://`, `socks5h://`, `socks4://`.
+- An IPv6 address must be written in square brackets: `[2401:db8::1]:8080` or `[2401:db8::1]:8080:user:pass`.
+- The `ip:port:user:pass` form (four parts) is what proxy sellers usually hand out.
+
+## Assign or change the proxy of one account
+
+<Steps>
+
+1. Tick **one** account and click <kbd>🌐 Đổi proxy</kbd> (*Change proxy*) on the second button row (or right-click, **🌐 Đổi proxy...**, or **✏️ Sửa**, **Sửa proxy...**).
+
+2. The **Đổi proxy - UID** window opens; the **Proxy hiện tại:** (*Current proxy*) line shows the proxy in use or **không có** (*none*). Type the new proxy into **Proxy mới** (*New proxy*).
+
+3. Click <kbd>Kiểm tra</kbd> (*Test*) to try it first. Wait for the green text **IP ra ngoài: …** (*Outgoing IP*). Red text means the proxy is broken.
+
+4. Click <kbd>Lưu</kbd> (*Save*). The window closes. The tool applies the proxy to the profile and **re-detects the time zone and language** from the new proxy.
+
+</Steps>
+
+To **remove the proxy**: empty the box and click **Lưu**. The tool asks *"Xoá proxy khỏi N acc đã chọn (K acc đang có proxy)?"* (Remove the proxy from N selected accounts, K of which have one?) Click **Đồng ý**.
+
+If the account is open the window says *"Trình duyệt đang mở — proxy mới áp dụng ngay nếu được, không thì tool hỏi mở lại."* (The browser is open, the new proxy applies right away if possible, otherwise the tool asks to reopen.) See **Accounts that are open** below.
+
+## Assign proxies to many accounts at once
+
+<Steps>
+
+1. Tick many accounts and click <kbd>🌐 Đổi proxy</kbd>. The **Gán proxy hàng loạt** (*Bulk assign proxies*) window opens with a reminder:
+   - **Nhập 1 dòng:** (*Enter 1 line*) all accounts share that proxy.
+   - **Nhập nhiều dòng:** (*Enter many lines*) assigned in order, following the accounts' order in the table.
+   - **Để trống:** (*Leave empty*) removes the proxy from the selected accounts.
+
+2. Paste the proxy list, one proxy per line, into the big box of the window. The first line goes to the first account, the second line to the second account, and so on.
+
+3. Click <kbd>Áp dụng</kbd> (*Apply*). Wait for the **Đổi proxy** job to finish (see [The job bar](/en/tai-khoan/tac-vu/)). The **Proxy** column shows the new proxy as soon as the assigning step is done; time zone detection follows afterwards, in parallel.
+
+</Steps>
+
+If the number of proxies differs from the number of accounts (and is not 1 line), the tool asks: *"Có N proxy cho M acc. Proxy sẽ được dùng lặp vòng. Tiếp tục?"* (There are N proxies for M accounts. Proxies will be reused in a loop. Continue?) For example, with 3 proxies for 5 accounts the 4th account reuses the 1st proxy and the 5th reuses the 2nd.
+
+<Aside type="caution" title="One proxy for many accounts">
+Entering exactly **one line** makes **every** selected account share that proxy. Sharing one IP among many accounts makes it easy for Facebook to link them. Give each account its own proxy.
+</Aside>
+
+## Accounts that are open
+
+Firefox only reads the proxy setting **at start-up**, so an open account must be reopened to use the new proxy. After the change, if some accounts are open the tool asks: *"N acc đang mở. Firefox chỉ đọc cấu hình proxy lúc khởi động nên phải mở lại mới ăn proxy mới: … Khởi động lại ngay?"* (N accounts are open. Firefox only reads the proxy at start-up so they must be reopened. Restart now?) Click **Đồng ý** to let the tool close and reopen those accounts, or skip and click **■ Đóng** and **▶ Mở** yourself later.
+
+If the time zone could not be detected for some accounts, the **Khớp theo proxy** (*Match by proxy*) window lists them with the reason and says *"Múi giờ và ngôn ngữ vẫn giữ như cũ."* (Time zone and language stay as before.) The proxy has still been changed.
+
+## Common errors
+
+<Aside type="caution">
+- **Dòng N: Sai định dạng proxy. Ví dụ: 1.2.3.4:8080:user:pass** (Line N: wrong proxy format.) Line N is in the wrong form. Fix it and apply again. If any line is wrong, **the whole change does not run**.
+- **Dòng N: Cổng proxy không hợp lệ: '…'** (Invalid proxy port.) The port part is not a number.
+- **Chưa nhập proxy.** (No proxy entered.) You clicked **Kiểm tra** while the box was empty.
+- No **IP ra ngoài** but *"Proxy từ chối user/pass (407)…"* (Proxy refused user/pass) instead: the proxy username or password is wrong, or the proxy expired.
+- *"Không kết nối được tới … "* (Cannot connect to …): the proxy is dead or the address or port is wrong.
+- *"Proxy nhận user/pass OK nhưng không mở được …"* (The proxy accepted the user/pass but could not open …): the proxy logs in but does not reach the internet.
+</Aside>
+
+<Aside type="tip">
+After typing, press **Kiểm tra** before **Lưu**. To quickly test many assigned proxies, use the **🛡 Kiểm tra Proxy** sub-tab, see [Checking proxies](/en/tai-khoan/kiem-tra-proxy/).
+</Aside>
+
+<Aside type="note">
+When you open an account, the tool always tests the proxy quickly first. A broken proxy means it is **not opened** and the **Trạng thái** column says **🌐 Lỗi proxy**, see [Open, close and delete accounts](/en/tai-khoan/mo-dong-xoa/). Untick **Hiện mật khẩu** on the second button row if you want to hide the proxy passwords in the table.
+</Aside>

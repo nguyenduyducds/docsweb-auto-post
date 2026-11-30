@@ -1,0 +1,117 @@
+---
+title: Tổng quan Quản lý acc
+description: Làm quen với tab Quản lý acc, nơi bạn thêm, mở, đăng nhập và kiểm tra mọi tài khoản Facebook và X của mình.
+---
+
+import { Steps, Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mỗi tài khoản (acc) trong tool có **một profile Firefox riêng** gắn với proxy riêng, nên các acc không lẫn nhau. Tab **📋 Quản lý acc** là nơi bạn quản lý toàn bộ acc đó trước khi cho tool đăng bài.
+
+<TutorialVideo id="tai-khoan-tong-quan" />
+
+{/* ANH:BEGIN */}
+![Tab Quản lý acc: các tab con, ba hàng nút và bảng acc](../../../assets/shots/tk-tong-quan.png)
+{/* ANH:END */}
+
+
+
+## Làm nhanh
+
+<Steps>
+
+1. Ở thanh bên trái, bấm **📋 Quản lý acc**. Con số bên phải là tổng số acc đang có.
+
+2. Bấm nút vàng **Tạo profile** (cũng ở thanh bên trái) để thêm một acc, hoặc bấm <kbd>Nhập hàng loạt</kbd> để dán cả danh sách.
+
+3. Tích ô vuông đầu dòng của acc vừa thêm.
+
+4. Bấm <kbd>▶ Mở 1 tk</kbd>. Một cửa sổ Firefox riêng của acc hiện ra.
+
+</Steps>
+
+Dòng nào cũng phải được **tích chọn** trước khi bấm các nút hành động. Chưa tích gì thì tool nhắc: *"Chưa chọn acc nào — hãy tích chọn acc trong bảng rồi chạy lại."* và không làm gì cả, chứ không tự chạy trên toàn bộ acc.
+
+## Năm tab con
+
+Ngay dưới tiêu đề **Quản lý acc** có một dải năm nút:
+
+| Tab con | Dùng để |
+| --- | --- |
+| **📘 Facebook (N tk)** | Chỉ các acc Facebook. Đây là tab mở sẵn. |
+| **🐦 X.com (N tk)** | Chỉ các acc X. Xem [Acc X.com](/tai-khoan/acc-x/). |
+| **🌐 Tất cả (N tk)** | Gộp mọi nền tảng. |
+| **📁 Quản lý Nhóm (N nhóm)** | Tạo, đổi tên, xoá nhóm. Xem [Quản lý nhóm](/tai-khoan/nhom/). |
+| **🛡 Kiểm tra Proxy** | Bảng riêng cho các proxy. Xem [Kiểm tra proxy](/tai-khoan/kiem-tra-proxy/). |
+
+Đổi tab con thì các dòng đã tích bị bỏ chọn, để acc ở tab khác không bị chạy nhầm.
+
+## Ba hàng nút phía trên bảng
+
+{/* ANH:BEGIN */}
+![Ba hàng nút và các ô lọc phía trên bảng acc](../../../assets/shots/tk-thanh-cong-cu.png)
+{/* ANH:END */}
+
+
+**Hàng 1: việc làm trên acc đã tích.**
+
+| Nút | Làm gì | Xem bài |
+| --- | --- | --- |
+| <kbd>Nhập hàng loạt</kbd> | Dán danh sách acc để thêm cùng lúc. | [Thêm acc hàng loạt](/tai-khoan/nhap-hang-loat/) |
+| <kbd>Đăng nhập cookie</kbd> | Đăng nhập Facebook bằng cookie đã lưu. | [Đăng nhập bằng cookie](/tai-khoan/dang-nhap-cookie/) |
+| <kbd>Đăng nhập Web</kbd> | Đăng nhập bằng ID, mật khẩu và 2FA. | [Đăng nhập Web](/tai-khoan/dang-nhap-web/) |
+| <kbd>Check Tài Khoản</kbd> | Kiểm tra acc còn sống hay đã chết. | [Check tài khoản](/tai-khoan/check-trang-thai/) |
+| <kbd>Lấy thông tin</kbd> | Lấy tên và ngày sinh. | [Lấy thông tin và Token](/tai-khoan/lay-thong-tin-token/) |
+| <kbd>Lấy Cookie</kbd> | Đọc cookie mới từ profile về bảng. | [Đăng nhập bằng cookie](/tai-khoan/dang-nhap-cookie/) |
+| <kbd>Lấy Token</kbd> | Lấy token của acc. | [Lấy thông tin và Token](/tai-khoan/lay-thong-tin-token/) |
+| <kbd>Bật chuyên nghiệp</kbd> | Bật chế độ chuyên nghiệp của Facebook. | [Lấy thông tin và Token](/tai-khoan/lay-thong-tin-token/) |
+| <kbd>Khớp múi giờ</kbd> | Đặt múi giờ, ngôn ngữ cho khớp proxy. | [User Agent, múi giờ](/tai-khoan/user-agent/) |
+| <kbd>Xoá cache</kbd> | Xoá file tạm của trình duyệt, giữ đăng nhập. | [Mở, đóng và xoá acc](/tai-khoan/mo-dong-xoa/) |
+| <kbd>Đổi UA ▾</kbd> | Đổi User Agent. | [User Agent, múi giờ](/tai-khoan/user-agent/) |
+
+<Aside type="note">
+Ở tab **🐦 X.com**, các nút chỉ dành cho Facebook (từ **Đăng nhập cookie** đến **Bật chuyên nghiệp**) bị ẩn, và có thêm các nút riêng của X. Xem [Acc X.com](/tai-khoan/acc-x/).
+</Aside>
+
+**Hàng 2: proxy, quét thư mục và hiển thị.**
+
+| Nút | Làm gì |
+| --- | --- |
+| <kbd>🌐 Đổi proxy</kbd> | Gán hoặc đổi proxy cho acc đã tích. |
+| **Luồng** | Số acc chạy cùng lúc, từ 1 đến 8 (mặc định 3). Áp dụng cho đăng nhập cookie, đăng nhập Web, Bật chuyên nghiệp, Check tài khoản, Tạo profile… |
+| <kbd>Xoá N tk</kbd> | Chỉ hiện khi đã tích acc. Xoá các acc đó. |
+| <kbd>🔄 Quét thư mục</kbd> | Thêm vào bảng các thư mục profile có sẵn trên ổ đĩa mà bảng chưa có. |
+| <kbd>🛑 Tắt hết Firefox</kbd> | Tắt mọi Firefox do tool mở, không cần chọn acc. |
+| <kbd>⟳ Làm mới</kbd> | Tải lại danh sách. |
+| **Hiện mật khẩu** | Ô tích, mặc định bật. Bỏ tích thì mật khẩu và proxy bị che bằng dấu chấm. |
+| <kbd>🧱 Cột hiển thị</kbd> | Chọn cột nào hiện, và thứ tự cột. |
+
+**Hàng 3: mở, đóng, kiểm tra, copy, sửa, lọc.**
+
+| Nút | Làm gì |
+| --- | --- |
+| <kbd>▶ Mở</kbd> | Mở Firefox của acc đã tích. Khi có tác vụ đang chạy, nút đổi thành <kbd>⏹ Dừng N tác vụ</kbd>. |
+| <kbd>■ Đóng</kbd> | Đóng Firefox của acc đã tích. |
+| <kbd>🔍 Check ▾</kbd> | Chọn Check proxy, Check cookie hoặc Check Tài Khoản (live/die). |
+| <kbd>📊 Dữ liệu</kbd> | Xem dữ liệu acc đã tích theo bảng để copy. |
+| <kbd>📋 Copy ▾</kbd> | Copy nhanh ID, mật khẩu, 2FA, cookie, proxy… |
+| <kbd>Sửa</kbd> | Một acc: mở hộp sửa. Nhiều acc: mở hộp sửa hàng loạt. |
+| Hai ô chọn **Tất cả nhóm**, **Tất cả trạng thái** và ô tìm | Lọc bảng. Xem [Tìm, lọc và chọn acc](/tai-khoan/tim-loc-chon/). |
+| **Bảng** / **Lưới** | Đổi cách hiển thị danh sách. |
+
+<Aside type="caution" title="Chưa cài Firefox Portable">
+Nếu thấy dải vàng **⚠ Chưa chọn bộ cài Firefox Portable** (`FirefoxPortable_*.paf.exe`), các acc chưa có profile sẽ không thể tự tạo, mở hoặc đăng nhập. Làm theo gợi ý trong dải: đặt file `.paf.exe` vào thư mục `extension` của tool, hoặc vào **⚙ Cài đặt** ở thanh bên trái để chọn file bộ cài.
+</Aside>
+
+## Đi tiếp
+
+<CardGrid>
+	<LinkCard title="Tạo profile" description="Thêm một acc bằng nút vàng bên trái." href="/tai-khoan/tao-profile/" />
+	<LinkCard title="Bảng acc và các cột" description="Mỗi cột trong bảng nói lên điều gì." href="/tai-khoan/bang-acc-cot/" />
+	<LinkCard title="Đăng nhập bằng cookie" description="Cách nhanh nhất để đưa acc vào." href="/tai-khoan/dang-nhap-cookie/" />
+	<LinkCard title="Gán và đổi proxy" description="Mỗi acc một IP riêng cho an toàn." href="/tai-khoan/proxy/" />
+</CardGrid>
+
+<Aside type="tip">
+Việc nào chạy lâu (đăng nhập, check, lấy cookie…) đều chạy nền và hiện ở thanh **📋 Nhật ký tác vụ** ở cuối trang. Xem [Thanh tác vụ](/tai-khoan/tac-vu/).
+</Aside>

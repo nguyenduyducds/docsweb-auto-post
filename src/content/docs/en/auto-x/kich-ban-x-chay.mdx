@@ -1,0 +1,73 @@
+---
+title: Run an X Scenario
+description: Run or test-run the X Scenario for many accounts, set the number of threads, repeat every N minutes and read each account's result table.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Once you have templates, accounts and channel lists, you run them for every account in the table. Each account opens **one** separate Firefox, runs its template's nodes in order, then closes the browser.
+
+<TutorialVideo id="auto-x-kich-ban-chay" />
+
+Before you start: [templates and nodes](/en/auto-x/kich-ban-x-mau-node/), [accounts and channel lists](/en/auto-x/kich-ban-x-acc-list/), and accounts [logged in to X](/en/auto-x/dang-nhap-cookie-x/).
+
+## Step by step
+
+<Steps>
+
+1. In the left sidebar click **🤝 Tương tác**, then the **𝕏 X.com** sub-tab.
+
+2. Set **Luồng** (*Threads*): how many accounts run at once (1 to 20, default 1).
+
+3. The **Lặp lại sau ... phút** (*Repeat after ... minutes*) box: leave **0** to run just one round. Type a number of minutes to repeat.
+
+4. (Recommended the first time) Tick **Chạy thử** (*Test run*): the tool does everything but **does not press Post** and **does not remove** channels from the follow list.
+
+5. Click <kbd>▶ Chạy</kbd> (*Run*). The question box says **Chạy kịch bản X cho N acc (L luồng)**, plus **— CHẠY THỬ ...** if you ticked test run, and the line **Lặp lại sau mỗi N phút cho tới khi bấm Dừng.** (*Repeats every N minutes until you click Stop*) if you set repeating. Confirm.
+
+6. Watch the table and the **Tác vụ** bar at the bottom. The **Trạng thái** (*Status*) column goes from **chờ** (*waiting*) to **đang chạy** (*running*), then **xong** (*done*).
+
+7. To stop, click <kbd>⏹ Dừng</kbd> (*Stop*). Running accounts stop early.
+
+</Steps>
+
+While running, <kbd>▶ Chạy</kbd> is locked and the right corner shows **Đang chạy…** (*Running...*). While waiting for the next round it shows **⏳ Vòng kế sau m:ss** (*Next round in*); clicking <kbd>⏹ Dừng</kbd> during the wait cancels the next round.
+
+## Reading the result table
+
+| Column | Meaning |
+| --- | --- |
+| **UID acc**, **Mẫu** | The account and the template it is using. |
+| **Node đang chạy** (*Running node*) | For example `2. ➕ Follow kênh — follow @ten (1/5)`. |
+| **Lướt (xem·♥·💬·▶)** (*Scroll: viewed, likes, comments, videos*) | Posts viewed, liked, commented and videos played. |
+| **Follow**, **Trích dẫn** (*Quotes*) | Channels followed, posts quoted. |
+| **Kênh follow còn**, **Từ khoá**, **Kênh trích dẫn** | Entries left in the account's personal lists (`—` means empty). |
+| **Trạng thái** | The account's result. |
+
+The **Nhật ký** (*Log*) panel on the right shows the latest lines of the scenario. Click **Kết quả** (*Results*) in the **Tác vụ** bar for per-account detail.
+
+## What the statuses mean
+
+| Status | Meaning and what to do |
+| --- | --- |
+| **xong** | Ran the whole template. It may carry **(dừng giữa chừng)** (stopped midway) or **— chạy thử** (test run). |
+| **⛔ VPN chưa nối — KHÔNG chạy** | The account has NordVPN but the VPN did not connect; the tool does not open X with the real IP. See [NordVPN for X accounts](/en/auto-x/nordvpn/). |
+| **⛔ acc đã đăng xuất x.com** | The tool already tried reloading the saved cookie once and still could not get in. [Log in again](/en/auto-x/dang-nhap-cookie-x/). |
+| **⛔ acc bị X khoá/treo** | X locked the account; handle it on X. |
+| **⛔ trình duyệt bị đóng giữa chừng** | Someone closed the account's Firefox mid-run. Run again. |
+| **⛔ mẫu không có node nào đang bật** | Turn on at least one node in the template. |
+| **bận việc khác** (*busy with other work*) | The account is busy with another task; this round skips it. |
+| **đã dừng** (*stopped*) | You clicked Stop before the account's turn. |
+
+<Aside type="caution">
+Common messages when you click run:
+- **Chọn ít nhất một acc X.** (pick at least one X account) The table has no accounts.
+- **Kịch bản X đang chạy — bấm Dừng trước khi chạy lại.** (the scenario is running, stop it first) Wait for the current round or click Stop.
+- **Acc đang chạy việc khác — đợi xong rồi chạy lại: ...** (account busy) An account in the table is busy.
+- The log line **acc chưa có list kênh trích dẫn — bỏ qua node** (account has no quote channel list, node skipped): the account has nothing in **🔁 Kênh để TRÍCH DẪN**.
+</Aside>
+
+<Aside type="tip">
+To run steadily all day, set **Lặp lại sau** to the number of minutes of rest between two rounds and leave the tool open. Let accounts rest long enough between rounds so activity looks natural.
+</Aside>

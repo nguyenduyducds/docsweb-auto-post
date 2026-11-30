@@ -1,0 +1,91 @@
+---
+title: User Agent, múi giờ và ngôn ngữ
+description: Đổi User Agent, khớp múi giờ và ngôn ngữ của profile theo proxy, và đổi ngôn ngữ giao diện Facebook cho từng acc.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Mỗi profile có "dấu vân tay" riêng: User Agent (cách trình duyệt tự giới thiệu), múi giờ và ngôn ngữ. Cho chúng **khớp với proxy** và khác nhau giữa các acc giúp mỗi acc trông như một người dùng thật ở một nơi riêng.
+
+
+{/* ANH:BEGIN */}
+![Nút Đổi UA ở hàng nút thứ hai](../../../assets/shots/tk-nut-dang-nhap.png)
+{/* ANH:END */}
+
+## Đổi User Agent
+
+User Agent (UA) là một dòng chữ mô tả loại trình duyệt và thiết bị. Mặc định acc dùng UA gốc của Firefox.
+
+<Steps>
+
+1. Tích các acc cần đổi.
+
+2. Bấm ô chọn <kbd>Đổi UA ▾</kbd> ở hàng nút thứ nhất, rồi chọn **UA ngẫu nhiên loại …** (ví dụ **TV**). Hoặc chuột phải, **🕶 Đổi user agent**, rồi chọn loại.
+
+3. Tool hỏi: *"Đổi User Agent ngẫu nhiên loại "TV" cho N acc? Acc đang mở trình duyệt phải mở lại mới nhận UA mới."* Bấm **Đồng ý**.
+
+4. Chờ tác vụ xong. Kết quả ghi, ví dụ **UA “TV”, 5 profile áp dụng — acc đang mở phải mở lại mới thấy**.
+
+</Steps>
+
+- Mỗi acc nhận **một UA ngẫu nhiên khác nhau** trong loại đã chọn.
+- Muốn trả về UA gốc của Firefox, chọn **Xoá UA (dùng UA gốc Firefox)** (trong menu chuột phải là **Xoá User Agent (dùng mặc định)**). Tool hỏi *"XOÁ User Agent của N acc (dùng UA gốc của Firefox)?"*
+- UA hiện ở ô **User-Agent** của tab **Vân tay** khi sửa acc (xem [Tạo profile](/tai-khoan/tao-profile/)). Bạn cũng có thể gõ tay vào đó.
+- Nếu cookie của acc có kèm UA, tool cập nhật cho khớp UA mới.
+- Có thể gán UA ngay lúc thêm acc, ở ô **Gán User Agent** của [Nhập hàng loạt](/tai-khoan/nhap-hang-loat/).
+
+Lỗi hay gặp: nếu loại chưa có UA nào, tool báo *"category “…” chưa có UA nào"*. Chưa tích acc nào thì: *"Chưa chọn acc nào — hãy tích chọn acc ở tab Quản lý acc rồi chạy lại."*
+
+<Aside type="note" title="Các loại UA lấy từ đâu">
+Danh sách loại lấy từ các file `.txt` trong thư mục `useragent` cạnh tool (mỗi dòng một UA). Bản cài sẵn có loại **TV**. Bạn thả thêm file `.txt` vào thư mục là có loại mới: tên file chứa `ios`, `android`, `tv`, `mac`, `win` hoặc `linux` thì loại được đặt tên tương ứng (**iOS**, **Android**, **TV**, **Mac**, **Win**, **Linux**), còn lại lấy theo tên file.
+</Aside>
+
+## Khớp múi giờ và ngôn ngữ theo proxy
+
+Facebook thấy giờ máy và ngôn ngữ của trình duyệt. Acc đi proxy nước khác mà vẫn báo giờ Việt Nam sẽ lộ. **Khớp múi giờ** đặt múi giờ và ngôn ngữ cho khớp với quốc gia của proxy.
+
+<Steps>
+
+1. Tích acc **đã có proxy**.
+
+2. Bấm <kbd>Khớp múi giờ</kbd> ở hàng nút thứ nhất, hoặc chuột phải, **🕒 Múi giờ theo proxy**, **Khớp múi giờ + ngôn ngữ theo proxy**.
+
+3. Chờ tác vụ xong. Kết quả ghi, ví dụ **khớp 4/4 acc có proxy**. Cột **Múi giờ / Ngôn ngữ** hiện múi giờ và ngôn ngữ mới.
+
+</Steps>
+
+Acc chưa có proxy bị bỏ qua với lý do **chưa gán proxy nên không có gì để dò**, và tool báo *"N acc chưa có proxy, bỏ qua."* Tool cần ra mạng để dò quốc gia của proxy, dò không được thì acc đó báo lỗi và **giữ nguyên** múi giờ cũ.
+
+Bạn không cần bấm tay trong hai trường hợp: khi **đổi proxy** (tool tự dò lại), và khi acc mới có proxy lúc tạo. Trong cột **Múi giờ / Ngôn ngữ**, **chưa khớp** nghĩa là acc có proxy nhưng chưa được dò.
+
+### Bỏ khớp
+
+Chuột phải, **🕒 Múi giờ theo proxy**, **Bỏ khớp (về múi giờ của máy)**. Profile quay về múi giờ và ngôn ngữ mặc định của máy. Thông báo: **đã bỏ khớp múi giờ cho N acc**.
+
+### Tự đặt múi giờ
+
+Trong hộp sửa acc, tab **Vân tay**, ô **Múi giờ (IANA, vd Asia/Ho_Chi_Minh)**. Để trống thì tool tự khớp theo proxy.
+
+<Aside type="tip">
+Ở **⚙ Cài đặt**, mục **Cách mở profile**, hai ô **Giả múi giờ theo IP proxy** và **Chặn WebRTC để không lộ IP thật** nên để bật. Đổi xong phải mở lại profile mới có hiệu lực.
+</Aside>
+
+## Đổi ngôn ngữ giao diện Facebook
+
+Cho một số acc dùng Facebook tiếng Việt, số khác tiếng Anh.
+
+<Steps>
+
+1. Tích acc Facebook (acc phải đã lưu cookie).
+
+2. Chuột phải, **✏️ Sửa**, **Ngôn ngữ Facebook**, rồi chọn **Tiếng Việt** hoặc **English (US)**. Ngôn ngữ hiện tại của acc đang chọn được đánh dấu **●**.
+
+3. Chờ thông báo, ví dụ **Đã đổi 3 acc sang Tiếng Việt (3 profile áp dụng ngay).** Acc đang mở phải đóng rồi mở lại mới thấy.
+
+</Steps>
+
+<Aside type="caution">
+- **Ngôn ngữ Facebook chỉ dùng cho acc Facebook — hãy bỏ chọn: …** Bạn chọn lẫn acc X.
+- **Các acc đã chọn chưa lưu cookie.** Acc cần có cookie để đổi.
+- Acc nào bị lỗi thì thông báo ghi *"N acc lỗi: …"*, các acc khác vẫn đổi được.
+</Aside>

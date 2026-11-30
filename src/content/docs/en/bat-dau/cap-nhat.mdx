@@ -1,0 +1,110 @@
+---
+title: Update the tool
+description: The tool tells you when a new version is out, updates with one click, or use the updater when the tool is broken. Your accounts and profiles are not lost.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+New versions of LVC Auto Post are downloaded by the small `LVCAutoPostUpdate.exe` file next to the tool. Updating only **replaces the program file**. It does not touch your accounts, profiles, cookies, schedules or sign-in.
+
+<TutorialVideo id="bat-dau-cap-nhat" />
+
+## Step by step
+
+<Tabs>
+<TabItem label="The tool tells you (usual way)">
+
+A few seconds after the main window opens, the tool asks the server whether a new version exists. If there is none, or there is no Internet, the tool stays silent.
+
+<Steps>
+
+1. When a new version exists, a green **⬆ Bản mới X** (*New version X*) button appears in the top bar next to the page name (X is the version number). The log also gets a line *"Có bản mới X (đang dùng Y) — vào Cài đặt để cập nhật"*.
+
+2. Click that green button. The tool opens the **Cài đặt** (*Settings*) page. In the left menu of that page choose **⬆ Cập nhật & giấy phép** (*Updates & license*). The **⬆ Cập nhật tool** (*Update tool*) card reads **● Có bản mới X** and lists a few lines of **what is new**.
+
+3. Click the gold button <kbd>🎉 Có bản mới X — Cập nhật</kbd> (*New version X: Update*).
+
+4. A confirmation box appears: *"Tool sẽ ĐÓNG LẠI để bộ cập nhật thay file (Windows không cho ghi đè file đang chạy). Tiếp tục?"* (*The tool will CLOSE so the updater can replace the file. Continue?*) Click <kbd>Đồng ý</kbd> (*Agree*).
+
+5. The tool closes by itself. A window called **Cập nhật Lvc Auto Post** appears showing **Đang tải bản X...** (*Downloading version X...*) with a percentage and the MB downloaded.
+
+6. After the download, the updater checks the file, replaces the old version and **reopens the tool** automatically. If the version number at the bottom of the left sidebar has changed, you are done.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Check by hand">
+
+Use this when you want to check right now instead of waiting for the tool to tell you.
+
+<Steps>
+
+1. Click **⚙ Cài đặt** in the left sidebar, then choose **Cập nhật & giấy phép**.
+
+2. In the **⬆ Cập nhật tool** card click <kbd>🔄 Kiểm tra bản mới</kbd> (*Check for a new version*). The button reads **Đang kiểm tra…** while it works.
+
+3. The result shows as a floating message at the top center of the window:
+   - *"Đang dùng bản mới nhất (X)."* (*You are on the latest version*) and the line **● Bản mới nhất**: nothing to do.
+   - *"Có bản mới X (đang dùng Y)."* (*New version X, you are on Y*): click <kbd>🎉 Có bản mới X — Cập nhật</kbd> and continue from step 4 of the other tab.
+
+</Steps>
+
+</TabItem>
+<TabItem label="When the tool is broken and will not open">
+
+Use this when the tool will not open. The updater is a separate file and works even when the tool is broken.
+
+<Steps>
+
+1. Open the tool folder and double-click `LVCAutoPostUpdate.exe`.
+
+2. The **Cập nhật Lvc Auto Post** window reads **Đang kiểm tra bản mới...** (*Checking for a new version...*).
+
+3. If a new version exists, the **Có bản mới** box asks *"Cập nhật ngay? (Yes = tải và thay bản cũ · No = mở tool bản đang dùng)"* (*Update now? Yes = download and replace the old one, No = open the version you have*). Click **Yes** to update. The updater downloads, replaces the file and reopens the tool.
+
+4. If there is no new version, or it cannot check because there is no Internet, the updater **opens the tool straight away** in the version you have.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+<Aside type="caution" title="Updating closes the tool">
+When the tool closes, **the automatic posting schedule stops too** until the tool opens again. Update when no post is about to be due. Firefox windows that are already open are separate processes and are not closed.
+</Aside>
+
+## Buttons and labels
+
+| Button / label | Where | What it does |
+| --- | --- | --- |
+| **⬆ Bản mới X** (green button) | Top bar | Only appears when a new version exists. Click to open Settings. |
+| <kbd>🔄 Kiểm tra bản mới</kbd> | **Cài đặt** → **Cập nhật & giấy phép** | Asks the server right now and shows the result. |
+| <kbd>🎉 Có bản mới X — Cập nhật</kbd> (gold button) | Same card | Asks for confirmation, then closes the tool and opens the updater. Only appears when a new version exists. |
+| **Đang dùng vX** (*In use vX*) | Same card | The running version. After a check it also shows *mới nhất trên máy chủ: vY (kiểm lúc giờ:phút)* (*latest on the server: vY, checked at time*). |
+| **v… · Firefox Portable** | Bottom of the left sidebar | The running version number. Include it when you ask for support. |
+
+## How the tool checks the file
+
+The updater does not replace the file the moment the download ends. It checks the **size** and the **check code** of the downloaded file, and keeps the old version until the new one is in place. If the connection drops halfway or the file is damaged, the version you were using stays intact.
+
+After updating, if one of the three folders `data`, `profile`, `extension` is missing next to the `.exe`, the updater logs the warning *"Thiếu N thư mục cần đặt CẠNH .exe"* with the folder names. See [Install the tool](/en/bat-dau/cai-dat/).
+
+## Errors while updating
+
+<Aside type="caution" title="Common messages">
+The updater's messages start with ❌ or ⚠️. When there is an error, the old version always stays intact and the tool reopens the version you have.
+</Aside>
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| Không thấy LVCAutoPostUpdate.exe cạnh tool — tải tay tại … | The updater file is missing (often deleted by antivirus). | Copy `LVCAutoPostUpdate.exe` back next to `LVC Auto Post.exe`, or download the new version from the address in the message. |
+| Không mở được bộ cập nhật: … | Windows or antivirus blocked opening the updater. | Allow the tool folder in your antivirus and try again. |
+| Chưa có bản mới — bấm “Kiểm tra bản mới” trước. | You clicked update before the tool had checked. | Click <kbd>🔄 Kiểm tra bản mới</kbd>, then update. |
+| Không kiểm tra được bản mới: … | No Internet, or the network blocks the release server. | Check the Internet, turn off VPN, try later. |
+| ❌ Không kết nối được GitHub: … / ❌ GitHub trả lỗi N khi hỏi bản mới nhất. | Same as above, shown in the updater window. | Try again in a few minutes. |
+| ⚠️ LVC Auto Post.exe ĐANG CHẠY. Hãy đóng tool rồi chạy lại bộ cập nhật. | The tool has not fully closed, so the file cannot be replaced. | Close the tool (check Task Manager), then run `LVCAutoPostUpdate.exe` again. |
+| ❌ Tải hỏng: … / ❌ Tải thiếu: … Mạng đứt giữa chừng — thử lại. | The connection dropped during the download. | Run the updater again. |
+| ❌ File tải về KHÔNG khớp mã kiểm tra — có thể hỏng hoặc bị can thiệp. Đã bỏ, KHÔNG thay bản đang dùng. | The downloaded file is not the original. | Try again. If it persists, tell [support](/en/ho-tro/lien-he/). |
+| Không thay được file: … | Windows will not let the file be written (locked). | Close the tool, briefly turn off antivirus, and update again. |
+| Không mở được cửa sổ cập nhật: … Cách khác: tải tay tại … | The computer cannot open the updater window. | Download the new version from the address in the message. |

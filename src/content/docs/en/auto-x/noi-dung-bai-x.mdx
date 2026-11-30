@@ -1,0 +1,91 @@
+---
+title: Video folder and X post content
+description: Choose the video folder, set titles for X posts (typed, from the file name, a .txt file or AI-written) and post single videos right away.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+At each time slot the tool takes the **oldest video in the folder** of the page and posts it to the account's X wall with a piece of text. This article explains how to choose the folder and how that text is produced. You can also pick a few single videos to post right away.
+
+<TutorialVideo id="auto-x-noi-dung" />
+
+Open the page's settings panel (click the page row in the table) and choose step **3. Nội dung** (*Content*). The **Cách thêm nội dung** (*How to add content*) box has two choices: **🎬 Đăng lẻ video** (*Post single videos*) and **📂 Quét thư mục video** (*Scan video folder*). The tool remembers your choice for next time.
+
+## Scan a video folder
+
+<Steps>
+
+1. In **Cách thêm nội dung** choose **📂 Quét thư mục video**.
+
+2. Click <kbd>📁 Chọn…</kbd> (*Choose*) next to **Thư mục video** (*Video folder*) and pick the folder with your videos. Click <kbd>📂 Mở</kbd> (*Open*) to open the folder for a quick look.
+
+3. Put videos in the folder. Each time slot the tool posts **one post**, taking the oldest file.
+
+4. (Optional) Type a shared title into **Tiêu đề video** (*Video title*), or tick **Lấy tên file làm tiêu đề** (*Use the file name as title*), see below.
+
+5. Click <kbd>💾 Lưu cấu hình</kbd> (*Save settings*). The bar at the bottom changes to **Mọi thay đổi đã được lưu.** (*All changes saved.*)
+
+</Steps>
+
+## Where the post text comes from
+
+| Source | How to use it |
+| --- | --- |
+| The **Tiêu đề video** box | One shared text for every video in the folder. Random choice is supported in the form `{a\|b}` (type a vertical bar between two options): the tool picks one of them each time. |
+| A `.txt` file with the video's name | For example `video1.mp4` and `video1.txt`. The contents of the `.txt` file are that post's text. A `.txt` file on its own is posted as a text-only post. |
+| **Lấy tên file làm tiêu đề** | If you do not enter a title, the video file name is used. |
+| **Tiêu đề từ tên file** (*Title from file name*) | Choose how the file name is handled: **Giữ nguyên tên file** (keep it), **🧹 Làm sạch tên file** (clean it: removes underscores, `[1080p]`, `#tag`, numbers...) or **✨ AI viết lại tiêu đề hay** (AI rewrites a nice title). |
+
+If the shared **Tiêu đề video** box has text, the tool uses it and **ignores** the file name. To use **Tiêu đề từ tên file**, clear the shared box.
+
+### Let AI rewrite the title
+
+<Steps>
+
+1. In **Tiêu đề từ tên file** choose **✨ AI viết lại tiêu đề hay**.
+
+2. In **AI dùng** (*AI to use*) choose **🔑 Gemini API key (nhiều key, tự xoay model)** (several keys, models rotate automatically) or **🍪 Gemini Cookie (tài khoản Google)**. With an API key, paste the key into the **🔑 API key Gemini** box (one key per line) and click <kbd>💾 Lưu key</kbd> (*Save key*). With Gemini Cookie, see [Connect Gemini Cookie](/en/tro-ly-ai/ket-noi-gemini-cookie/).
+
+3. Choose the **Ngôn ngữ tiêu đề** (*Title language*). To add instructions (for example a funny tone, hashtags at the end) type them into **Yêu cầu thêm cho AI** (*Extra request for AI*).
+
+4. Click <kbd>👁 Xem thử</kbd> (*Preview*). The tool shows the **Video kế tiếp** (*Next video*) and the title it would post; you can preview without saving the settings first.
+
+</Steps>
+
+If the AI fails or runs out of quota, the tool falls back to the cleaned file name and the post still goes out.
+
+## Post a few single videos
+
+<Steps>
+
+1. In **Cách thêm nội dung** choose **🎬 Đăng lẻ video**.
+
+2. Click <kbd>📁 Chọn video...</kbd> (*Choose videos*) and pick one or more files. The button shows how many videos are chosen. Click <kbd>✕ Bỏ chọn</kbd> (*Clear selection*) if you picked wrongly.
+
+3. Type the text into the title box. Leave it empty to use the shared title or the file name.
+
+4. Choose one of two buttons:
+   - <kbd>⚡ Đăng ngay 1 video</kbd> (*Post 1 video now*): posts the first video with the page's account, and the post goes **live immediately**.
+   - <kbd>➕ Đưa vào lịch hẹn giờ</kbd> (*Add to the schedule*): copies the video and title into the page's folder so the tool posts it at the next slot. If the page has no folder yet, the tool creates a private one for it.
+
+</Steps>
+
+## Other options
+
+| Field | What it does |
+| --- | --- |
+| **Video dài hơn ... giây thì bỏ qua** (*Skip videos longer than ... seconds*) | Skips overly long videos. **0** means the platform's own limit; the box also shows the value currently in effect. |
+| **Đăng xong xoá video** (*Delete video after posting*) | Deletes the file from the folder after posting. Only turn it on when you have a copy. |
+| **Kiểu bài** (*Post type*) | Read only: auto-detects each file as video, image or `.txt` text. |
+
+<Aside type="caution">
+Common messages:
+- **thư mục video (chưa chọn hoặc không tồn tại)** (video folder not chosen or missing) or **thư mục không có video/bài nào sẵn sàng.** (the folder has no ready video or post) Choose the folder again or add videos.
+- **Chưa chọn video — bấm "📁 Chọn video..." trước.** (no video chosen yet) You clicked post without picking files.
+- **Không tìm thấy file: ...** (file not found) The file was moved or deleted.
+- **X KHÔNG NHẬN VIDEO: ...** (X does not accept the video) X rejected it, usually because of H.265/HEVC encoding; H.264 and AAC are needed. That video is added to the skip list, so export it again.
+- **Bài trống: không có chữ lẫn media.** (empty post: no text and no media)
+- **không tải lên được phần trăm nào — chờ 30 phút nút Post vẫn chưa bật** (no upload progress, the Post button stayed off for 30 minutes) Weak network or a very heavy video. Videos of 80 MB or more get a warning in the log.
+- **(page name) đang đăng bài — chờ xong rồi thử lại.** (the page is posting, wait and retry) The page is busy, wait for the current post to finish.
+</Aside>

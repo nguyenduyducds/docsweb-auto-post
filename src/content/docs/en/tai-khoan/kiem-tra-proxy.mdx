@@ -1,0 +1,81 @@
+---
+title: Checking proxies
+description: See every assigned proxy in one table, check whether proxies are alive or dead, and get a warning when several accounts share an IP range.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+An expired proxy is a very common reason an account will not open. The **🛡 Kiểm tra Proxy** (*Proxy check*) sub-tab gathers every assigned proxy into one table so you can check them all and weed out the broken ones.
+
+{/* ANH:BEGIN */}
+![The Kiểm tra Proxy (Proxy check) sub-tab: the proxy list and each proxy status](../../../../assets/shots/tk-tab-kiem-tra-proxy.png)
+{/* ANH:END */}
+
+## Step by step
+
+<Steps>
+
+1. On the **📋 Quản lý acc** tab, click the sub-tab **🛡 Kiểm tra Proxy**. The table lists each account that has a proxy as one row. Accounts without a proxy do not appear here.
+
+2. (Optional) Narrow the list: choose **Mọi trạng thái** (*Any status*), **Sống** (*Alive*), **Chết** (*Dead*) or **Chưa kiểm** (*Unchecked*) in the drop-down, or type in the **Tìm host, user, IP ra, UID…** (*Search host, user, outgoing IP, UID*) box.
+
+3. Click <kbd>⟳ Kiểm N proxy đang hiện</kbd> (*Check the N proxies shown*). N is the number of rows shown, so while filtering only those rows are checked. To check a single proxy, click the <kbd>Kiểm</kbd> (*Check*) button at the end of its row.
+
+4. Wait for the **Check proxy** job to finish (see [The job bar](/en/tai-khoan/tac-vu/)). Each row's **Trạng thái** changes to **● Sống** (green) or **● Chết** (red), and **Kiểm lúc** (*Checked at*) shows the time just checked.
+
+</Steps>
+
+The hint line above the table reads *"Kết quả Sống / Chết lưu vào acc · cảnh báo nhiều acc chung dải IP"* (Alive / dead results are saved on the account · warning when several accounts share an IP range). In other words the result is remembered on each account (it also shows in the **Proxy** column of the main account table as a green or red dot).
+
+## The columns
+
+| Column | What it shows |
+| --- | --- |
+| **Loại** (*Type*) | The proxy kind: **HTTP**, **HTTPS**, **SOCKS5**, **SOCKS4**. |
+| **Host:Port** | The proxy address and port. |
+| **User** | The proxy username, **—** if the proxy needs none. |
+| **Trạng thái** (*Status*) | **● Sống**, **● Chết**, **● Chưa kiểm**. |
+| **IP ra** (*Outgoing IP*) | The IP the account uses to go online. If not detected yet, the proxy address is shown. |
+| **Nước · Múi giờ** (*Country · Time zone*) | Country code and time zone detected from the proxy. **—** if not detected (see [User Agent, time zone](/en/tai-khoan/user-agent/)). |
+| **Độ trễ** (*Latency*) | Response time, **—** if none yet. |
+| **Gắn với Profile** (*Attached to profile*) | The account using this proxy. |
+| **Kiểm lúc** | The latest check. |
+| **Thao tác** (*Actions*) | The <kbd>Kiểm</kbd> button for just that row. |
+
+You can also check proxies in the main account table: tick accounts and click <kbd>🔍 Check ▾</kbd> then **Check proxy**, or right-click, **🔍 Check**, **Check proxy**. The result is also written to the **Proxy** column.
+
+## The result of one check
+
+The tool tries to reach the internet through the proxy and reports the **IP ra ngoài** (outgoing IP) and the time. Accounts are checked one after another, with no browser.
+
+- **Sống**: the proxy reaches the internet. If the account had a **🌐 Lỗi proxy** label before, that label goes away by itself.
+- **Chết**: the account's **Trạng thái** column says **🌐 Lỗi proxy**, with the reason in the job's **Kết quả** table.
+
+Common reasons in the **Kết quả** table:
+
+| What the tool says | Meaning |
+| --- | --- |
+| **chưa gán proxy** (*no proxy assigned*) | That account has no proxy, so there is nothing to check. |
+| **Proxy từ chối user/pass (407)** | Wrong proxy username or password, or the proxy expired. |
+| **Không kết nối được tới …** (*Cannot connect to …*) | The proxy is dead or the address or port is wrong. |
+| **Proxy nhận user/pass OK nhưng không mở được …** | The proxy logs in but does not reach the internet. |
+| **Proxy trả về: …** (*The proxy returned: …*) | The proxy returned an unusual code. Retry or change the proxy. |
+
+If you select accounts that have no proxy and run the check, the tool says *"Các acc đã chọn chưa gán proxy."* (The selected accounts have no proxy assigned.)
+
+## Warning: many accounts in the same IP range
+
+After the check, if several accounts go online with the **same IP** (or the same IPv6 /64 range), the tool opens the **Kết quả test proxy** (*Proxy test result*) window with text like:
+
+> ⚠ CẢNH BÁO: nhiều acc dùng chung dải IP → Google dễ bắt CAPTCHA: …
+> → Nên cho mỗi acc một dải IP khác nhau (đổi proxy/IP).
+
+(Warning: many accounts share an IP range, so Google easily shows a CAPTCHA. Give each account a different IP range, changing proxy or IP.) The list of accounts sharing an IP follows right below. Change the proxy of those accounts, see [Assigning and changing proxies](/en/tai-khoan/proxy/).
+
+<Aside type="caution">
+A proxy showing **Sống** only proves it reaches the internet. It does not mean Facebook will accept that IP. An account can still be thrown back to the login page if the IP is flagged or too far from where the cookie was taken.
+</Aside>
+
+<Aside type="tip">
+Before every **▶ Mở**, the tool also quickly tests the account's proxy by itself. Bulk checking here lets you spot expired proxies early, before you run any posting.
+</Aside>

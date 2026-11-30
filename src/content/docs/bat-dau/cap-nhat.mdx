@@ -1,0 +1,112 @@
+---
+title: Cập nhật tool
+description: Tool tự báo khi có bản mới, cập nhật bằng một cú bấm, hoặc dùng bộ cập nhật khi tool bị hỏng. Dữ liệu acc và profile không bị mất.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Bản mới của LVC Auto Post được tải về qua file nhỏ `LVCAutoPostUpdate.exe` nằm cạnh tool. Cập nhật chỉ **thay file chương trình**, không đụng tới acc, profile, cookie, lịch đăng hay đăng nhập của bạn.
+
+<TutorialVideo id="bat-dau-cap-nhat" />
+
+## Làm từng bước
+
+<Tabs>
+<TabItem label="Tool tự báo (thường dùng)">
+
+Khoảng vài giây sau khi cửa sổ chính mở, tool tự hỏi máy chủ xem có bản mới không. Không có bản mới, hoặc không có mạng, thì tool im lặng.
+
+<Steps>
+
+1. Khi có bản mới, nút xanh **⬆ Bản mới X** hiện ở thanh trên cùng, cạnh tên trang (X là số phiên bản). Nhật ký cũng ghi dòng *"Có bản mới X (đang dùng Y) — vào Cài đặt để cập nhật"*.
+
+2. Bấm nút xanh đó. Tool mở trang **Cài đặt**. Ở menu bên trái trang này, chọn **⬆ Cập nhật & giấy phép**. Thẻ **⬆ Cập nhật tool** ghi **● Có bản mới X** và liệt kê vài dòng **có gì mới**.
+
+3. Bấm nút vàng <kbd>🎉 Có bản mới X — Cập nhật</kbd>.
+
+4. Hộp xác nhận hiện ra, ghi *"Tool sẽ ĐÓNG LẠI để bộ cập nhật thay file (Windows không cho ghi đè file đang chạy). Tiếp tục?"* Bấm <kbd>Đồng ý</kbd>.
+
+5. Tool tự đóng. Cửa sổ **Cập nhật Lvc Auto Post** hiện ra, ghi **Đang tải bản X...** kèm phần trăm và số MB đã tải.
+
+6. Tải xong, bộ cập nhật kiểm tra file, thay bản cũ rồi **tự mở lại tool** bản mới. Nhìn cuối thanh bên trái thấy số phiên bản đã đổi là xong.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Bấm kiểm tra bằng tay">
+
+Dùng khi bạn muốn kiểm tra ngay, không chờ tool tự báo.
+
+<Steps>
+
+1. Bấm **⚙ Cài đặt** ở thanh bên trái, rồi chọn **Cập nhật & giấy phép**.
+
+2. Ở thẻ **⬆ Cập nhật tool**, bấm <kbd>🔄 Kiểm tra bản mới</kbd>. Nút đổi thành **Đang kiểm tra…** trong lúc chờ.
+
+3. Kết quả hiện thành thông báo nổi ở giữa phía trên cửa sổ:
+   - *"Đang dùng bản mới nhất (X)."* và dòng **● Bản mới nhất**: không cần làm gì.
+   - *"Có bản mới X (đang dùng Y)."*: bấm <kbd>🎉 Có bản mới X — Cập nhật</kbd> rồi làm tiếp từ bước 4 của tab bên.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Khi tool bị hỏng, không mở được">
+
+Dùng khi tool không mở lên được. Bộ cập nhật là file riêng, chạy được ngay cả lúc tool hỏng.
+
+<Steps>
+
+1. Mở thư mục tool, nhấp đúp `LVCAutoPostUpdate.exe`.
+
+2. Cửa sổ **Cập nhật Lvc Auto Post** ghi **Đang kiểm tra bản mới...**
+
+3. Có bản mới: hộp **Có bản mới** hỏi *"Cập nhật ngay? (Yes = tải và thay bản cũ · No = mở tool bản đang dùng)"*. Bấm **Yes** để cập nhật. Bộ cập nhật tải, thay file rồi mở lại tool.
+
+4. Không có bản mới, hoặc không kiểm tra được vì mất mạng: bộ cập nhật **mở thẳng tool** bản đang dùng.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+<Aside type="caution" title="Cập nhật sẽ đóng tool">
+Tool đóng lại thì **lịch tự đăng cũng dừng** cho tới khi tool mở lại. Hãy cập nhật vào lúc không có bài sắp đến giờ đăng. Các cửa sổ Firefox đang mở là tiến trình riêng nên không bị đóng theo.
+</Aside>
+
+## Nút và thông báo
+
+| Nút / nhãn | Ở đâu | Làm gì |
+| --- | --- | --- |
+| **⬆ Bản mới X** (nút xanh) | Thanh trên cùng | Chỉ hiện khi có bản mới. Bấm để mở **Cài đặt**. |
+| <kbd>🔄 Kiểm tra bản mới</kbd> | **Cài đặt** → **Cập nhật & giấy phép** | Hỏi máy chủ ngay và hiện kết quả. |
+| <kbd>🎉 Có bản mới X — Cập nhật</kbd> (nút vàng) | Cùng thẻ | Hỏi xác nhận, rồi đóng tool và mở bộ cập nhật. Chỉ hiện khi có bản mới. |
+| **Đang dùng vX** | Cùng thẻ | Số bản đang chạy. Sau khi kiểm có thêm *mới nhất trên máy chủ: vY (kiểm lúc giờ:phút)*. |
+| **v… · Firefox Portable** | Cuối thanh bên trái | Số phiên bản đang chạy. Gửi kèm số này khi nhờ hỗ trợ. |
+
+## Tool kiểm tra file thế nào
+
+Bộ cập nhật không thay file ngay khi tải xong. Nó kiểm tra **dung lượng** và **mã kiểm tra** của file vừa tải, giữ bản cũ cho tới khi bản mới đã vào đúng chỗ. Mạng đứt giữa chừng hoặc file hỏng thì bản đang dùng vẫn nguyên.
+
+Sau khi cập nhật, nếu thiếu một trong ba thư mục `data`, `profile`, `extension` cạnh file `.exe`, bộ cập nhật ghi cảnh báo *"Thiếu N thư mục cần đặt CẠNH .exe"* kèm tên thư mục. Xem [Cài đặt tool](/bat-dau/cai-dat/).
+
+## Lỗi khi cập nhật
+
+<Aside type="caution" title="Các thông báo thường gặp">
+Thông báo của bộ cập nhật có dấu ❌ hoặc ⚠️ ở đầu dòng. Bản cũ luôn còn nguyên khi có lỗi, và tool sẽ mở lại bản đang dùng.
+</Aside>
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Không thấy LVCAutoPostUpdate.exe cạnh tool — tải tay tại … | Thiếu file bộ cập nhật (hay bị phần mềm diệt virus xoá). | Chép lại `LVCAutoPostUpdate.exe` vào cạnh `LVC Auto Post.exe`, hoặc tải bản mới theo địa chỉ trong thông báo. |
+| Không mở được bộ cập nhật: … | Windows hoặc phần mềm diệt virus chặn mở bộ cập nhật. | Cho phép thư mục tool trong phần mềm diệt virus rồi thử lại. |
+| Chưa có bản mới — bấm “Kiểm tra bản mới” trước. | Bấm cập nhật khi tool chưa kiểm tra. | Bấm <kbd>🔄 Kiểm tra bản mới</kbd> rồi cập nhật. |
+| Không kiểm tra được bản mới: … | Mất mạng, hoặc mạng chặn máy chủ phát hành. | Kiểm tra Internet, tắt VPN, thử lại sau. |
+| ❌ Không kết nối được GitHub: … / ❌ GitHub trả lỗi N khi hỏi bản mới nhất. | Giống trên, nhưng hiện ở cửa sổ bộ cập nhật. | Thử lại sau ít phút. |
+| ⚠️ LVC Auto Post.exe ĐANG CHẠY. Hãy đóng tool rồi chạy lại bộ cập nhật. | Tool chưa đóng hẳn nên không thay được file. | Đóng tool (kiểm tra Task Manager), rồi chạy lại `LVCAutoPostUpdate.exe`. |
+| ❌ Tải hỏng: … / ❌ Tải thiếu: … Mạng đứt giữa chừng — thử lại. | Mạng đứt khi đang tải. | Chạy lại bộ cập nhật. |
+| ❌ File tải về KHÔNG khớp mã kiểm tra — có thể hỏng hoặc bị can thiệp. Đã bỏ, KHÔNG thay bản đang dùng. | File tải về không đúng bản gốc. | Thử lại. Vẫn lỗi thì báo [bên hỗ trợ](/ho-tro/lien-he/). |
+| Không thay được file: … | Windows không cho ghi file (đang khoá). | Đóng tool, tắt thử phần mềm diệt virus, rồi cập nhật lại. |
+| Không mở được cửa sổ cập nhật: … Cách khác: tải tay tại … | Máy không mở được cửa sổ bộ cập nhật. | Tải bản mới theo địa chỉ trong thông báo. |
+
+{/* CẦN XÁC NHẬN: khách có được chép đè cả bộ tool mới khi tự cập nhật lỗi nhiều lần không, và đường tải tay chính thức nên ghi ở đâu. */}

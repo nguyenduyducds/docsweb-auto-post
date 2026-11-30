@@ -1,0 +1,109 @@
+---
+title: Cài đặt tool
+description: Giải nén bộ tool, hiểu các file và thư mục đi kèm, mở LVC Auto Post lần đầu và để tool tự cài Firefox Portable mẫu.
+---
+
+import { Steps, Aside, FileTree } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+LVC Auto Post **không cần cài vào Windows**. Bạn giải nén bộ tool ra một thư mục rồi nhấp đúp file `LVC Auto Post.exe` là dùng được.
+
+<TutorialVideo id="bat-dau-cai-dat" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Tải file bộ tool do LVC Media gửi cho bạn.
+
+2. Chuột phải file vừa tải, chọn giải nén **cả thư mục** ra một chỗ cố định, ví dụ `D:\LVC_Auto_Post`. Nếu phần mềm giải nén hỏi mật khẩu, nhập mật khẩu LVC Media đã gửi riêng cho bạn.
+
+3. Mở thư mục vừa giải nén. Kiểm tra `LVC Auto Post.exe`, `LVCAutoPostUpdate.exe` và ba thư mục `data`, `profile`, `extension` nằm **cùng một chỗ**.
+
+4. Nhấp đúp `LVC Auto Post.exe`.
+
+5. Cửa sổ **Lvc Auto Post** hiện ra với dòng **Bước 1/2 · Cổng đăng nhập bản quyền**. Thấy cửa sổ này là tool đã chạy được. Đăng nhập theo bài [Đăng nhập bản quyền](/bat-dau/dang-nhap/).
+
+6. Muốn mở nhanh lần sau, chuột phải `LVC Auto Post.exe` → *Send to* → *Desktop (create shortcut)*.
+
+</Steps>
+
+{/* CẦN XÁC NHẬN: tên file và định dạng gói khách tải về (.rar hay .zip), cách khách nhận link tải. */}
+
+<Aside type="caution" title="Đừng chạy thẳng trong file nén, đừng tách riêng file .exe">
+Không mở `LVC Auto Post.exe` từ bên trong cửa sổ phần mềm giải nén, và không chép riêng file `.exe` ra chỗ khác. Tool tìm các thư mục `data`, `profile`, `extension` **cạnh** file `.exe`. Chạy từ chỗ khác là thiếu hết dữ liệu và Firefox.
+</Aside>
+
+## Trong thư mục có gì
+
+<FileTree>
+- LVC_Auto_Post
+  - LVC Auto Post.exe chương trình chính
+  - LVCAutoPostUpdate.exe bộ cập nhật
+  - phien_ban.txt số bản đang cài (tool tự ghi)
+  - data/ danh sách acc, cookie, cài đặt
+  - profile/ mỗi acc một thư mục Firefox riêng
+  - extension/ bộ cài Firefox Portable và tiện ích
+</FileTree>
+
+| File / thư mục | Làm gì | Lưu ý |
+| --- | --- | --- |
+| `LVC Auto Post.exe` | Chương trình chính. Nhấp đúp để mở. | Đừng chép riêng ra chỗ khác. Ghim lên thanh tác vụ hay tạo lối tắt thì được. |
+| `LVCAutoPostUpdate.exe` | Bộ cập nhật. Tải bản mới và thay file chương trình. | Thiếu file này thì nút Cập nhật chỉ báo địa chỉ tải tay. Xem [Cập nhật tool](/bat-dau/cap-nhat/). |
+| `data\` | Danh sách acc, cookie, mật khẩu, lịch đăng và cài đặt của tool. | **Không chia sẻ.** Chứa thông tin nhạy cảm dạng chưa mã hoá. Nên sao lưu thư mục này định kỳ. |
+| `profile\` | Thư mục Firefox riêng của từng acc, đặt tên theo ID acc. Acc X.com dùng thư mục riêng tên `profile_x`. | Mất thư mục này là mất phiên đăng nhập Facebook của các acc. Đổi chỗ lưu được trong [Trình duyệt & profile](/cai-dat/trinh-duyet-profile/). |
+| `extension\` | Bộ cài Firefox Portable và tiện ích đi kèm. Tool cài Firefox mẫu vào thư mục `FirefoxPortable` bên trong. | Đừng xoá. |
+
+<Aside type="note" title="Vì sao ba thư mục phải nằm cạnh file .exe">
+Ba thư mục này **không nằm trong file `.exe`** và **không được cập nhật tự động**. Khi cập nhật, bộ cập nhật chỉ thay file chương trình. Nếu thiếu một trong ba, bộ cập nhật báo *"Thiếu N thư mục cần đặt CẠNH .exe"* kèm lý do: `data` thiếu thì hỏng danh sách acc, cookie, cài đặt; `profile` thiếu thì hỏng profile Firefox từng acc; `extension` thiếu thì hỏng bộ cài Firefox Portable và tiện ích.
+</Aside>
+
+## Máy cần có
+
+| Yêu cầu | Vì sao cần |
+| --- | --- |
+| **Windows** | Tool chỉ chạy trên Windows. |
+| **Mạng Internet** | Mỗi lần mở, tool đăng nhập và kiểm tra bản quyền với máy chủ LVC. Xem [Đăng nhập bản quyền](/bat-dau/dang-nhap/). |
+| **Ổ đĩa còn trống** | Firefox mẫu cài một lần (khoảng 180 MB), mỗi acc thêm một thư mục profile. |
+
+{/* CẦN XÁC NHẬN: phiên bản Windows tối thiểu (10/11, 64-bit) và yêu cầu Microsoft Edge WebView2 để hiện giao diện. */}
+
+## Lần đầu: tool tự cài Firefox mẫu
+
+Tool dùng **Firefox Portable** cho từng acc. Lần đầu bạn tạo profile (nút **Tạo profile** ở thanh bên trái), nếu chưa có thư mục mẫu thì tool tự làm một lần:
+
+- Dòng trạng thái ghi *"Chưa có thư mục mẫu Firefox — đang tự cài Firefox từ bộ cài đi kèm (làm 1 lần, dùng chung cho mọi acc)…"*.
+- Tool cài Firefox từ file bộ cài nằm trong `extension\`. Cửa sổ cài đặt được đẩy ra ngoài màn hình nên bạn không phải bấm gì.
+- Xong, các acc sau chỉ nhân bản từ bản mẫu, mất vài giây mỗi acc.
+
+Dấu hiệu đã xong: mở **Cài đặt** → **Trình duyệt & profile**, thấy dòng xanh **● Đang dùng thư mục mẫu Firefox**.
+
+<Aside type="caution" title="Lỗi khi cài Firefox mẫu">
+Nếu thấy *"Cài xong nhưng không thấy FirefoxPortable.exe trong thư mục mẫu."* hoặc *"Installer báo lỗi: …"*: tắt phần mềm diệt virus tạm thời hoặc cho phép thư mục tool, đóng mọi cửa sổ cài đặt Firefox đang treo, rồi tạo profile lại. Thiếu hẳn file bộ cài trong `extension\` thì tool báo lỗi rõ ràng khi tạo profile; chép lại thư mục `extension` từ bộ tool gốc.
+</Aside>
+
+## Mở hai bản tool cùng lúc
+
+Mỗi máy chỉ mở được **một** cửa sổ LVC Auto Post. Mở lần nữa, tool đưa cửa sổ đang chạy lên trước rồi thoát. Nếu không tìm thấy cửa sổ, hộp thoại hiện *"Lvc Auto Post đang chạy rồi — mỗi máy chỉ mở được MỘT cửa sổ tool. Nếu không thấy cửa sổ, chờ vài giây rồi mở lại."*
+
+<Aside type="tip">
+Không thấy cửa sổ nào mà vẫn bị báo đang chạy: mở **Task Manager** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>), tìm **Lvc Auto Post**, chọn **End task**, rồi mở lại.
+</Aside>
+
+## Chuyển tool sang máy khác
+
+Đăng nhập và key được lưu **ngoài thư mục tool** (trong hồ sơ người dùng Windows) và mã hoá theo máy, nên chép thư mục sang máy mới là phải đăng nhập và kích hoạt key lại. Muốn mang cả acc, profile, lịch đăng sang máy mới, dùng [Chuyển máy: xuất và nhập gói](/cai-dat/chuyen-may/).
+
+## Gỡ tool khỏi máy
+
+Tool không cài vào Windows nên không có mục gỡ trong Control Panel.
+
+<Steps>
+
+1. Vào **Cài đặt** → **Windows & tắt máy**, **tắt** công tắc **Mở cùng Windows** (tool đang tự mở cùng Windows theo mặc định).
+
+2. Bấm **↪ Đăng xuất** để xoá tài khoản và key đã lưu, rồi đóng tool.
+
+3. Sao lưu thư mục `data\` và `profile\` nếu còn cần, rồi xoá cả thư mục tool.
+
+</Steps>

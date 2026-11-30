@@ -1,0 +1,93 @@
+---
+title: Gán và đổi proxy
+description: Cách gõ proxy đúng dạng, gán proxy cho một hay nhiều acc, xoá proxy và xử lý khi acc đang mở.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Proxy là "địa chỉ mạng" riêng của mỗi acc. Mỗi acc đi qua một proxy khác nhau thì Facebook thấy các acc đến từ những nơi khác nhau, an toàn hơn nhiều so với để tất cả dùng chung mạng của máy. Để trống ô proxy là acc đi thẳng bằng mạng của máy.
+
+
+{/* ANH:BEGIN */}
+![Hộp Gán proxy hàng loạt](../../../assets/shots/tk-doi-proxy.png)
+{/* ANH:END */}
+
+## Các dạng proxy được nhận
+
+Mỗi proxy một dòng. Tool nhận các dạng sau (thay bằng proxy của bạn):
+
+```text
+1.2.3.4:8080
+1.2.3.4:8080:user:pass
+user:pass@1.2.3.4:8080
+http://user:pass@1.2.3.4:8080
+socks5://user:pass@1.2.3.4:1080
+```
+
+- Không ghi tiền tố thì tool coi là **HTTP**. Các tiền tố nhận được: `http://`, `https://`, `socks5://`, `socks5h://`, `socks4://`.
+- Địa chỉ IPv6 phải viết trong ngoặc vuông: `[2401:db8::1]:8080` hoặc `[2401:db8::1]:8080:user:pass`.
+- Dạng `ip:cổng:user:pass` (bốn phần) là dạng nhà cung cấp proxy thường đưa.
+
+## Gán hoặc đổi proxy cho một acc
+
+<Steps>
+
+1. Tích **một** acc, bấm <kbd>🌐 Đổi proxy</kbd> ở hàng nút thứ hai (hoặc chuột phải, **🌐 Đổi proxy...**, hoặc **✏️ Sửa**, **Sửa proxy...**).
+
+2. Hộp **Đổi proxy - UID** hiện ra, dòng **Proxy hiện tại:** cho biết proxy đang dùng hoặc **không có**. Gõ proxy mới vào ô **Proxy mới**.
+
+3. Bấm <kbd>Kiểm tra</kbd> để thử trước. Chờ dòng chữ **IP ra ngoài: …** màu xanh. Chữ đỏ nghĩa là proxy hỏng.
+
+4. Bấm <kbd>Lưu</kbd>. Hộp đóng lại. Tool áp proxy vào profile và **dò lại múi giờ, ngôn ngữ** theo proxy mới.
+
+</Steps>
+
+Muốn **bỏ proxy**: xoá trống ô rồi bấm **Lưu**. Tool hỏi *"Xoá proxy khỏi N acc đã chọn (K acc đang có proxy)?"* Bấm **Đồng ý**.
+
+Nếu acc đang mở, hộp ghi *"Trình duyệt đang mở — proxy mới áp dụng ngay nếu được, không thì tool hỏi mở lại."* (xem phần **Acc đang mở** bên dưới).
+
+## Gán proxy cho nhiều acc cùng lúc
+
+<Steps>
+
+1. Tích nhiều acc, bấm <kbd>🌐 Đổi proxy</kbd>. Hộp **Gán proxy hàng loạt** hiện ra với lời nhắc:
+   - **Nhập 1 dòng:** tất cả acc dùng chung proxy đó.
+   - **Nhập nhiều dòng:** gán lần lượt theo thứ tự acc trong bảng.
+   - **Để trống:** xoá proxy khỏi các acc đã chọn.
+
+2. Dán danh sách proxy, mỗi dòng một proxy, vào ô lớn của hộp. Dòng đầu cho acc đầu tiên, dòng hai cho acc thứ hai, cứ thế.
+
+3. Bấm <kbd>Áp dụng</kbd>. Chờ tác vụ **Đổi proxy** xong (xem [Thanh tác vụ](/tai-khoan/tac-vu/)). Cột **Proxy** hiện proxy mới ngay khi bước gán xong, việc dò múi giờ làm sau, song song.
+
+</Steps>
+
+Số proxy khác số acc (và không phải 1 dòng) thì tool hỏi: *"Có N proxy cho M acc. Proxy sẽ được dùng lặp vòng. Tiếp tục?"* Ví dụ 3 proxy cho 5 acc thì acc thứ 4 dùng lại proxy thứ nhất, acc thứ 5 dùng lại proxy thứ hai.
+
+<Aside type="caution" title="Một proxy cho nhiều acc">
+Nhập đúng **một dòng** thì **mọi** acc đã chọn dùng chung proxy đó. Chia chung một IP cho nhiều acc dễ bị Facebook gộp lại. Nên mỗi acc một proxy riêng.
+</Aside>
+
+## Acc đang mở
+
+Firefox chỉ đọc cấu hình proxy **lúc khởi động**, nên acc đang mở phải mở lại mới ăn proxy mới. Sau khi đổi, nếu có acc đang mở, tool hỏi: *"N acc đang mở. Firefox chỉ đọc cấu hình proxy lúc khởi động nên phải mở lại mới ăn proxy mới: … Khởi động lại ngay?"* Bấm **Đồng ý** để tool đóng rồi mở lại các acc đó, hoặc bỏ qua rồi tự bấm **■ Đóng** và **▶ Mở** sau.
+
+Nếu không dò được múi giờ cho vài acc, hộp **Khớp theo proxy** liệt kê acc đó kèm lý do và ghi *"Múi giờ và ngôn ngữ vẫn giữ như cũ."* Proxy vẫn đã được đổi.
+
+## Lỗi hay gặp
+
+<Aside type="caution">
+- **Dòng N: Sai định dạng proxy. Ví dụ: 1.2.3.4:8080:user:pass** Dòng thứ N sai dạng. Sửa rồi áp dụng lại. Nếu có dòng sai, **cả lần đổi không chạy**.
+- **Dòng N: Cổng proxy không hợp lệ: '…'** Phần cổng không phải là số.
+- **Chưa nhập proxy.** Bạn bấm **Kiểm tra** khi ô còn trống.
+- **IP ra ngoài** không hiện, thay vào đó là *"Proxy từ chối user/pass (407)…"*: tài khoản hoặc mật khẩu proxy sai, hoặc proxy hết hạn.
+- *"Không kết nối được tới … "*: proxy chết hoặc sai địa chỉ, cổng.
+- *"Proxy nhận user/pass OK nhưng không mở được …"*: proxy đăng nhập được nhưng không ra mạng.
+</Aside>
+
+<Aside type="tip">
+Gõ xong thì nhớ bấm **Kiểm tra** trước khi **Lưu**. Để kiểm nhanh nhiều proxy đã gán, dùng tab con **🛡 Kiểm tra Proxy**, xem [Kiểm tra proxy](/tai-khoan/kiem-tra-proxy/).
+</Aside>
+
+<Aside type="note">
+Khi bạn mở acc, tool luôn kiểm nhanh proxy trước. Proxy hỏng thì **không mở** và cột **Trạng thái** ghi **🌐 Lỗi proxy**, xem [Mở, đóng và xoá acc](/tai-khoan/mo-dong-xoa/). Bỏ tích **Hiện mật khẩu** ở hàng nút thứ hai nếu muốn che mật khẩu proxy trên bảng.
+</Aside>

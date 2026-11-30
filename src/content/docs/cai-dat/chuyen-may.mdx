@@ -1,0 +1,116 @@
+---
+title: "Chuyển máy: xuất và nhập gói"
+description: Gói acc, profile, trang tự động đăng và kho video của máy cũ thành một file .zip rồi gộp thêm vào máy mới mà không phải làm lại từ đầu.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Đổi máy tính mới không có nghĩa là phải tạo lại hàng trăm acc. Thẻ **📦 Chuyển máy** gói acc, profile và trang tự động đăng của máy hiện tại thành **một file `.zip`**, rồi **gộp thêm** vào máy khác. Acc trùng ID bị **ghi đè** bằng bản của máy cũ. Trang tự động đăng trùng thì bị **bỏ qua** (giữ trang của máy mới).
+
+<TutorialVideo id="cai-dat-chuyen-may" />
+
+<Aside type="danger" title="File gói chứa mật khẩu, 2FA, cookie">
+Gói xuất ra chứa mật khẩu, mã 2FA và cookie của acc. Giữ kín file này, chỉ chuyển bằng USB hoặc đường truyền riêng tư, **đừng** gửi qua kênh công khai. Dùng xong nên xoá.
+</Aside>
+
+## Chuẩn bị
+
+1. Cài tool trên máy mới theo bài [Cài đặt tool](/bat-dau/cai-dat/).
+2. Đăng nhập và kích hoạt key trên máy mới theo bài [Đăng nhập bản quyền](/bat-dau/dang-nhap/). Key được kiểm tra theo từng máy.
+3. Cập nhật máy mới lên phiên bản **bằng hoặc mới hơn** máy cũ. Gói tạo bằng bản tool mới hơn thì máy mới báo *"Gói được tạo bằng bản tool MỚI hơn — hãy cập nhật tool máy này."*
+
+## Làm từng bước: xuất gói ở máy cũ
+
+<Steps>
+
+1. Ở **máy cũ**, bấm **⚙ Cài đặt**, chọn nhóm **⬆ Cập nhật & giấy phép**, kéo xuống thẻ **📦 Chuyển máy**.
+
+2. Bấm <kbd>📤 Xuất gói (làm ở MÁY CŨ)</kbd>. Hộp **Xuất gói chuyển máy** hiện ra, ghi *"Đang đếm acc, trang, kho video…"* rồi liệt kê số lượng từng phần.
+
+3. Tích phần muốn mang sang (xem bảng bên dưới). Mặc định đã tích **Acc** và **Trang tự động**.
+
+4. Nếu bạn tích **Profile** mà có acc đang mở trình duyệt, một khung vàng hiện ra. Chọn **TẮT các trình duyệt đó rồi gói đủ** hoặc **Vẫn gói, bỏ profile các acc đang mở**.
+
+5. Bấm <kbd>📤 Chọn nơi lưu & xuất</kbd>. Hộp lưu file hiện ra với tên gợi ý dạng `LVC-chuyen-may-20260101-2130.zip`. Chọn chỗ lưu rồi bấm lưu.
+
+6. Thanh **📋 Nhật ký tác vụ** ở đáy cửa sổ hiện việc **Xuất gói chuyển máy**. Chờ dòng **Đã xuất gói: … (N MB)**. Đó là dấu hiệu đã xong.
+
+7. Chép file `.zip` sang máy mới.
+
+</Steps>
+
+### Các phần có thể gói
+
+| Phần | Gói gì | Mặc định · lưu ý |
+| --- | --- | --- |
+| **👤 Acc** | Cookie, mật khẩu, 2FA, proxy, nhóm của mọi acc. | Tích. |
+| **📄 Trang tự động** | Các trang fanpage, nhóm, X, YouTube, kèm lịch, tab, nhóm trang và sổ bài đã đăng. | Tích. |
+| **🦊 Profile** | Dữ liệu đăng nhập của từng profile (gói nhẹ, bỏ phần bộ nhớ đệm). Máy mới tự cài Firefox rồi đặt dữ liệu vào. | **Không tích**. Bỏ tích nếu bạn tự chép thư mục profile bằng tay. |
+| **🎬 Kho video** | Các thư mục video của các trang. | **Không tích**. Rất nặng, chỉ tích khi không tự chép video bằng tay. |
+
+Profile của acc **đang mở trình duyệt** không gói được vì dữ liệu đăng nhập đang ghi dở. Vì vậy hộp hỏi bạn tắt trình duyệt hay bỏ qua các acc đó. Thư mục video không còn tồn tại trên máy cũ sẽ được bỏ qua và báo bằng dòng vàng.
+
+## Làm từng bước: nhập gói ở máy mới
+
+<Steps>
+
+1. Ở **máy mới**, bấm **⚙ Cài đặt**, chọn nhóm **⬆ Cập nhật & giấy phép**, thẻ **📦 Chuyển máy**.
+
+2. Bấm <kbd>📥 Nhập gói — gộp thêm (làm ở MÁY MỚI)</kbd> rồi chọn file `.zip` đã chép sang.
+
+3. Hộp **Nhập gói chuyển máy — chọn phần cần lấy** hiện ra, dòng đầu ghi **Gói từ máy …** và thời điểm tạo. Tích phần muốn lấy. Phần nào gói không có thì mờ đi và ghi **— gói không có**.
+
+4. Nếu lấy **Kho video**, ở ô **Giải nén kho video vào:** bấm <kbd>Chọn…</kbd> chọn thư mục đủ chỗ trống. Mặc định là thư mục `Kho video chuyen may` trong thư mục tool.
+
+5. Đọc ô **xem trước**: số acc mới thêm, số acc trùng bị ghi đè, số trang thêm, số trang bị bỏ qua vì trùng.
+
+6. Kiểm tra phần **Thư mục video của các trang**. Mỗi dòng là một thư mục video cũ và ô thư mục tương ứng trên máy này, kèm trạng thái:
+   - **📦 giải nén từ gói**: sẽ lấy từ gói.
+   - **✅ có thư mục**: thư mục đã có trên máy này.
+   - **⚠ chưa có thư mục**: sửa ô hoặc bấm <kbd>Chọn…</kbd> để trỏ tới đúng thư mục video.
+
+7. Bấm <kbd>📥 Nhập vào máy này</kbd>. Thanh **📋 Nhật ký tác vụ** hiện việc **Nhập gói chuyển máy**.
+
+8. Xong, kết quả ghi dạng *"Acc thêm mới N · ghi đè N · profile N · trang thêm N"*. Mở **📋 Quản lý acc** và các trang **Auto đăng** để kiểm tra.
+
+</Steps>
+
+### Thay nhanh đường dẫn video
+
+Máy mới thường đặt video ở ổ hoặc thư mục khác. Ở dòng **Thay gốc: đường dẫn bắt đầu bằng … đổi thành …**, gõ phần đầu đường dẫn cũ vào ô thứ nhất và phần đầu đường dẫn mới vào ô thứ hai (hoặc bấm <kbd>Chọn…</kbd>), rồi bấm <kbd>Áp dụng</kbd>. Mọi thư mục video bắt đầu bằng phần cũ được đổi một lượt.
+
+<Aside type="caution" title="Trang nhập vào luôn TẮT tự động đăng">
+Để tránh hai máy cùng đăng một bài, mọi trang nhập sang đều bị **tắt** ô **Bật tự động đăng**. Hãy kiểm tra thư mục video, rồi tự bật lại trên máy mới. Đồng thời **tắt** các trang đó ở máy cũ.
+</Aside>
+
+<Aside type="note" title="Nhập gói là gộp thêm, không xoá">
+Tool không xoá acc hay trang nào sẵn có trên máy mới. Acc cùng ID thì lấy bản của máy cũ. Bỏ tích **Acc** thì không đụng tới acc nào của máy mới. Bỏ tích **Profile** thì giữ nguyên thư mục profile của máy mới.
+</Aside>
+
+## Các nút trong hộp nhập gói
+
+| Nút / ô | Làm gì |
+| --- | --- |
+| **👤 Acc (thêm mới + GHI ĐÈ acc trùng)** | Lấy acc từ gói. |
+| **📄 Trang tự động** | Lấy các trang tự động đăng. |
+| **🦊 Profile** | Lấy dữ liệu profile. |
+| **🎬 Kho video (dung lượng)** | Giải nén kho video vào thư mục bạn chọn. |
+| **Giải nén kho video vào:** | Thư mục đích cho kho video. |
+| <kbd>Áp dụng</kbd> | Đổi gốc đường dẫn video hàng loạt. |
+| <kbd>Huỷ</kbd> | Đóng hộp, chưa nhập gì. |
+| <kbd>📥 Nhập vào máy này</kbd> | Bắt đầu nhập. |
+
+## Lỗi hay gặp
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Chưa tích phần nào để gói. / Chưa tích phần nào để lấy. | Bạn bỏ tích hết các phần. | Tích ít nhất một phần. |
+| Chọn cách xử lý các acc đang mở trình duyệt. | Đã tích Profile, có acc đang mở, mà chưa chọn cách xử lý. | Chọn một trong hai lựa chọn trong khung vàng. |
+| Không mở được gói: … / File này không phải gói chuyển máy của Lvc Auto Post (thiếu manifest.json). | File chọn không đọc được hoặc không phải gói do tool xuất. | Chọn đúng file `.zip` do tool xuất, chép lại nếu file bị hỏng. |
+| Gói được tạo bằng bản tool MỚI hơn — hãy cập nhật tool máy này. | Máy cũ chạy bản mới hơn máy mới. | Cập nhật máy mới rồi thử lại. |
+| Chọn thư mục để giải nén kho video. | Đã tích Kho video nhưng ô thư mục trống. | Chọn thư mục đích. |
+| Ổ đĩa chỉ còn …, kho video cần …. Chọn ổ khác hoặc bỏ tích Kho video. | Ổ đích không đủ chỗ. | Chọn ổ khác, hoặc bỏ tích **Kho video** rồi tự chép video bằng tay. |
+| N acc sẽ bị GHI ĐÈ profile đang MỞ trình duyệt: … Tắt các trình duyệt đó rồi nhập? | Có acc trùng đang mở trình duyệt trên máy mới. | Bấm <kbd>Đồng ý</kbd> để tool tắt các trình duyệt đó rồi nhập, hoặc <kbd>Huỷ bỏ</kbd> để thôi. |
+| N acc sẽ bị ghi đè đang chạy tác vụ khác: … — đợi xong rồi nhập lại. | Các acc đó đang bận việc khác. | Chờ việc đang chạy xong rồi nhập lại. |
+| Chưa mở gói chuyển máy. | Hộp nhập mất kết nối với gói. | Đóng hộp, bấm lại <kbd>📥 Nhập gói</kbd> và chọn lại file. |

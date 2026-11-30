@@ -1,0 +1,94 @@
+---
+title: Auto post to a fanpage (Public)
+description: "Post videos to a fanpage on a schedule through Meta Business Suite: choose the fanpage, the video folder, post single videos, and delete videos after posting."
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+A **Công khai** (Public) page takes the **next video** from the folder at each time slot and posts it to the fanpage with your account. By default the tool opens **Meta Business Suite** with the account's profile, loads the video, fills in the text, clicks Post, then closes the browser.
+
+<TutorialVideo id="auto-dang-fanpage" />
+
+## Step by step
+
+<Steps>
+
+1. Go to **🎬 Auto đăng fanpage**. In the **Mặc định - Công khai** tab (or a Public tab you created) click <kbd>➕ Thêm fanpage</kbd>, type a name, click <kbd>Thêm</kbd>. The settings panel opens.
+
+2. Step **1. Tài khoản đăng** (Posting accounts): click <kbd>👤 Quản lý acc</kbd> → <kbd>➕ Thêm acc</kbd>, tick the accounts, click <kbd>Lưu danh sách acc</kbd>. Details in [Posting accounts & rotation](/en/auto-dang/acc-luan-phien/).
+
+3. Step **2. Nơi đăng: fanpage** (Where to post: fanpage): paste the **fanpage ID or link** into the **Đăng lên** (Post to) box, or click <kbd>📄 Fanpage của acc</kbd> (The account's fanpages) so the tool lists the fanpages the account manages, then click one in the **Fanpage của acc …** box.
+
+4. Click <kbd>🔍 Nhận diện</kbd> (Detect). Wait until the **Tên fanpage** (Fanpage name) box shows the real name and a green `→ fanpage name` line. The tool may swap the ID box for the number Business Suite uses, with the note `đã đổi sang ID mà Business Suite dùng` (changed to the ID Business Suite uses).
+
+5. Step **3. Nội dung** (Content): choose **Cách thêm nội dung** (How to add content) (table below) and fill in the video folder.
+
+6. Step **4. Lịch & tương tác**: choose the posting times. See [Time slots](/en/auto-dang/moc-gio/). Check that **Cách đăng** (How to post) is **Mở business.facebook.com** (Open business.facebook.com).
+
+7. Click <kbd>💾 Lưu cấu hình</kbd>, then <kbd>▶ Đăng thử 1 bài</kbd> to test. Success is the status **Đang đăng…** (Posting…) followed by a `ĐÃ ĐĂNG …` (POSTED) line in **5. Nhật ký** (Log).
+
+8. Click <kbd>▶ Bật tự động đăng</kbd>.
+
+</Steps>
+
+<Aside type="tip">
+To quickly open the fanpage or Business Suite with the page's account, use the <kbd>🔗 Fanpage</kbd> / <kbd>💼 Business</kbd> buttons right on the page's row, or <kbd>🔗 Mở fanpage</kbd> / <kbd>🌐 Mở Business</kbd> in step **2**. Enter the fanpage ID first; the account must have a profile.
+</Aside>
+
+## Two ways to add content
+
+The **Cách thêm nội dung** box in step **3** (the tool remembers your choice for next time):
+
+| Mode | Use it when | What to do |
+| --- | --- | --- |
+| **🎬 Đăng lẻ video** (Post single videos) | You want to post a few specific videos | Click <kbd>📁 Chọn video...</kbd> (Choose videos; several allowed), type a **title** if you like, then click <kbd>⚡ Đăng ngay 1 video</kbd> (post the first chosen video right now) or <kbd>➕ Đưa vào lịch hẹn giờ</kbd> (Add to the timed schedule; copies the video and title into the page's folder so the tool posts it at the next slot). **✕ Bỏ chọn** clears the selection. |
+| **📂 Quét thư mục video** (Scan a video folder) | You have a folder of videos and want the tool to take them at the set times | Fill **Thư mục video** (Video folder), or use <kbd>📁 Chọn…</kbd> (Browse) and <kbd>📂 Mở</kbd> (Open the folder). |
+
+If the page has no folder yet and you click **➕ Đưa vào lịch hẹn giờ**, the tool creates a private folder for the page and fills it into **Thư mục video**. If you chose videos but did not add them yet, **💾 Lưu cấu hình** also copies them into the folder.
+
+## Which video the tool takes
+
+- The tool only looks at files **directly inside the folder** (no subfolders) with the extensions `.mp4`, `.mov`, `.avi`, `.mkv`, `.flv`, `.wmv`, `.webm`, `.m4v`, `.mpg`, `.mpeg`.
+- The order is **by file name, like Windows Explorer** (`Tập 2` comes before `Tập 10`): the first video is taken, items already posted are skipped. To control the order, name the files `01`, `02`, `03`.
+- A video that is still being copied (its size is still growing) is skipped and the tool tries the next video.
+- An item that fails makes the tool move on to the next (up to 3 per slot). After an item posts, later slots start from that position, so failed items before it are skipped; when the end of the folder is reached the tool returns to the first item.
+- Items posted successfully are remembered so they are **never posted twice**, even if you turn off "delete video".
+
+<Aside type="note">
+The hint text and the **Kiểu bài** (Post type) line in the interface say "take the oldest video", but the tool actually orders by **file name** as above. The **Kiểu bài** line shows `Video (lấy video cũ nhất trong thư mục)`.
+</Aside>
+
+## The post text (title / caption)
+
+For a fanpage the tool picks the text in this order of priority:
+
+1. What you typed in the title box for a **single post** (Đăng lẻ).
+2. A `.txt` file with the **same name** as the video (for example `clip1.mp4` goes with `clip1.txt`).
+3. The page's shared **Tiêu đề video** (Video title) box.
+4. The video's **file name** (it can be cleaned up or rewritten by AI).
+
+For cleaning file names, asking AI to write the title and the **👁 Xem thử** (Preview) button, see [Titles & captions (with AI)](/en/auto-dang/tieu-de/).
+
+<Aside type="note">
+A file name that is too long makes Facebook lock the **Post** button. The tool automatically **shortens the file name** when the title exceeds what Facebook accepts (about 255 bytes; accented Vietnamese uses more bytes than plain letters) and writes the full original name into the companion `.txt` so the caption stays complete. The log shows `Tiêu đề … byte (Facebook chỉ nhận ~255 byte) — đã đổi tên video thành …` (Title … bytes, Facebook only takes about 255, video renamed to …).
+</Aside>
+
+## Options
+
+| Field / button | What it does |
+| --- | --- |
+| **Tiêu đề video** (Video title) | A shared title / text for videos without their own `.txt`. Supports spin templates `{a\|b}` (each post picks one option at random). Leave empty to use the file name. |
+| **Lấy tên file làm tiêu đề** (Use the file name as the title) | Tick to use the file name when there is no own title. |
+| **Video dài hơn … giây thì bỏ qua** (Skip videos longer than … seconds) | `0` means "per platform"; for Facebook it shows `không giới hạn` (no limit). Longer videos are skipped without opening a browser. |
+| **Đăng xong xoá video** (Delete video after posting) | In step **4**. On by default: after posting, the tool deletes the video and its `.txt` from the folder. Turn off to keep the files. |
+| **Cách đăng** (How to post) | **Mở business.facebook.com** (default, uses the account's profile) or **Graph API (cần token)** (needs a token): paste the **Token fanpage** (hidden field; leaving it empty keeps the old token, with the label `✔ đã có token`, token saved). |
+| **🤝 Tương tác trước khi đăng** | See [The control panel of one page](/en/auto-dang/bang-dieu-khien/). |
+
+<Aside type="caution">
+With **Đăng xong xoá video** on, every **⚡ Đăng ngay** / **▶ Đăng thử 1 bài** also deletes the file, and the confirmation box includes the line `Đăng xong sẽ XOÁ file khỏi thư mục.` (After posting, the file will be DELETED from the folder). It only deletes when the video is in the page's **Thư mục video**. Copy videos to a folder dedicated to the tool; never point it at a folder holding the only copy.
+</Aside>
+
+<Aside type="tip">
+To post at another country's hours and schedule posts in the future on Business Suite, use the **Đặt lịch** tab: [Scheduled fanpage posts](/en/auto-dang/dat-lich-fanpage/).
+</Aside>

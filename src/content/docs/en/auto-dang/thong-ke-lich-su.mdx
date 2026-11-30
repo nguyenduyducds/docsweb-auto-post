@@ -1,0 +1,87 @@
+---
+title: Stats, history & logs
+description: See how many videos each page has left, how many posts succeeded or failed, which account posted what, and read each page's log.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+There are three places to follow the results: **📊 Thống kê** (Stats: summary numbers), **📜 Lịch sử acc** (Account history: which account posted which post) and the **Nhật ký** (Log: every action the tool took for one page). There is also **🤝 Lịch sử tương tác** (Interaction history) for the times accounts watched Reels and liked posts before posting.
+
+<TutorialVideo id="auto-dang-thong-ke" />
+
+## Viewing one tab or all tabs
+
+Each feature has **two buttons**:
+
+| Button | Scope |
+| --- | --- |
+| <kbd>📊 Thống kê tab này</kbd>, <kbd>📜 Lịch sử acc tab này</kbd>, <kbd>🤝 Lịch sử tương tác tab này</kbd> (in the tab's toolbar) | **Only the open tab**. Light and fast. |
+| <kbd>📊 Thống kê các tab</kbd>, <kbd>📜 Lịch sử acc các tab</kbd>, <kbd>🤝 Lịch sử tương tác các tab</kbd> (the row right below the page title) | **All tabs** of the section. More data, so it opens slower. |
+
+## Step by step: view the stats
+
+<Steps>
+
+1. In the tab toolbar click <kbd>📊 Thống kê tab này</kbd>. A box titled like **Thống kê tab này — Auto đăng fanpage** opens.
+
+2. Look at the five totals at the top: **Số tab** (Number of tabs), **Video còn lại** (Videos left), **Đăng thành công** (Posted successfully), **Đăng lỗi** (Post errors; red when non-zero), **Đang chạy** (Running).
+
+3. Read the table below: each row is **one page** with **Video còn lại**, **Đăng thành công**, **Đăng lỗi**, **Trạng thái**. The table **refreshes itself** every 5 seconds (20 seconds when viewing all tabs); click <kbd>⟳ Làm mới</kbd> (Refresh) to reload at once.
+
+4. Click <kbd>← Quay lại trang</kbd> (Back to pages) to close.
+
+</Steps>
+
+| Column | Meaning |
+| --- | --- |
+| **Video còn lại** | The number of videos / posts still in the page's folder (for groups it includes the post queue folder). |
+| **Đăng thành công**, **Đăng lỗi** | The page's running counters. |
+| **Trạng thái** | **Đang chạy** means the page has **auto posting switched on**; **Đã dừng** (Stopped) means it is off. It does not mean it is posting this very second. |
+| **Thuộc tab** (Belongs to tab) | Only present when viewing all tabs. |
+
+To clear the error counter, tick the rows and click <kbd>Reset lỗi về 0 (N tab chọn)</kbd> (Reset errors to 0; with none ticked it means all), or click **Reset lỗi** at the end of a row. The tool asks for confirmation and reminds you `Chỉ xoá con số đếm, không đụng tới video hay trạng thái acc.` (It only clears the counter, videos and account status are untouched). The **Reset lỗi** button is greyed out when there are no errors.
+
+## Account posting history
+
+The box **📜 Lịch sử & Quản lý Acc đã đăng** (History & management of accounts that posted) has two tables:
+
+1. **Thống kê theo từng Tài khoản (Acc)** (Stats per account): **UID Acc**, **Tên Facebook**, **Nhóm Acc**, **Lịch đã đăng** (Schedules posted), **Đã đăng**, **Lỗi**, **Lần đăng gần nhất** (Last post), **Tình trạng** (Status). Click an account row to **filter** the lower table to that account (click again or **✕ Bỏ lọc acc** to clear). The <kbd>📋 Xem acc</kbd> button jumps to the **Quản lý acc** tab.
+2. **Chi tiết từng bài đã đăng** (Details of every post): **Thời gian** (Time), **Acc đã đăng**, **Lịch / Nhóm đích** (Schedule / target group), **Bài đã đăng / Nội dung** (Post / content), **Kết quả** (Result: **✔ Đã đăng** or **✖ Lỗi**). Filter with the search box (account name, UID, post name, content, group) and three boxes **Lọc theo Acc**, **Lọc theo Lịch**, **Lọc theo Kết quả**.
+
+The <kbd>📋 Chép lịch sử (N dòng)</kbd> button (Copy history, N rows) copies the visible (filtered) rows to the clipboard so you can paste them into a spreadsheet. <kbd>🔄 Làm mới</kbd> reloads, and the table also refreshes itself every 5 seconds.
+
+Open the history from inside one page's settings panel (step **1**, button <kbd>📜 Lịch sử đăng</kbd>) and it is pre-filtered to that page.
+
+## A page's log
+
+Open the page's settings panel, step **5. Nhật ký**.
+
+| Button / item | What it does |
+| --- | --- |
+| **▸ Mở nhật ký (N dòng)** / **▾ Ẩn nhật ký** (Open / Hide the log) | Opens or hides the log box (shows the latest 200 lines). |
+| Green text beside it | A summary like `đã đăng N video, lỗi N, còn N bài trong thư mục` (posted N videos, N errors, N items left in the folder). |
+| <kbd>📋 Chép</kbd> (Copy) | Copies the log to the clipboard. |
+| <kbd>⛶ Phóng to</kbd> (Enlarge; or double-click the box) | Opens a large box: **🔄 Làm mới**, **📋 Chép hết** (Copy all), **Đóng** (Close). |
+| <kbd>Xoá nhật ký</kbd> (Clear the log) | Deletes every log line of the page, **cannot be undone**. The tool asks first. It does not clear the success / error counters or the list of posted items. |
+
+Each line looks like `date time  OK  text` or `date time  LỖI  text` (LỖI = error). Some lines you will often see:
+
+| Line | Meaning |
+| --- | --- |
+| `Mốc 07:00: acc …: đang đăng …` | The tool started posting an item. |
+| `ĐÃ ĐĂNG … bằng acc … — đã đăng N video, lỗi N, còn N bài…` | A successful post. |
+| `acc … đăng … HỎNG — …` | One posting attempt failed, with the reason. See [Account errors & reopening accounts](/en/auto-dang/acc-loi/). |
+| `BÀI THỨ N (…) LỖI — đã tắt trình duyệt, thử bài kế tiếp.` | That item could not be posted; the tool tries the next one. |
+| `Thư mục video KHÔNG TỒN TẠI: …` | The drive is gone or the folder moved. Choose the folder again. |
+| `Khám sáng: composer bình thường` | The morning check before the first slot found Facebook's interface normal. |
+
+<Aside type="note">
+The log only keeps **today and yesterday** (at most 500 lines per page), so **Account history** (built from the log) also covers only that period. The **Đăng thành công / Đăng lỗi** counters in **Thống kê** accumulate longer until you click **Reset lỗi** (which only resets the error part).
+</Aside>
+
+## Interaction history (Watch & Like)
+
+If a page has an **🤝 Tương tác trước khi đăng** template, the box **📜 Lịch sử tương tác (Xem & Like)** shows which account watched which Reel and liked which post. The top has three chips: **👁 Đã xem: N video** (Watched), **❤️ Đã Like: N bài** (Liked), **👤 Số phiên: N** (Sessions). You can filter by account, choose **❤️ Chỉ bài Đã Like** (only liked posts), or search by title / Reel link / UID. Each row has <kbd>📋 Copy link</kbd> and <kbd>🌐 Mở Acc</kbd> (Open account).
+
+The **this tab** version only lists accounts that sit in the tab's pages. With no data the box says `Chưa có lịch sử tương tác nào…` (No interaction history yet). Interaction templates are created in the tool's **🤝 Tương tác** tab.

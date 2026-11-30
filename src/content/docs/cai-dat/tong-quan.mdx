@@ -1,0 +1,53 @@
+---
+title: Trang Cài đặt
+description: Các nhóm cài đặt của tool, cách sửa, lưu, hoàn tác và biết mục nào lưu ngay, mục nào phải bấm Lưu cài đặt.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Trang **Cài đặt** gom mọi lựa chọn của tool vào bốn nhóm ở menu bên trái. Mỗi nhóm là một trang gọn, bạn chỉ mở nhóm cần dùng.
+
+<TutorialVideo id="cai-dat-tong-quan" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Ở thanh bên trái của tool, bấm **⚙ Cài đặt**.
+
+2. Ở menu bên trái trang Cài đặt, chọn một nhóm (xem bảng dưới). Lần đầu mở, tool hiện nhóm **Trình duyệt & profile**.
+
+3. Sửa các ô hoặc tích ô cần đổi. Khi có thay đổi chưa lưu, đầu trang hiện **● Có thay đổi chưa lưu** và tên nhóm đó có thêm một chấm vàng.
+
+4. Bấm <kbd>💾 Lưu cài đặt</kbd> ở góc trên bên phải. Thông báo nổi ghi **Đã lưu cài đặt.** là xong. Nếu bạn không đổi gì, thông báo ghi **Cài đặt không đổi.**
+
+5. Muốn bỏ các thay đổi vừa sửa, bấm <kbd>Hoàn tác</kbd> trước khi lưu. Các ô trở về giá trị đã lưu.
+
+</Steps>
+
+## Các nhóm cài đặt
+
+| Nhóm | Có gì | Cần bấm Lưu cài đặt? | Bài hướng dẫn |
+| --- | --- | --- | --- |
+| **🦊 Trình duyệt & profile** | Nơi lưu profile, file bộ cài Firefox, tiện ích, cách mở profile, trang mở đầu. | **Có** | [Trình duyệt & profile](/cai-dat/trinh-duyet-profile/) |
+| **🎨 Giao diện & hiệu năng** | Sáng/Tối, số luồng chạy song song, kiểu cửa sổ trình duyệt. | **Có** | [Giao diện & số luồng](/cai-dat/giao-dien-hieu-nang/) |
+| **🎨 Giao diện & hiệu năng** (thẻ cuối) | **🙈 Ẩn trình duyệt theo tab**. | Không, gạt là lưu ngay | [Ẩn trình duyệt](/cai-dat/an-trinh-duyet/) |
+| **🖥 Windows & tắt máy** | **🚀 Khởi động cùng Windows**, **⏻ Hẹn giờ tắt máy**, **🤖 Cổng MCP**. | Không, gạt hoặc bấm là áp dụng ngay | [Khởi động cùng Windows](/cai-dat/khoi-dong-windows/), [Hẹn giờ tắt máy](/cai-dat/hen-gio-tat-may/), [Cổng MCP](/cai-dat/cong-mcp/) |
+| **⬆ Cập nhật & giấy phép** | **⬆ Cập nhật tool**, **Giấy phép**, **📦 Chuyển máy**. | Không | [Cập nhật & giấy phép](/cai-dat/cap-nhat-giay-phep/), [Chuyển máy](/cai-dat/chuyen-may/) |
+
+## Các nút ở đầu trang
+
+| Nút / nhãn | Làm gì |
+| --- | --- |
+| **● Có thay đổi chưa lưu** | Báo bạn đã sửa mà chưa bấm lưu. |
+| <kbd>Hoàn tác</kbd> | Bỏ các thay đổi chưa lưu. Mờ đi khi không có gì để hoàn tác. |
+| <kbd>💾 Lưu cài đặt</kbd> | Lưu các ô đã sửa. Mờ đi khi không có gì để lưu. |
+
+<Aside type="tip" title="Tool chỉ lưu những ô bạn đã sửa">
+Khi bấm lưu, tool chỉ ghi các ô bạn thật sự thay đổi. Vì vậy nút sáng/tối ở thanh trên cùng, hay các công tắc gạt ở nhóm khác, không bị ghi đè bởi các ô cũ trên trang Cài đặt.
+</Aside>
+
+<Aside type="caution" title="Rời trang là mất thay đổi chưa lưu">
+Chuyển qua lại giữa các nhóm trong Cài đặt thì các thay đổi chưa lưu vẫn còn. Nhưng nếu bạn bấm sang trang khác (ví dụ Quản lý acc) khi chưa bấm <kbd>💾 Lưu cài đặt</kbd>, các thay đổi đó sẽ mất.
+</Aside>

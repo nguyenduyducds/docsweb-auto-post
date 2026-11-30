@@ -1,0 +1,103 @@
+---
+title: Mở, đóng và xoá acc
+description: Mở Firefox riêng của từng acc, đóng lại, tắt hết, quét thư mục có sẵn, dọn dung lượng và xoá acc khỏi bảng.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Mỗi acc chạy trong một cửa sổ Firefox riêng, giữ nguyên đăng nhập và proxy của acc đó. Bài này nói về mở, đóng, dọn dẹp và xoá.
+
+{/* ANH:BEGIN */}
+![Các nút Mở, Đóng, Quét thư mục, Tắt hết Firefox và Check](../../../assets/shots/tk-nut-profile.png)
+{/* ANH:END */}
+
+## Mở acc
+
+<Steps>
+
+1. Tích một hoặc nhiều acc trong bảng.
+
+2. Bấm <kbd>▶ Mở N tk</kbd> ở hàng nút thứ ba. Muốn mở nhanh một acc, bấm nút **▶ Mở** ở cuối dòng của acc đó (cột **Thao tác**).
+
+3. Chờ thông báo **Đang mở N profile trình duyệt…**. Cửa sổ Firefox của acc hiện ra, cột **Đang chạy** hiện dấu **▶** và nút ở cuối dòng đổi thành **Đóng**.
+
+</Steps>
+
+Một số điều nên biết khi mở:
+
+- Acc chưa có thư mục Firefox riêng thì tool **tự tạo trước rồi mới mở**, nên lần mở đầu tiên lâu hơn.
+- Acc đã mở sẵn thì tool **không mở lại** và báo **N profile đã mở sẵn — không mở lại.**
+- Acc đang bận một tác vụ khác (đang đăng nhập, đang check…) thì bị bỏ qua, xem [Thanh tác vụ](/tai-khoan/tac-vu/).
+- Trang đầu tiên là Facebook (hoặc x.com với acc X). Muốn đổi, vào **⚙ Cài đặt**, ô **Trang mở khi bấm “Mở”**.
+- Tool kiểm tra nhanh proxy trước khi mở. Proxy hỏng thì **không mở**.
+
+<Aside type="caution" title="Hộp “Acc chưa có proxy”">
+Nếu acc chưa có proxy, tool hỏi trước khi mở: *"N acc chưa có proxy — sẽ mở bằng IP của máy… Cookie lấy từ mạng/IP khác mà mở bằng IP máy thì Facebook rất hay huỷ phiên ngay lần mở đầu (acc bị đá về đăng nhập, mất cookie). Nên gán proxy (chuột phải → Đổi proxy) rồi mới mở."* Có ba nút: **Vẫn mở**, **Bỏ acc không proxy** (mở các acc còn lại), **Huỷ**. Có thể tắt câu hỏi này ở **⚙ Cài đặt**, mục **Cách mở profile**, ô **Hỏi xác nhận khi mở acc chưa có proxy**.
+</Aside>
+
+<Aside type="caution" title="Hộp “Proxy die hoặc đã hết hạn”">
+Hộp này liệt kê các acc không mở được vì proxy không dùng được, kèm lý do từng acc, ví dụ *"Proxy … die hoặc đã hết hạn (không kết nối được …) — vui lòng thay proxy mới."* hoặc *"Proxy … sai user/pass hoặc đã hết hạn (407) …"*. Thay proxy mới (chuột phải → **🌐 Đổi proxy...**) rồi mở lại. Cột **Trạng thái** của các acc đó ghi **🌐 Lỗi proxy**.
+</Aside>
+
+## Đóng acc
+
+Tích acc, bấm <kbd>■ Đóng</kbd> (hoặc nút **Đóng** cuối dòng). Tool đóng Firefox rồi chờ tối đa vài giây cho chắc. Thông báo **Đã đóng N trình duyệt.** hiện ra, cột **Đang chạy** hết dấu **▶**.
+
+Trình duyệt chưa tắt hẳn thì tool ghi thêm *"Chưa tắt hẳn: … — bấm Đóng lại hoặc “Tắt hết Firefox”."* Acc đã chọn không có cửa sổ nào mở thì báo *"Các acc đã chọn không có trình duyệt nào đang mở."*
+
+## Tắt hết Firefox
+
+<kbd>🛑 Tắt hết Firefox</kbd> tắt **mọi** Firefox do tool mở, **không cần chọn acc**. Tool hỏi: *"Tắt N tiến trình Firefox do tool mở? Việc đang làm dở trên các trình duyệt đó sẽ mất."* Bấm **Đồng ý** để tắt. Xong có thông báo **Đã tắt N tiến trình Firefox.** Không có cửa sổ nào đang mở thì tool báo *"Không có trình duyệt nào của tool đang mở."*
+
+Nếu có acc đang bận tác vụ khác, tool từ chối và báo acc nào đang bận.
+
+## Quét thư mục có sẵn
+
+Bạn đã có sẵn các thư mục profile trên ổ đĩa (chép từ máy khác chẳng hạn) mà bảng chưa có?
+
+<Steps>
+
+1. Bấm <kbd>🔄 Quét thư mục</kbd>. Tab con đang đứng quyết định nền tảng: **X.com** thì quét acc X, các tab khác quét acc Facebook.
+
+2. Tool liệt kê các thư mục tìm được và hỏi **Thêm N profile có sẵn vào bảng?**. Bấm **Đồng ý**.
+
+3. Chờ thông báo **Đã thêm N acc từ thư mục có sẵn.** Các acc mới có ghi chú **Thêm từ thư mục có sẵn**.
+
+</Steps>
+
+Không có gì để thêm thì tool báo *"Không thấy profile nào chưa có trong bảng."*
+
+## Dọn dung lượng
+
+| Mục (chuột phải) | Làm gì |
+| --- | --- |
+| **🧽 Xoá cache trình duyệt** (hoặc nút <kbd>Xoá cache</kbd>) | Xoá file tạm của Firefox, **giữ cookie và đăng nhập**. Tool hỏi **🧹 Xoá cache cho N acc?** Acc đang mở được đóng trước. Xong ghi **giải phóng … MB**. Acc chưa có profile báo *"chưa tạo profile"*. |
+| **🧹 Xoá file cài đặt thừa** | Xoá các bản sao file cài Firefox còn sót trong thư mục acc. Tool hỏi **Xoá N bản sao installer, giải phóng … MB?** Không còn file nào thì báo *"Không còn file cài đặt thừa trong các acc đã chọn."* |
+
+## Mở thư mục profile
+
+Chuột phải một acc, chọn **Mở thư mục profile**. Windows mở thư mục chứa profile của acc đó. Mục này mờ khi bạn chọn nhiều acc (**Chỉ áp dụng cho một acc**). Chưa tạo profile thì tool báo *"Thư mục chưa tồn tại."*
+
+## Tạo sẵn profile cho nhiều acc
+
+Thường không cần, vì tool tự tạo khi mở. Muốn tạo sẵn: tích acc, chuột phải, chọn **🧩 Tạo profile**. Tool hỏi *"Tạo profile cho N acc …, chạy K luồng cùng lúc?"*. Acc đã có profile rồi thì tool nói: *"… acc đã chọn đều ĐÃ CÓ profile rồi nên không cần tạo…"*
+
+## Xoá acc
+
+<Steps>
+
+1. Tích acc cần xoá.
+
+2. Bấm <kbd>Xoá N tk</kbd> ở hàng nút thứ hai, hoặc chuột phải và chọn **Xoá acc**. Hộp **Xoá N acc khỏi danh sách?** hiện ra, ghi vài ID đầu tiên.
+
+3. Quyết định ô **Xoá luôn thư mục profile trên ổ đĩa**:
+   - **Không tích**: chỉ bỏ acc khỏi bảng. Thư mục profile vẫn còn, sau này bấm **🔄 Quét thư mục** để lấy lại.
+   - **Tích**: xoá cả thư mục profile (đăng nhập, cookie trong Firefox của acc). Nút đổi thành **Xoá acc + thư mục**.
+
+4. Bấm **Xác nhận xoá** (hoặc **Xoá acc + thư mục**). Profile đang mở được đóng trước khi xoá.
+
+</Steps>
+
+<Aside type="danger">
+Xoá acc kèm thư mục profile **không hoàn tác được**. Nếu chưa chắc, cứ để ô đó trống.
+</Aside>
